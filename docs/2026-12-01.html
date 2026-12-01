@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #242722; }
+    body { max-width: 68rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+    header { border-block: 4px double #343b34; padding: .8rem 0 1rem; text-align: center; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+    h1 { margin: 0 0 .25rem; font-size: clamp(3rem, 8vw, 5rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.8rem; }
+    h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+    p { margin: .4rem 0; }
+    a { color: #21564d; text-underline-offset: .15em; }
+    section { margin-top: 2rem; }
+    article { break-inside: avoid; }
+    .briefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem 2rem; }
+    .briefs article { border-top: 1px solid #d5d8ce; padding-top: .75rem; }
+    .links, .meta, footer { font-size: .9rem; color: #50584f; }
+    .practice { border-top: 4px double #343b34; padding-top: 1.25rem; }
+    .practice article { max-width: 76ch; margin-bottom: 1.5rem; padding: 1rem 1.2rem; background: #fffdf8; border: 1px solid #d5d8ce; }
+    .practice ul { margin: .3rem 0 0; padding-inline-start: 1.4rem; }
+    footer { border-top: 1px solid #d5d8ce; margin-top: 2rem; padding-top: .6rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <time datetime="2026-12-01">December 1, 2026</time>
+  </header>
+
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research</h2>
+      <div class="briefs">
+        <article>
+          <h3>A scaling law for the whole training run</h3>
+          <p>FAIR researchers combine scaling laws that set the absolute level of loss with scaling collapse, which describes how loss changes relative to that level. Lucas Beyer says the framework links both to convex optimization and aims to predict how loss, evaluation metrics, and parameter norms evolve during training, not just where they end up.</p>
+          <p class="links"><a href="https://x.com/giffmana/status/2127424363368501481">Research post</a> · <a href="https://t.co/y5nCGTmIZx">Paper</a></p>
+        </article>
+        <article>
+          <h3>Olmicro opens up five models and their training checkpoints</h3>
+          <p>Allen AI released five open language models ranging from 275 million to 2.7 billion parameters, with checkpoints from different stages of training. Olmicro uses Gated DeltaNet in 80% of its layers to reduce memory use during long-context inference.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2127491381199618299">Release</a> · <a href="https://x.com/SonglinYang4/status/2127491412757455080">Architecture</a></p>
+        </article>
+        <article>
+          <h3>Multimodal embeddings benchmarked on an M5 Max</h3>
+          <p>Prince Canuma reports that Mistral’s 1.24-billion-parameter Multimodal Embed model processed 196.7 images per second at 224 px, 10 video clips per second, or 1,516 captions per second in BF16. The BF16 and 4-bit variants both scored 180 out of 180 on the reported top-1 retrieval test.</p>
+          <p class="links"><a href="https://x.com/Prince_Canuma/status/2127550525721686189">Benchmark post</a> · <a href="https://t.co/IhBfxDGGlH">Models</a></p>
+        </article>
+        <article>
+          <h3>Sakana AI explores continuous memory</h3>
+          <p>In <cite>From Continuous Thought to Continuous Memory</cite>, Sakana AI discusses how continuous memory relates to learning.</p>
+          <p class="links"><a href="https://x.com/hardmaru/status/2127384111115620566">Announcement</a> · <a href="https://t.co/Z0yWo9lbTy">Research blog</a></p>
+        </article>
+        <article>
+          <h3>OpenMed tests recovery after a de-identification job stops</h3>
+          <p>OpenMed stopped its service mid-batch. A replacement worker resumed from checkpoint 252 and completed all 621 synthetic clinical notes without omissions or duplicates, reproducing the uninterrupted run’s 5,814 spans. The system quarantined a separate job with damaged input.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2127394723338051674">Test results</a> · <a href="https://t.co/TFW4LCIVCD">Technical write-up</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="genetics">
+      <h2 id="genetics">Genetics &amp; cell biology</h2>
+      <div class="briefs">
+        <article>
+          <h3>Multi-ancestry study finds 77 loci associated with suicidality</h3>
+          <p>A Psychiatric Genomics Consortium study in <cite>Nature Genetics</cite> analyzed 54 cohorts and identified 77 genome-wide significant loci across several suicidality phenotypes, 59 of them reported as novel. SNP-based heritability estimates varied by phenotype and reached 6.7%.</p>
+          <p class="links"><a href="https://x.com/PGCgenetics/status/2127442362112860638">Consortium post</a></p>
+        </article>
+        <article>
+          <h3>All of Us links genetic variants to RNA and protein levels</h3>
+          <p>New All of Us Research Program resources link genetic variants to gene expression in whole blood and protein levels in plasma. Researchers can use them to ask whether variants associated with disease also track with differences in RNA or protein abundance.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419081662115966">Resource post</a></p>
+        </article>
+        <article>
+          <h3>Preprint measures RNA and proteins in the same cells</h3>
+          <p>Paired measurements let researchers see where RNA abundance tracks protein abundance, and where it does not, without having to match cells across separate assays.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2127603545847517649">Preprint post</a></p>
+        </article>
+        <article>
+          <h3>How nucleosomes are disrupted shapes epigenetic inheritance</h3>
+          <p>A study in <cite>Science</cite> examines how the way nucleosomes are disrupted influences which pathway cells use to pass on epigenetic information.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2127458551773949987">Study post</a></p>
+        </article>
+        <article>
+          <h3>Gene-expression states that persist through cell division</h3>
+          <p>A preprint from Yogesh Goyal’s lab connects functional genomics with non-genetic inheritance, asking how cells pass on gene-expression states without changes to the underlying DNA sequence.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528117912899772">Preprint post</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Computational biology methods</h2>
+      <div class="briefs">
+        <article>
+          <h3>ASCEND narrows the search for causal links in multi-omics data</h3>
+          <p>ASCEND constrains its search using a known two-tier structure and adjusts which nearby upstream variables it conditions on as the search proceeds. The authors report that the number of conditional-independence tests grows polynomially with the number of variables.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528556775485865">ASCEND post</a></p>
+        </article>
+        <article>
+          <h3>PathDUET connects four types of data through shared pathways</h3>
+          <p>PathDUET maps mRNA, microRNA, DNA methylation, and copy-number data onto KEGG pathways while retaining signals specific to each assay. It retrieves pathway context relevant to each sample from a knowledge base built with a language model using KEGG, MSigDB, and PubMed.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528928428577269">PathDUET post</a></p>
+        </article>
+        <article>
+          <h3>CellTRIP applies multi-agent learning to virtual cells</h3>
+          <p>CellTRIP uses multi-agent reinforcement learning to infer virtual-cell environments.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419471820374236">CellTRIP post</a></p>
+        </article>
+        <article>
+          <h3>AlterNet uses alternative splicing to infer regulatory networks</h3>
+          <p>Gene-level expression totals can hide shifts in which transcript isoforms a cell produces. AlterNet uses those splicing differences to infer gene-regulatory networks.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419406020153788">AlterNet post</a></p>
+        </article>
+        <article>
+          <h3>ScisTreeCNA reconstructs cell lineages from two kinds of variation</h3>
+          <p>A probabilistic model combines single-nucleotide variants and copy-number alterations to infer how cells are related.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419444251283933">ScisTreeCNA post</a></p>
+        </article>
+        <article>
+          <h3>ARCADIA puts transcriptional programs on a tissue map</h3>
+          <p>ARCADIA combines single-cell RNA sequencing with spatial proteomics to identify transcriptional programs that vary by location within a tissue.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419259907371289">ARCADIA post</a></p>
+        </article>
+        <article>
+          <h3>MIMYR estimates gaps in spatial transcriptomics maps</h3>
+          <p>The method uses generative modeling to estimate gene-expression patterns in missing tissue regions, keeping estimates distinct from measurements.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419187031330902">MIMYR post</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="fr">
+        <h3>Français — Dune : Troisième partie ne s’appelle pas Le Messie de Dune, et Denis Villeneuve explique pourquoi</h3>
+        <p class="meta">Numerama · <time datetime="2026-11-30">30 novembre 2026</time> · <a href="https://www.numerama.com/pop-culture/2387449-quand-on-adapte-on-tue-denis-villeneuve-ne-veut-pas-que-le-troisieme-film-dune-sappelle-le-messie-de-dune.html">Lire l’article</a></p>
+        <p>Le troisième <em>Dune</em> de Denis Villeneuve s’inspire du <em>Messie de Dune</em>, mais le réalisateur juge que son film s’éloigne trop du roman de Frank Herbert pour en reprendre le titre. L’exemple le plus parlant est la bataille d’ouverture : il suffit d’une phrase à Herbert pour l’évoquer, alors que Villeneuve lui consacre environ quinze minutes à l’écran.</p>
+        <p>Villeneuve décrit le roman comme un huis clos, où l’action passe surtout par les conversations. Au cinéma, il a choisi de privilégier le point de vue du Bene Gesserit, comme dans les deux premiers volets. Numerama revient sur ce parti pris avant la sortie française du film, prévue le 16 décembre.</p>
+        <p><strong>Pourquoi lire :</strong> Un exemple concret de ce qu’un cinéaste choisit de garder, d’écarter ou de développer lorsqu’il adapte un roman.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>adaptation libre</strong> — transposition d’une œuvre qui en modifie certains éléments plutôt que de les reproduire fidèlement.</li>
+          <li><strong>huis clos</strong> — récit dont l’action se déroule dans un espace fermé ou très restreint.</li>
+          <li><strong>parti pris</strong> — choix artistique assumé qui oriente la façon de raconter l’histoire.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 2026年11月 日本の出来事</h3>
+        <p class="meta">nippon.com · <time datetime="2026-12-01">2026年12月1日</time> · <a href="https://www.nippon.com/ja/articles/-/56837">記事を読む</a></p>
+        <p>11月の日本の主な出来事を日付順に振り返る記事。沖縄では火災から7年を経て首里城正殿の復元が完了した。書道をめぐっては、ユネスコの評価機関が無形文化遺産への登録を勧告し、正式な判断は政府間委員会に委ねられた。</p>
+        <p>外交・通商では、高市早苗首相が中国・深圳のAPEC首脳会議に出席し、習近平国家主席と握手を交わしたものの、首脳会談は実現しなかった。米通商代表部は日本などからの輸入品に対する新たな関税案を発表し、日本には最大15％の税率を課す方針を示した。</p>
+        <p><strong>読む理由：</strong> 日付ごとに短く区切られているので、文化財の復元から外交・通商まで、関心のある話題を選んで読める。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>正殿（せいでん）</strong> — 城や宮殿などの中心となる建物。</li>
+          <li><strong>無形文化遺産（むけいぶんかいさん）</strong> — 芸能や工芸の技術など、形のある物ではなく、人から人へ受け継がれる文化。</li>
+          <li><strong>関税（かんぜい）</strong> — 輸入品などにかけられる税金。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 中国制造业活动11月再次收缩，出口仍是关键支撑</h3>
+        <p class="meta">RFI 中文 · <time datetime="2026-11-30">2026-11-30</time> · <a href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261130-%E4%B8%AD%E5%9B%BD%E5%88%B6%E9%80%A0%E4%B8%9A%E6%B4%BB%E5%8A%A811%E6%9C%88%E5%86%8D%E6%AC%A1%E6%94%B6%E7%BC%A9%EF%BC%8C%E5%87%BA%E5%8F%A3%E4%BB%8D%E6%98%AF%E5%85%B3%E9%94%AE%E6%94%AF%E6%92%91">原文链接</a></p>
+        <p>中国11月制造业采购经理指数从10月的49.3微升至49.4，但仍低于50的荣枯线。这意味着制造业活动已连续两个月收缩，而不是重回扩张。报道指出，国内需求偏弱，加上能源成本上升，制造企业仍面临压力。</p>
+        <p>汽车和电子产品出口依然强劲，弥补了部分国内需求不足。但出口越重要，贸易政策变化带来的风险也越值得关注：欧盟已对来自中国等地的混合动力汽车实施临时进口限制，美国也提议对包括中国在内的贸易伙伴加征关税。</p>
+        <p><strong>为什么读：</strong> 这篇短文解释了为什么指数回升不等于行业扩张，也说明了出口为何既能支撑经济，又会让经济更容易受到贸易摩擦的冲击。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>采购经理指数 (cǎigòu jīnglǐ zhǐshù)</strong> — 根据企业采购经理的问卷编制，用来判断行业活动较上月是扩张还是收缩。</li>
+          <li><strong>荣枯线 (róngkūxiàn)</strong> — 采购经理指数的分界点50；高于50表示扩张，低于50表示收缩。</li>
+          <li><strong>贸易摩擦 (màoyì mócā)</strong> — 贸易伙伴围绕关税、进口限制等措施产生的争议。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p lang="de">Deutsch — heute keine Lektüre.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-01-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

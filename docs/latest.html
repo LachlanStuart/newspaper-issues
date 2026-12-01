@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f8f6f0; color: #242522; }
-    body { max-width: 76rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1rem/1.6 Georgia, serif; }
-    .masthead { text-align: center; padding: .5rem 0 1rem; border-bottom: 4px double #54564c; }
-    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1.1; }
-    h2 { margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid #c8c7bb; font-size: 1.55rem; }
-    h3 { margin: 0 0 .35rem; font-size: 1.17rem; line-height: 1.35; }
-    p { margin: .45rem 0; }
-    a { color: #15574e; text-underline-offset: .15em; }
-    .dateline, .source { color: #55584f; font: .9rem/1.5 system-ui, sans-serif; }
-    .dateline { margin-top: .5rem; }
-    .edition { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem 2.5rem; margin: 1.75rem 0 2.5rem; }
-    article + article { border-top: 1px solid #dbd9ce; margin-top: 1rem; padding-top: 1rem; }
-    .practice { border-top: 4px double #54564c; padding-top: 1rem; }
-    .practice article { max-width: 54rem; }
-    ul { margin: .45rem 0 0; padding-inline-start: 1.5rem; }
+    :root { color-scheme: light; background: #f7f5ef; color: #242722; }
+    body { max-width: 68rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+    header { border-block: 4px double #343b34; padding: .8rem 0 1rem; text-align: center; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+    h1 { margin: 0 0 .25rem; font-size: clamp(3rem, 8vw, 5rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.8rem; }
+    h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+    p { margin: .4rem 0; }
+    a { color: #21564d; text-underline-offset: .15em; }
+    section { margin-top: 2rem; }
+    article { break-inside: avoid; }
+    .briefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem 2rem; }
+    .briefs article { border-top: 1px solid #d5d8ce; padding-top: .75rem; }
+    .links, .meta, footer { font-size: .9rem; color: #50584f; }
+    .practice { border-top: 4px double #343b34; padding-top: 1.25rem; }
+    .practice article { max-width: 76ch; margin-bottom: 1.5rem; padding: 1rem 1.2rem; background: #fffdf8; border: 1px solid #d5d8ce; }
+    .practice ul { margin: .3rem 0 0; padding-inline-start: 1.4rem; }
+    footer { border-top: 1px solid #d5d8ce; margin-top: 2rem; padding-top: .6rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -40,136 +43,165 @@
 }
 </style><!-- /newspaper-presentation --></head>
 <body>
-  <header class="masthead">
+  <header>
     <h1>News</h1>
-    <p class="dateline"><time datetime="2026-11-30">Monday, November 30, 2026</time></p>
+    <time datetime="2026-12-01">December 1, 2026</time>
   </header>
+
   <main>
-    <div class="edition">
-      <section aria-labelledby="ai">
-        <h2 id="ai">AI &amp; Medicine</h2>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research</h2>
+      <div class="briefs">
         <article>
-          <h3>OpenMed adds offline integrity checks for model bundles</h3>
-          <p>OpenMed 4.0 packages the model, tokenizer, and decision thresholds in a signed bundle and verifies every file offline before loading. The team tested it with a 33-million-parameter model that detects personally identifiable information.</p>
-          <p class="source"><a href="https://x.com/OpenMed_AI/status/2126964397100634153">OpenMed announcement</a> · <a href="https://t.co/KznhF3WM1T">Bundle documentation</a></p>
+          <h3>A scaling law for the whole training run</h3>
+          <p>FAIR researchers combine scaling laws that set the absolute level of loss with scaling collapse, which describes how loss changes relative to that level. Lucas Beyer says the framework links both to convex optimization and aims to predict how loss, evaluation metrics, and parameter norms evolve during training, not just where they end up.</p>
+          <p class="links"><a href="https://x.com/giffmana/status/2127424363368501481">Research post</a> · <a href="https://t.co/y5nCGTmIZx">Paper</a></p>
         </article>
         <article>
-          <h3>Two of three medical model previews pass a renal arithmetic spot check</h3>
-          <p>OpenMed gave three 27-billion-parameter previews the same renal-function calculation. Two returned the stated reference value of 27.8 mL/min; the third asked which medication was involved instead of calculating. The test used one sampled answer per model.</p>
-          <p class="source"><a href="https://x.com/OpenMed_AI/status/2127092728441851980">OpenMed test</a></p>
+          <h3>Olmicro opens up five models and their training checkpoints</h3>
+          <p>Allen AI released five open language models ranging from 275 million to 2.7 billion parameters, with checkpoints from different stages of training. Olmicro uses Gated DeltaNet in 80% of its layers to reduce memory use during long-context inference.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2127491381199618299">Release</a> · <a href="https://x.com/SonglinYang4/status/2127491412757455080">Architecture</a></p>
         </article>
         <article>
-          <h3>Image demonstration singles out a neuron in Inkling 2 Mini</h3>
-          <p>The creator of an image demonstration reshared by Peter Steinberger says the image targets a specific neuron in the model.</p>
-          <p class="source"><a href="https://x.com/steipete/status/2126802295262482843">Steinberger’s post</a> · <a href="https://t.co/4XygpvPh2f">Image demonstration</a></p>
-        </article>
-      </section>
-      <section aria-labelledby="genomics">
-        <h2 id="genomics">Genetics &amp; Sequencing</h2>
-        <article>
-          <h3>Psychiatric genetics study looks for shared risk across five disorders</h3>
-          <p>A <em>Molecular Psychiatry</em> paper analyzes genetic risk effects in sets. It also examines effects common to all five disorders in the study to identify components of risk shared across diagnoses.</p>
-          <p class="source"><a href="https://x.com/anshulkundaje/status/2127071899729694910">Research discussion</a></p>
+          <h3>Multimodal embeddings benchmarked on an M5 Max</h3>
+          <p>Prince Canuma reports that Mistral’s 1.24-billion-parameter Multimodal Embed model processed 196.7 images per second at 224 px, 10 video clips per second, or 1,516 captions per second in BF16. The BF16 and 4-bit variants both scored 180 out of 180 on the reported top-1 retrieval test.</p>
+          <p class="links"><a href="https://x.com/Prince_Canuma/status/2127550525721686189">Benchmark post</a> · <a href="https://t.co/IhBfxDGGlH">Models</a></p>
         </article>
         <article>
-          <h3>whittle keeps base-level annotations aligned after trimming</h3>
-          <p>The tool trims and filters Nanopore and PacBio reads while keeping base modification calls and instrument data aligned with the edited sequence. That matters for workflows that use those signals after preprocessing.</p>
-          <p class="source"><a href="https://x.com/razoralign/status/2127136144836210703">Research post</a></p>
+          <h3>Sakana AI explores continuous memory</h3>
+          <p>In <cite>From Continuous Thought to Continuous Memory</cite>, Sakana AI discusses how continuous memory relates to learning.</p>
+          <p class="links"><a href="https://x.com/hardmaru/status/2127384111115620566">Announcement</a> · <a href="https://t.co/Z0yWo9lbTy">Research blog</a></p>
         </article>
         <article>
-          <h3>TRumut looks for newly arising mutations in tandem repeats</h3>
-          <p>TRumut uses long reads and conserved pangenome markers to detect de novo and somatic mutations in repetitive regions, where reads can be difficult to place.</p>
-          <p class="source"><a href="https://x.com/razoralign/status/2127066363789476273">Research post</a></p>
+          <h3>OpenMed tests recovery after a de-identification job stops</h3>
+          <p>OpenMed stopped its service mid-batch. A replacement worker resumed from checkpoint 252 and completed all 621 synthetic clinical notes without omissions or duplicates, reproducing the uninterrupted run’s 5,814 spans. The system quarantined a separate job with damaged input.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2127394723338051674">Test results</a> · <a href="https://t.co/TFW4LCIVCD">Technical write-up</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="genetics">
+      <h2 id="genetics">Genetics &amp; cell biology</h2>
+      <div class="briefs">
+        <article>
+          <h3>Multi-ancestry study finds 77 loci associated with suicidality</h3>
+          <p>A Psychiatric Genomics Consortium study in <cite>Nature Genetics</cite> analyzed 54 cohorts and identified 77 genome-wide significant loci across several suicidality phenotypes, 59 of them reported as novel. SNP-based heritability estimates varied by phenotype and reached 6.7%.</p>
+          <p class="links"><a href="https://x.com/PGCgenetics/status/2127442362112860638">Consortium post</a></p>
         </article>
         <article>
-          <h3>Preprints tackle bacterial gene annotation and haplotype phasing</h3>
-          <p>deeprok concerns bacterial gene annotation. A separate preprint, Phirefly, addresses haplotype phasing: determining which variants sit together on the same chromosome copy.</p>
-          <p class="source"><a href="https://x.com/gen0m1cs/status/2127046767094956033">Research post</a> · <a href="https://t.co/7QEP75PeHK">deeprok preprint</a></p>
-        </article>
-      </section>
-      <section aria-labelledby="modeling">
-        <h2 id="modeling">Biological &amp; Chemical Modeling</h2>
-        <article>
-          <h3>L++ proposes a common language for biological simulations</h3>
-          <p>L++ represents processes from molecular reactions to populations in one grammar. The proposal makes units, space, and time explicit and lets researchers combine reusable components into simulations.</p>
-          <p class="source"><a href="https://x.com/razoralign/status/2127135934680567821">Research post</a></p>
+          <h3>All of Us links genetic variants to RNA and protein levels</h3>
+          <p>New All of Us Research Program resources link genetic variants to gene expression in whole blood and protein levels in plasma. Researchers can use them to ask whether variants associated with disease also track with differences in RNA or protein abundance.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419081662115966">Resource post</a></p>
         </article>
         <article>
-          <h3>DiffER2’s gains are clearest when it gets multiple guesses</h3>
-          <p>DiffER2 groups chemically equivalent reactant sets so they do not take up multiple prediction slots. The team reports 57.7% top-1 and 89.9% top-10 accuracy on USPTO-50K. An autoregressive baseline still did better on reactions that add rings.</p>
-          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2126682913026777318">Benchmark summary</a></p>
+          <h3>Preprint measures RNA and proteins in the same cells</h3>
+          <p>Paired measurements let researchers see where RNA abundance tracks protein abundance, and where it does not, without having to match cells across separate assays.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2127603545847517649">Preprint post</a></p>
         </article>
         <article>
-          <h3>RNA folding benchmark finds different effects in stems and loops</h3>
-          <p>In tests of BPQ_RNA on 20 short motifs, the effect of a modified base depended on whether it sat in a stem or a loop. The study simulated the quantum component and excluded pseudoknots from the benchmark.</p>
-          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2126683205961224541">Benchmark summary</a></p>
+          <h3>How nucleosomes are disrupted shapes epigenetic inheritance</h3>
+          <p>A study in <cite>Science</cite> examines how the way nucleosomes are disrupted influences which pathway cells use to pass on epigenetic information.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2127458551773949987">Study post</a></p>
         </article>
         <article>
-          <h3>A random baseline puts Fable’s folding score in context</h3>
-          <p>Mohammed AlQuraishi shared a comparison that puts Fable’s reported protein-folding TM-score of 0.32 next to 0.30 for randomly paired structures. The narrow gap shows why the baseline matters.</p>
-          <p class="source"><a href="https://x.com/MoAlQuraishi/status/2127139161178022003">Score comparison</a></p>
+          <h3>Gene-expression states that persist through cell division</h3>
+          <p>A preprint from Yogesh Goyal’s lab connects functional genomics with non-genetic inheritance, asking how cells pass on gene-expression states without changes to the underlying DNA sequence.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528117912899772">Preprint post</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Computational biology methods</h2>
+      <div class="briefs">
+        <article>
+          <h3>ASCEND narrows the search for causal links in multi-omics data</h3>
+          <p>ASCEND constrains its search using a known two-tier structure and adjusts which nearby upstream variables it conditions on as the search proceeds. The authors report that the number of conditional-independence tests grows polynomially with the number of variables.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528556775485865">ASCEND post</a></p>
         </article>
         <article>
-          <h3>PS-JEPA’s clearest gains are in recognizing protein folds</h3>
-          <p>PS-JEPA learns from backbone geometry alone and reports a homology macro-F1 of 72.24 versus GearNet’s 67.12. In a separate comparison with coordinate reconstruction, fold recognition improved more than site and flexibility tasks.</p>
-          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2126683704735285505">Benchmark summary</a></p>
+          <h3>PathDUET connects four types of data through shared pathways</h3>
+          <p>PathDUET maps mRNA, microRNA, DNA methylation, and copy-number data onto KEGG pathways while retaining signals specific to each assay. It retrieves pathway context relevant to each sample from a knowledge base built with a language model using KEGG, MSigDB, and PubMed.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127528928428577269">PathDUET post</a></p>
         </article>
-      </section>
-    </div>
+        <article>
+          <h3>CellTRIP applies multi-agent learning to virtual cells</h3>
+          <p>CellTRIP uses multi-agent reinforcement learning to infer virtual-cell environments.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419471820374236">CellTRIP post</a></p>
+        </article>
+        <article>
+          <h3>AlterNet uses alternative splicing to infer regulatory networks</h3>
+          <p>Gene-level expression totals can hide shifts in which transcript isoforms a cell produces. AlterNet uses those splicing differences to infer gene-regulatory networks.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419406020153788">AlterNet post</a></p>
+        </article>
+        <article>
+          <h3>ScisTreeCNA reconstructs cell lineages from two kinds of variation</h3>
+          <p>A probabilistic model combines single-nucleotide variants and copy-number alterations to infer how cells are related.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419444251283933">ScisTreeCNA post</a></p>
+        </article>
+        <article>
+          <h3>ARCADIA puts transcriptional programs on a tissue map</h3>
+          <p>ARCADIA combines single-cell RNA sequencing with spatial proteomics to identify transcriptional programs that vary by location within a tissue.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419259907371289">ARCADIA post</a></p>
+        </article>
+        <article>
+          <h3>MIMYR estimates gaps in spatial transcriptomics maps</h3>
+          <p>The method uses generative modeling to estimate gene-expression patterns in missing tissue regions, keeping estimates distinct from measurements.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2127419187031330902">MIMYR post</a></p>
+        </article>
+      </div>
+    </section>
 
     <section class="practice" aria-labelledby="practice">
-      <h2 id="practice">Language Practice</h2>
-      <article lang="de">
-        <h3>Deutsch — Schweizer beschließen per Volksabstimmung Böllerverbot</h3>
-        <p class="source">Tagesschau · 29. November 2026 · <a href="https://www.tagesschau.de/ausland/europa/schweiz-volkabstimmung-feuerwerk-boeller-100.html">Zum Artikel</a></p>
-        <p>In der Schweiz haben 59,8 Prozent der Abstimmenden dafür votiert, den Verkauf und das Zünden von lautem Feuerwerk für Privatpersonen zu verbieten. Die Bürgerinitiative begründete ihren Vorstoß vor allem mit dem Stress, den der Lärm bei Haus- und Wildtieren auslöst. Regierung und Parlament hatten empfohlen, die Initiative abzulehnen.</p>
-        <p>Öffentliche Feuerwerke bleiben erlaubt. Wie laut ein Feuerwerkskörper sein darf, muss der Gesetzgeber noch festlegen. Für Silvester 2026/27 gelten deshalb weiterhin die bisherigen Regeln. Der Artikel blickt auch nach Deutschland, wo viele Städte bereits örtliche Verbotszonen eingerichtet haben und über weitergehende Regeln diskutiert wird.</p>
-        <p><strong>Warum lesen:</strong> Der Artikel zeigt, was die Schweizer Abstimmung für den nächsten Jahreswechsel tatsächlich ändert – und was die Politik erst noch regeln muss.</p>
-      </article>
+      <h2 id="practice">Language practice</h2>
       <article lang="fr">
-        <h3>Français — Élections en Espagne : la droite (PP) obtient la majorité absolue avec l'extrême droite de Vox</h3>
-        <p class="source">France 24 · 30 novembre 2026 · <a href="https://www.france24.com/fr/europe/20261130-elections-legislatives-espagne-pp-alberto-nunez-feijoo-obtient-majorite-absolue-vox-sanchez-pedro-psoe-abascal">Lire l’article</a></p>
-        <p>Le Parti populaire (PP) d’Alberto Núñez Feijóo arrive en tête des législatives espagnoles avec 132 sièges, selon les résultats quasi définitifs. Mais il perd cinq élus par rapport à l’assemblée sortante. C’est la progression de Vox, qui gagne 19 sièges pour en atteindre 52, qui permet aux deux formations de dépasser ensemble le seuil de la majorité absolue. Déjà partenaires dans plusieurs régions, elles n’ont encore jamais gouverné ensemble au niveau national.</p>
-        <p>Le reportage oppose les scènes de liesse devant le siège du PP, à Madrid, à l’inquiétude exprimée au siège socialiste pour les droits des femmes et des minorités. Le parti de Pedro Sánchez conserve 116 sièges, mais ses alliés de gauche reculent fortement. France 24 revient aussi sur les difficultés qui ont pesé sur le gouvernement sortant, de la crise du logement aux affaires de corruption touchant l’entourage du Premier ministre.</p>
-        <p><strong>Pourquoi lire :</strong> L’article montre pourquoi un parti arrivé en tête mais en recul dépend d’un allié qui, lui, a gagné du terrain.</p>
+        <h3>Français — Dune : Troisième partie ne s’appelle pas Le Messie de Dune, et Denis Villeneuve explique pourquoi</h3>
+        <p class="meta">Numerama · <time datetime="2026-11-30">30 novembre 2026</time> · <a href="https://www.numerama.com/pop-culture/2387449-quand-on-adapte-on-tue-denis-villeneuve-ne-veut-pas-que-le-troisieme-film-dune-sappelle-le-messie-de-dune.html">Lire l’article</a></p>
+        <p>Le troisième <em>Dune</em> de Denis Villeneuve s’inspire du <em>Messie de Dune</em>, mais le réalisateur juge que son film s’éloigne trop du roman de Frank Herbert pour en reprendre le titre. L’exemple le plus parlant est la bataille d’ouverture : il suffit d’une phrase à Herbert pour l’évoquer, alors que Villeneuve lui consacre environ quinze minutes à l’écran.</p>
+        <p>Villeneuve décrit le roman comme un huis clos, où l’action passe surtout par les conversations. Au cinéma, il a choisi de privilégier le point de vue du Bene Gesserit, comme dans les deux premiers volets. Numerama revient sur ce parti pris avant la sortie française du film, prévue le 16 décembre.</p>
+        <p><strong>Pourquoi lire :</strong> Un exemple concret de ce qu’un cinéaste choisit de garder, d’écarter ou de développer lorsqu’il adapte un roman.</p>
         <p><strong>Vocabulaire utile</strong></p>
         <ul>
-          <li><strong>majorité absolue</strong> — plus de la moitié des sièges d’une assemblée ; ici, le seuil est de 176.</li>
-          <li><strong>gouvernement de coalition</strong> — gouvernement dans lequel plusieurs partis se partagent les responsabilités après avoir conclu un accord.</li>
-          <li><strong>cordon sanitaire</strong> — stratégie par laquelle des partis refusent de conclure des alliances avec une formation qu’ils veulent tenir à l’écart du pouvoir.</li>
+          <li><strong>adaptation libre</strong> — transposition d’une œuvre qui en modifie certains éléments plutôt que de les reproduire fidèlement.</li>
+          <li><strong>huis clos</strong> — récit dont l’action se déroule dans un espace fermé ou très restreint.</li>
+          <li><strong>parti pris</strong> — choix artistique assumé qui oriente la façon de raconter l’histoire.</li>
         </ul>
       </article>
       <article lang="ja">
-        <h3>日本語 — 独AI企業が翻訳新モデル発表 スピード速く話者のトーンも再現</h3>
-        <p class="source">NHKニュース · 2026-11-30 · <a href="https://news.web.nhk/newsweb/na/nd-20261130de83424">記事を読む</a></p>
-        <p>ドイツの翻訳サービス企業DeepLが、企業向けの新しいAI翻訳モデルを発表した。NHKは、翻訳の処理が速いことを新モデルの特徴の一つとして伝えている。</p>
-        <p>もう一つの特徴は、話し手の声の調子や抑揚を訳した音声にも反映できることだ。発言の内容だけでなく、どんな調子で話したのかも伝えられるという。</p>
-        <p><strong>読む理由：</strong> 音声翻訳が言葉の意味だけでなく、話し方までどう扱うのかに注目できる。</p>
+        <h3>日本語 — 2026年11月 日本の出来事</h3>
+        <p class="meta">nippon.com · <time datetime="2026-12-01">2026年12月1日</time> · <a href="https://www.nippon.com/ja/articles/-/56837">記事を読む</a></p>
+        <p>11月の日本の主な出来事を日付順に振り返る記事。沖縄では火災から7年を経て首里城正殿の復元が完了した。書道をめぐっては、ユネスコの評価機関が無形文化遺産への登録を勧告し、正式な判断は政府間委員会に委ねられた。</p>
+        <p>外交・通商では、高市早苗首相が中国・深圳のAPEC首脳会議に出席し、習近平国家主席と握手を交わしたものの、首脳会談は実現しなかった。米通商代表部は日本などからの輸入品に対する新たな関税案を発表し、日本には最大15％の税率を課す方針を示した。</p>
+        <p><strong>読む理由：</strong> 日付ごとに短く区切られているので、文化財の復元から外交・通商まで、関心のある話題を選んで読める。</p>
         <p><strong>語彙メモ</strong></p>
         <ul>
-          <li><strong>翻訳モデル（ほんやくモデル）</strong> — ある言語の言葉を別の言語に変換するように学習したAI。</li>
-          <li><strong>音声翻訳（おんせいほんやく）</strong> — 話された言葉を別の言語に訳すこと。</li>
-          <li><strong>抑揚（よくよう）</strong> — 話すときの声の上がり下がりや強弱。</li>
+          <li><strong>正殿（せいでん）</strong> — 城や宮殿などの中心となる建物。</li>
+          <li><strong>無形文化遺産（むけいぶんかいさん）</strong> — 芸能や工芸の技術など、形のある物ではなく、人から人へ受け継がれる文化。</li>
+          <li><strong>関税（かんぜい）</strong> — 輸入品などにかけられる税金。</li>
         </ul>
       </article>
-      <article lang="zh">
-        <h3>中文 — 致信习近平后首度现身 中国企业家薛健回应部分争议</h3>
-        <p class="source">德国之声中文网 · 2026-11-29 · <a href="https://www.dw.com/zh/%E8%87%B4%E4%BF%A1%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%90%8E%E9%A6%96%E5%BA%A6%E7%8E%B0%E8%BA%AB-%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E5%AE%B6%E8%96%9B%E5%81%A5%E5%9B%9E%E5%BA%94%E9%83%A8%E5%88%86%E4%BA%89%E8%AE%AE/a-80090862">原文</a></p>
-        <p>旅居日本的文峰集团董事长薛健在致习近平的公开信中称，关税壁垒和民营企业萎缩可能使中国经济在一年左右陷入系统性危机。他还建议习近平放弃连任，并提出设立过渡机构、公开国家财政和债务状况。11月29日，薛健在《不明白播客》的专访中谈及写信缘由，也回应了外界对他收购文峰集团的资金来源和集团财务状况的质疑。</p>
-        <p>报道也交代了企业面临的监管问题：今年7月，文峰股份及其控股股东文峰集团因涉嫌信息披露违规，被中国证监会立案调查。面对外界对集团所持股份质押比例过高的担忧，薛健将这一做法归因于民企融资困难。报道还指出，薛健投资的一家加密通讯公司曾赞助该播客，引发外界对采访独立性的质疑。</p>
-        <p><strong>为什么读：</strong> 这篇报道适合练习辨别财经新闻里的不同说法：哪些是当事人的判断，哪些是外界的质疑，哪些是已经发生的监管行动。</p>
+      <article lang="zh-Hans">
+        <h3>中文 — 中国制造业活动11月再次收缩，出口仍是关键支撑</h3>
+        <p class="meta">RFI 中文 · <time datetime="2026-11-30">2026-11-30</time> · <a href="https://www.rfi.fr/cn/%E6%94%BF%E6%B2%BB/20261130-%E4%B8%AD%E5%9B%BD%E5%88%B6%E9%80%A0%E4%B8%9A%E6%B4%BB%E5%8A%A811%E6%9C%88%E5%86%8D%E6%AC%A1%E6%94%B6%E7%BC%A9%EF%BC%8C%E5%87%BA%E5%8F%A3%E4%BB%8D%E6%98%AF%E5%85%B3%E9%94%AE%E6%94%AF%E6%92%91">原文链接</a></p>
+        <p>中国11月制造业采购经理指数从10月的49.3微升至49.4，但仍低于50的荣枯线。这意味着制造业活动已连续两个月收缩，而不是重回扩张。报道指出，国内需求偏弱，加上能源成本上升，制造企业仍面临压力。</p>
+        <p>汽车和电子产品出口依然强劲，弥补了部分国内需求不足。但出口越重要，贸易政策变化带来的风险也越值得关注：欧盟已对来自中国等地的混合动力汽车实施临时进口限制，美国也提议对包括中国在内的贸易伙伴加征关税。</p>
+        <p><strong>为什么读：</strong> 这篇短文解释了为什么指数回升不等于行业扩张，也说明了出口为何既能支撑经济，又会让经济更容易受到贸易摩擦的冲击。</p>
         <p><strong>词汇笔记</strong></p>
         <ul>
-          <li><strong>实际控制人 (shíjì kòngzhì rén)</strong> — 能够实际支配公司决策的个人或机构，不一定直接持有公司股份。</li>
-          <li><strong>股权质押 (gǔquán zhìyā)</strong> — 把持有的股权作为担保，通常用于获得贷款。</li>
-          <li><strong>信息披露 (xìnxī pīlù)</strong> — 上市公司按规定向投资者公开财务状况、重大事件等信息。</li>
+          <li><strong>采购经理指数 (cǎigòu jīnglǐ zhǐshù)</strong> — 根据企业采购经理的问卷编制，用来判断行业活动较上月是扩张还是收缩。</li>
+          <li><strong>荣枯线 (róngkūxiàn)</strong> — 采购经理指数的分界点50；高于50表示扩张，低于50表示收缩。</li>
+          <li><strong>贸易摩擦 (màoyì mócā)</strong> — 贸易伙伴围绕关税、进口限制等措施产生的争议。</li>
         </ul>
       </article>
     </section>
   </main>
+
+  <footer>
+    <p lang="de">Deutsch — heute keine Lektüre.</p>
+  </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-11-30-1";
+  const key = 'newspaper:read:' + "2026-12-01-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

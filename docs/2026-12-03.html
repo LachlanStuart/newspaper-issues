@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #242722; }
+    body { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.06rem/1.65 Georgia, serif; }
+    header { text-align: center; padding: 1rem 0 1.25rem; border-bottom: 4px double #383e35; }
+    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.55rem; margin: 2rem 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid #b9bdb3; }
+    h3 { font-size: 1.19rem; line-height: 1.4; margin: 0 0 .4rem; }
+    p { margin: .45rem 0; }
+    article + article { border-top: 1px solid #d6d8cf; margin-top: 1.15rem; padding-top: 1.15rem; }
+    a { color: #24574d; text-underline-offset: .15em; }
+    .meta, footer { font: .88rem/1.5 system-ui, sans-serif; color: #525a50; }
+    .practice { margin-top: 2.5rem; border-top: 4px double #383e35; }
+    li + li { margin-top: .25rem; }
+    footer { border-top: 1px solid #b9bdb3; margin-top: 2rem; padding-top: .75rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p class="meta"><time datetime="2026-12-03">Thursday, December 3, 2026</time></p>
+  </header>
+  <main>
+    <section aria-labelledby="cells">
+      <h2 id="cells">Genetics &amp; cell biology</h2>
+      <article>
+        <h3>scTNT predicts cell fate, but a simpler baseline ties at one branch</h3>
+        <p>scTNT learns from inferred developmental sequences using lineage-tracing data or, when lineage barcodes are unavailable, RNA velocity. The study reports better forecasts than population-level methods on held-out early cells. At the monocyte–neutrophil split, it matched a simpler forecast based on the clone with the closest gene-expression profile.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2128280922030326006">Read the scTNT research post on X</a></p>
+      </article>
+      <article>
+        <h3>Family-based GWAS data released for 34 phenotypes</h3>
+        <p>Alex Young announced the release of family-based genome-wide association summary statistics for 34 phenotypes. The within-family estimates give researchers a way to compare results with population-wide studies, where associations can partly reflect population structure or indirect family effects.</p>
+        <p class="meta"><a href="https://x.com/anshulkundaje/status/2128173820905488784">See the GWAS release announcement on X</a></p>
+      </article>
+      <article>
+        <h3>A tougher benchmark is proposed for CellGemma</h3>
+        <p>The discussion proposes testing CellGemma’s predictions of how cells respond to perturbations against a denoised weighted-average baseline from the Virtual Cell Challenge. It calls for using the same reference data and train–test split and for reporting accuracy by distance from the reference: predicting deviations from an average response is not the same as predicting genuinely unfamiliar responses.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2128087581552419171">Read the CellGemma benchmark discussion on X</a></p>
+      </article>
+      <article>
+        <h3>BreWeRY speeds up ancient-DNA alignment while retaining damaged reads</h3>
+        <p>In the authors’ tests, the BreWeRY mapper ran 2.3–3.2 times as fast as <code>bwa aln</code> configured for ancient DNA, while retaining most damaged reads.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2128153925320954290">Read the BreWeRY research post on X</a></p>
+      </article>
+    </section>
+    <section aria-labelledby="proteins">
+      <h2 id="proteins">Proteins &amp; drug discovery</h2>
+      <article>
+        <h3>SCOPe opens API access to 382,349 curated protein domains</h3>
+        <p>Across seven language models, the SCOPe report found that access through MCP raised the average factual-support score from 1.87 to 3.64 out of 4. In a separate analysis, 52.6% of the human AlphaFold models examined had near-full-domain structural matches that BLAST missed under the study’s criteria. Those matches are not formal classifications or proof of common ancestry.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2127759777530814919">Read the SCOPe research post on X</a></p>
+      </article>
+      <article>
+        <h3>Selective BMP agonist reduces retinal malformations in mice</h3>
+        <p>A Baker lab preprint reports that a protein agonist selectively activated cells expressing ACVRL1 and reduced retinal arteriovenous malformations in a mouse model of HHT1. It was less potent than native BMP9 (59 pM versus 11 pM) and had a lower maximum effect. The efficacy result is preclinical.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2128129999253446720">Read the BMP agonist research post on X</a></p>
+      </article>
+      <article>
+        <h3>SIMBA’s binding predictions face stricter tests</h3>
+        <p>SIMBA estimates protein binding affinity and the effects of mutations from sequence alone, including for antibody interactions. The authors report Pearson correlations of 0.681 on a random split, 0.585 on a split based on sequence similarity, and 0.651 when one binding partner was held out. The model beat simpler baselines but does not predict binding poses.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2127760896059732461">Read the SIMBA benchmark post on X</a></p>
+      </article>
+      <article>
+        <h3>Protein Evolution IN Time published with data and model checkpoints</h3>
+        <p>Yun S. Song announced that Protein Evolution IN Time (PEINT) is freely available alongside its data and pretrained model checkpoints.</p>
+        <p class="meta"><a href="https://x.com/anshulkundaje/status/2128220113602273737">See the PEINT publication announcement on X</a></p>
+      </article>
+      <article>
+        <h3>FlexBench targets structure-based small-molecule design</h3>
+        <p>Kyle Swanson announced FlexBench, a Flex Therapeutics benchmark for evaluating AI methods that use structural information to design small molecules.</p>
+        <p class="meta"><a href="https://x.com/anshulkundaje/status/2128175459360006353">See the FlexBench announcement on X</a></p>
+      </article>
+      <article>
+        <h3>Biohub introduces grassp for subcellular proteomics</h3>
+        <p>The graph-based framework is designed to put fragmented mass-spectrometry data into a common format so researchers can combine datasets on where proteins are found within cells.</p>
+        <p class="meta"><a href="https://x.com/anshulkundaje/status/2128323251252396346">See the grassp announcement on X</a></p>
+      </article>
+    </section>
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="de">
+        <h3>Deutsch — USA warnen vor Übergreifen des Ukraine-Krieges auf NATO-Staaten</h3>
+        <p class="meta">Deutsche Welle · 2. Dezember 2026 · <a href="https://www.dw.com/de/usa-warnen-vor-%C3%BCbergreifen-des-ukraine-krieges-auf-nato-staaten/a-80116888">Zum Artikel</a></p>
+        <p>Beim Treffen der NATO-Außenminister in Brüssel warnte US-Außenminister Marco Rubio davor, dass der russische Angriffskrieg auf NATO-Staaten übergreifen könnte. Das Risiko sei in den vergangenen Wochen und Monaten deutlich gestiegen, sagte er. Als Warnzeichen nannte er unter anderem Luftraumverletzungen und Sabotageakte.</p>
+        <p>NATO-Generalsekretär Mark Rutte setzte einen anderen Akzent: Er räumte ein, dass hybride Angriffe viele Menschen verunsichern, betonte aber, dass das Bündnis darauf reagieren könne. Bundesaußenminister Johann Wadephul hob unterdessen die Friedensbereitschaft der Ukraine hervor. Der Beitrag ordnet diese Aussagen ein und berichtet auch über die Folgen neuer Angriffe in der Ukraine und in Russland.</p>
+        <p><strong>Warum lesen:</strong> Der Beitrag zeigt, wie unterschiedlich Rubio und Rutte beim selben Treffen über die Gefahr für das Bündnis sprechen.</p>
+      </article>
+      <article lang="fr">
+        <h3>Français — Louis-Philippe Dalembert entre à l’Académie Goncourt</h3>
+        <p class="meta">ActuaLitté · 1er décembre 2026 · <a href="https://actualitte.com/article/135604/prix-litteraires/louis-philippe-dalembert-entre-a-l-academie-goncourt">Lire l’article</a></p>
+        <p>Élu à l’unanimité le 1er décembre, le romancier et poète haïtien Louis-Philippe Dalembert succède à Didier Decoin au troisième couvert de l’Académie Goncourt. Le jury retrouve ainsi ses dix membres. Pour Dalembert, finaliste en 2021 avec <em>Milwaukee Blues</em> et lauréat du Goncourt de la poésie en 2024, cette élection marque un changement de rôle : il participera désormais aux délibérations du jury.</p>
+        <p>ActuaLitté revient sur le parcours d’un auteur qui a grandi à Port-au-Prince sous la dictature de François Duvalier, a travaillé comme journaliste et a été écrivain en résidence à Berlin. Le portrait donne aussi des pistes de lecture : <em>Avant que les ombres s’effacent</em> s’appuie sur un décret haïtien de 1939 qui permettait de délivrer des passeports à des Juifs, tandis que <em>Mur Méditerranée</em> suit trois femmes qui tentent de rejoindre l’Europe par la mer.</p>
+        <p><strong>Pourquoi lire :</strong> Le portrait éclaire le fonctionnement du jury Goncourt et donne deux bonnes portes d’entrée dans l’œuvre de son nouveau membre.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>troisième couvert</strong> — nom donné au siège numéro trois à la table de l’Académie Goncourt.</li>
+          <li><strong>écrivain en résidence</strong> — auteur accueilli pour une durée déterminée par une institution afin d’écrire, parfois aussi de rencontrer le public ou d’enseigner.</li>
+          <li><strong>décret-loi</strong> — texte pris par le pouvoir exécutif qui a force de loi.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — ゲームフリークの完全新作スマホゲーム『雨のちハレ女』12月17日配信へ。全国のリアル天気と連動する、魔法少女お天気バトル</h3>
+        <p class="meta">AUTOMATON · 2026-12-02 · <a href="https://automaton-media.com/articles/newsjp/20261202-482197">記事を読む</a></p>
+        <p>ゲームフリークは、スマートフォン向けの新作『雨のちハレ女』を12月17日に基本プレイ無料で配信する。プレイヤーは「ハレ女」と呼ばれる少女たちを操作し、放置されたゴミから生まれ、異常気象を引き起こす「ヤミクモ」に立ち向かう。</p>
+        <p>特徴は、実際の天気予報がゲームの作戦に関わることだ。地図に表示される予報を見てキャラクターを選び、戦闘ではその地域の週間天気予報が魔法を使うための「天気力」になる。魔法に必要な衣装「ハレ着」は一度着ると洗濯するまで使えないため、別の衣装で戦いながら洗濯も進めることになる。</p>
+        <p><strong>読む理由：</strong> 週間天気予報や洗濯といった身近なものが、ゲームの戦略にどう組み込まれるのかが分かる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>基本プレイ無料（きほんプレイむりょう）</strong> — ゲームを始めて遊ぶのに料金がかからず、一部のアイテムなどが有料の場合がある方式。</li>
+          <li><strong>異常気象（いじょうきしょう）</strong> — ある地域や時期の平年の状態から大きく外れた気象現象。</li>
+          <li><strong>週間天気予報（しゅうかんてんきよほう）</strong> — およそ一週間先までの天気や気温などを示す予報。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 中韩自贸协定解读：电影游戏最惠国待遇，能让限韩令松动吗？</h3>
+        <p class="meta">端传媒 · 2026-12-03 · <a href="https://theinitium.com/20261203-mainland-ten-years-of-hallyu-ban-and-film-control-zh-hans/">原文链接</a></p>
+        <p>中韩宣布自贸协定第二阶段谈判实质性完成。韩方随后表示，中国将在电影和游戏领域给予韩国最惠国待遇。双方也同意把合拍范围从电影扩大到电视剧、动画、综艺和纪录片。这些承诺被视为文化交流回暖的信号，但并不意味着韩国电影已经能重返中国院线。</p>
+        <p>报道回顾了“萨德”风波后的十年：韩国艺人在中国举办演出越来越难，韩剧淡出主流平台，韩国电影也鲜少在院线上映。与此同时，中方表示从未实施过所谓“限韩令”。文章也把这段历史与近期部分日本电影在华推迟上映的情况对照，追问没有公开禁令时，限制是如何在实际中发生的。</p>
+        <p><strong>为什么读：</strong> 这篇报道把贸易谈判里的承诺和观众实际能看到哪些电影放在一起，解释两者为什么不能画等号。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>最惠国待遇 (zuì huì guó dài yù)</strong> — 在约定范围内，给予对方的待遇不低于给予其他国家的待遇。</li>
+          <li><strong>预审 (yù shěn)</strong> — 在正式审批前对内容进行的初步审查。</li>
+          <li><strong>合拍 (hé pāi)</strong> — 由不同国家或地区的制作方共同拍摄影视作品。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>Source note: The X AI Research feed was unavailable for this edition.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-03-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

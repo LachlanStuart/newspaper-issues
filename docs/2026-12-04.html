@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f6f0; color: #242722; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    .page { max-width: 76rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+    .masthead { text-align: center; padding: 1.25rem 0; border-top: 5px solid #242722; border-bottom: 1px solid #77796f; }
+    h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 1rem; }
+    h3 { font-size: 1.18rem; line-height: 1.35; margin: 0 0 .35rem; }
+    p { margin: 0 0 .7rem; }
+    a { color: #24594e; text-underline-offset: .15em; }
+    .masthead time, .links, .source, .note { font: .9rem/1.5 system-ui, sans-serif; color: #545950; }
+    section { padding: 1.4rem 0; border-bottom: 1px solid #b9b9ae; }
+    .stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.1rem 2rem; }
+    .stories article { border-top: 1px solid #d5d5ca; padding-top: .75rem; }
+    .language { border-top: 4px double #77796f; margin-top: 1.5rem; border-bottom: 0; }
+    .language article { max-width: 52rem; margin: 0 0 1.6rem; padding-top: .9rem; border-top: 1px solid #d5d5ca; }
+    .language ul { margin: 0; padding-inline-start: 1.4rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>News</h1>
+      <time datetime="2026-12-04">Friday, December 4, 2026</time>
+    </header>
+    <main>
+      <section aria-labelledby="agents">
+        <h2 id="agents">AI agents &amp; evaluation</h2>
+        <div class="stories">
+          <article>
+            <h3>Coding agent uses one-fifteenth as many answer tokens after studying a codebase</h3>
+            <p>Stanford AI Lab reports that an agent answered just as accurately after studying the codebase in advance, while using one-fifteenth as many tokens in its answers. Reasoning ahead while waiting for tool results also let agents make progress up to twice as fast.</p>
+            <p class="links"><a href="https://x.com/StanfordAILab/status/2128572765066408099">Stanford AI Lab</a> · <a href="https://t.co/B6hRXAb8E1">Research</a></p>
+          </article>
+          <article>
+            <h3>Three-agent conversations converge on the same ideas</h3>
+            <p>In a <em>Nature Machine Intelligence</em> study summarized by Valerio Capraro, three language-model agents talked for up to 1,000 rounds without a topic or outside input. They increasingly rephrased the same points, a pattern the authors call semantic collapse. The team tested 13 interventions, including giving the agents distinct researcher personas.</p>
+            <p class="links"><a href="https://x.com/ValerioCapraro/status/2128185830896177514">Valerio Capraro’s summary</a></p>
+          </article>
+          <article>
+            <h3>OCR models can be more useful when they make different mistakes</h3>
+            <p>Drawing on an open-weight OCR pipeline, Ross Wightman argues that performance on the documents you actually need to read matters more than benchmark rank. Combining models with different language strengths and failure modes can work better than relying on a single benchmark leader.</p>
+            <p class="links"><a href="https://x.com/wightmanr/status/2128514029077614853">Ross Wightman’s post</a></p>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="models">
+        <h2 id="models">Models &amp; tooling</h2>
+        <div class="stories">
+          <article>
+            <h3>MedGemma 2 runs locally on Apple silicon</h3>
+            <p>Prince Canuma reports that the 4-bit MLX-VLM weights are 5.16 GB for E4B and 15.35 GB for 26B-A4B. Both models accept text, images and video; E4B also accepts audio. The larger model is configured for a 256K context window, but Google reports validation up to 128K for both.</p>
+            <p class="links"><a href="https://x.com/Prince_Canuma/status/2128592523765661933">Prince Canuma’s post</a> · <a href="https://t.co/D7F2SUAomC">Technical post</a> · <a href="https://t.co/Tn6fnqWQZy">Model collection</a></p>
+          </article>
+          <article>
+            <h3>MiniMax M4 pairs sparse attention with a lookahead indexer</h3>
+            <p>Yifan Zhang notes that M4’s block-sparse multi-query attention shares keys and values and uses a head dimension of 256. Its lookahead indexer uses a head dimension of 128.</p>
+            <p class="links"><a href="https://x.com/yifanzhang_/status/2128527283464065322">Yifan Zhang’s post</a></p>
+          </article>
+          <article>
+            <h3>Varloop already supports terminal KV-cache sharing</h3>
+            <p>Songlin Yang points to the existing <code>loop_share_cache=True</code> option. In a follow-up, Jacob Jiang notes that vLLM exposes it for Varloop checkpoints through <code>--hf-overrides</code>.</p>
+            <p class="links"><a href="https://x.com/SonglinYang4/status/2128450454782874108">Original post</a> · <a href="https://x.com/SonglinYang4/status/2128554708596142547">Follow-up</a> · <a href="https://t.co/X5SPvuEZJt">Implementation</a></p>
+          </article>
+          <article>
+            <h3>Extra model loops may yield diminishing returns</h3>
+            <p>In a thread shared by Songlin Yang, @joncopewilliams argues that each additional loop in a looped language model yields a smaller performance gain.</p>
+            <p class="links"><a href="https://x.com/SonglinYang4/status/2128716599989551453">Thread</a></p>
+          </article>
+          <article>
+            <h3>Small vision experiment tests distillation as a first stage</h3>
+            <p>Ross Wightman reports an early positive signal from applying distillation to in-fusion vision weights at small scale. He still describes a pretrained ViT encoder as the lower-risk choice for the architecture under discussion.</p>
+            <p class="links"><a href="https://x.com/wightmanr/status/2128565399335977086">Ross Wightman’s post</a></p>
+          </article>
+          <article>
+            <h3>Hugging Face adds Lean support</h3>
+            <p>Georgia Channing points to new Hugging Face support for Lean, a language used to write and check formal mathematical proofs.</p>
+            <p class="links"><a href="https://x.com/cgeorgiaw/status/2128560478121283790">Georgia Channing’s post</a> · <a href="https://t.co/hQf4VoYWnh">Lean resource</a></p>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="medicine">
+        <h2 id="medicine">Biomedicine &amp; molecular research</h2>
+        <div class="stories">
+          <article>
+            <h3>Independent retest finds weak or off-target binding in designed nanobodies</h3>
+            <p>Diego del Alamo reports that 78 of 124 published de novo nanobodies did not bind their intended targets strongly enough to fit a dissociation constant. Of the 46 that cleared that threshold, 21 showed evidence of off-target binding.</p>
+            <p class="links"><a href="https://x.com/DdelAlamo/status/2128585706456883619">Diego del Alamo’s report</a></p>
+          </article>
+          <article>
+            <h3>Tumor T-cell repertoires carry a signal for immunotherapy response</h3>
+            <p>LAMINA-TCR achieved a stratified AUROC of 0.708 across four public melanoma and urothelial cancer cohorts totaling 103 patients, without fitting to clinical outcomes. The model attributes scores to peptide, HLA and T-cell receptor motifs. Shuffling neoantigens reduced AUROC to about 0.600, and scores from matched blood samples were not significantly associated with response.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2128496251864048083">LAMINA-TCR report</a></p>
+          </article>
+          <article>
+            <h3>Engineered protein circuits target cancer cells</h3>
+            <p>The Elowitz Lab announced a <em>Science</em> study on selective cell killing. Niko McCarty highlighted the cancer application: detecting and destroying cancer cells.</p>
+            <p class="links"><a href="https://x.com/anshulkundaje/status/2128692311987257624">Study announcement</a></p>
+          </article>
+          <article>
+            <h3>PARP inhibitors induce DNA rearrangements at centromeres</h3>
+            <p>A <em>Nature</em> study shared by razoralign reports that PARP inhibitors, a class of drugs used in cancer treatment, induce DNA rearrangements at centromeres.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2128534260218999156">Study post</a></p>
+          </article>
+          <article>
+            <h3>MACH2 infers routes of metastatic spread</h3>
+            <p><em>Nature Methods</em> highlighted a computational method that reconstructs parsimonious histories of how cancer spread between sites. The routes are inferred, not directly observed.</p>
+            <p class="links"><a href="https://x.com/naturemethods/status/2128552043509858649">Nature Methods</a></p>
+          </article>
+          <article>
+            <h3>PENNe combines a learned force field with long-range physics</h3>
+            <p>The authors report a mean absolute interaction-energy error of 0.26 kcal/mol against coupled-cluster references across 449 protein–ligand cutouts, and simulations of about 100,000 atoms on one GPU. A miniprotein reached a near-native fold in one of two unbiased 100 ns runs.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2128496726705312060">PENNe benchmark</a></p>
+          </article>
+          <article>
+            <h3>PET’s protein variant scores improve most on insertions and deletions</h3>
+            <p>On ProteinGym, PET’s Spearman correlation rose from 0.215 to 0.491 for insertions and deletions, versus 0.397 to 0.432 for substitutions. PoET still scored higher on insertions and deletions, at 0.517.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2128497912745439247">ProteinGym comparison</a></p>
+          </article>
+          <article>
+            <h3>Short-peptide allergenicity benchmark reports a gain</h3>
+            <p>AlgPred3 reported an AUROC of 0.81, versus about 0.76 for protein language model approaches. The benchmark relies on weakly supported negative labels and lacks a fully independent external cohort.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2128497388730069309">AlgPred3 benchmark</a></p>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="genomics">
+        <h2 id="genomics">Gene regulation &amp; single-cell methods</h2>
+        <div class="stories">
+          <article>
+            <h3>TusoAI benchmarks automated bioinformatics method development</h3>
+            <p>The authors report improvements of 4.3–40.6% on five of nine single-cell and spatial tasks, with performance matching existing methods on the other four. They report 4.9–59.8× speedups on eight tasks under a $10 LLM API budget, which does not represent total compute cost. A separate application, TusoVEP, outperformed AlphaGenome on 14 of 19 regulatory variant-effect tasks.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2128497621228806613">TusoAI benchmark</a></p>
+          </article>
+          <article>
+            <h3>Disordered regions help explain how yeast transcription factors bind DNA</h3>
+            <p>A study shared by Anshul Kundaje combines binding assays, cellular binding profiles and computational models to examine how regions outside the canonical DNA-binding domain shape specificity in three related yeast transcription factors.</p>
+            <p class="links"><a href="https://x.com/anshulkundaje/status/2128549941824065778">Study post</a></p>
+          </article>
+          <article>
+            <h3>ISOMPRA measures two layers of gene regulation in parallel</h3>
+            <p><em>Nature Methods</em> highlighted a massively parallel reporter assay that distinguishes how regulatory elements affect transcription from their effects after transcription.</p>
+            <p class="links"><a href="https://x.com/naturemethods/status/2128564083213615349">Nature Methods</a></p>
+          </article>
+          <article>
+            <h3>General-purpose models beat specialists when given a list of cell types</h3>
+            <p>In a cell annotation comparison shared by razoralign, specialist models improved on their base model. But when asked to choose from a list of candidate cell types, nine of 11 general-purpose language models outperformed every specialist tested. The result is specific to that candidate-list setup.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2128662849950208319">Cell annotation comparison</a></p>
+          </article>
+          <article>
+            <h3>Cell State Language proposes gene programs as tokens for virtual cells</h3>
+            <p>The proposal represents each cell state as a sparse combination of co-regulated programs defined across molecular modalities, rather than as individual gene tokens. It offers eight falsifiable predictions for testing whether the representation helps.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2128653653171204375">Cell State Language proposal</a></p>
+          </article>
+          <article>
+            <h3>TRACE separates which genes contribute from how much signal is present</h3>
+            <p>To reconstruct spatial gene expression, TRACE uses spatial topology to allocate relative expression first across gene modules and then among individual genes. It predicts the overall count scale separately.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2128653967316136302">TRACE method</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="language" aria-labelledby="practice">
+        <h2 id="practice">Language practice</h2>
+        <article lang="fr">
+          <h3>Français — Paris restitue à la Guyane six dépouilles d'Amérindiens gardées au Musée de l'Homme</h3>
+          <p class="source">RFI · <time datetime="2026-12-04">4 décembre 2026</time> · <a href="https://www.rfi.fr/fr/france/20261204-paris-restitue-%C3%A0-la-guyane-six-d%C3%A9pouilles-d-am%C3%A9rindiens-gard%C3%A9es-au-mus%C3%A9e-de-l-homme">Lire l’article</a></p>
+          <p>Après deux cérémonies d’hommage à Paris, les dépouilles de six personnes issues des peuples Kali’na et Arawak ont quitté la capitale le 3 décembre pour la Guyane. Ces personnes faisaient partie d’un groupe de 33 hommes, femmes et enfants emmenés en métropole en 1892 pour être exhibés au Jardin d’acclimatation. Plus de 130 ans après leur mort, une veillée et des funérailles coutumières sont prévues à Iracoubo.</p>
+          <p>RFI revient sur l’obstacle juridique qui a longtemps empêché ce retour : une institution publique ne peut pas céder librement ce qui appartient à ses collections. Une loi promulguée en juin a créé une exception pour les six dépouilles et huit moulages. Le reportage donne aussi la parole à la présidente d’une association guyanaise, pour qui ce retour doit faire connaître l’histoire des personnes exhibées.</p>
+          <p><strong>Pourquoi lire :</strong> Le reportage montre comment une demande de sépulture digne a conduit à une exception au droit des collections publiques.</p>
+          <p><strong>Vocabulaire utile</strong></p>
+          <ul>
+            <li><strong>inaliénabilité du patrimoine public</strong> — principe qui empêche de céder librement les biens appartenant au domaine public.</li>
+            <li><strong>restitution</strong> — remise d’un bien ou de restes humains à ceux qui en réclament légitimement le retour.</li>
+            <li><strong>funérailles coutumières</strong> — obsèques célébrées selon les rites et les usages d’une communauté.</li>
+          </ul>
+        </article>
+        <article lang="ja">
+          <h3>日本語 — 自社データセンターでClaudeやChatGPTを運用可能に 「AWS AI Factories」がサービス拡充へ</h3>
+          <p class="source">ITmedia NEWS · <time datetime="2026-12-04">2026年12月4日</time> · <a href="https://www.itmedia.co.jp/news/article/2612/04/2000003713">記事を読む</a></p>
+          <p>米アマゾン・ウェブ・サービス（AWS）は、企業が自社のデータセンター内でChatGPTやClaudeを利用できるようにすると発表した。AWSが顧客の施設にサーバーやストレージなどを設置してAI基盤を構築し、Amazon Bedrockを通じてOpenAIとAnthropicのモデルを提供する。現時点ではプレビュー版だ。</p>
+          <p>ポイントは、企業がデータを自社の施設内に置いたまま、AIモデルの運用をAWSに任せられることだ。記事では、AWSのクラウド基盤を顧客の施設に持ち込む既存サービス「AWS Outposts」との違いにも触れ、今回の拡充がAIに特化した大規模な基盤を対象にしていると説明している。</p>
+          <p><strong>読む理由：</strong> 企業が生成AIを導入する際に、データを置く場所とシステムの運用を担う会社をどう分けられるのかが分かる。</p>
+          <p><strong>語彙メモ</strong></p>
+          <ul>
+            <li><strong>オンプレミス（おんぷれみす）</strong> — システムを自社の施設内に設置して稼働させる形態。</li>
+            <li><strong>マネージドサービス（まねーじどさーびす）</strong> — システムの運用や保守を提供事業者が担うサービス。</li>
+            <li><strong>AI基盤（えーあいきばん）</strong> — AIモデルを動かすためのサーバーやネットワーク、ソフトウェアなどの環境。</li>
+          </ul>
+        </article>
+        <article lang="zh-Hans">
+          <h3>中文 — 西南玩家集合：首届IF游戏展将于12月4日早鸟票正式开售</h3>
+          <p class="source">机核 · <time datetime="2026-12-04">2026-12-04</time> · <a href="https://www.gcores.com/articles/223100">原文</a></p>
+          <p>首届IF游戏展将于2027年1月2日在成都中国—欧洲中心云端剧场举行，早鸟票于12月4日开售。展会设有约2000平方米的试玩空间，已有80多款游戏报名，首批公布了35款。</p>
+          <p>参展作品既有成都本地团队的新作，也有个人开发者制作的独立游戏试玩版。一些作品将在现场首次公开亮相。玩家不仅能提前上手尚未发售的游戏，还能和制作人聊聊设计思路，当面提建议。</p>
+          <p><strong>为什么读：</strong> 这篇报道从一场成都新展切入，看看国产游戏开发者和玩家怎样在线下见面、交流。</p>
+          <p><strong>词汇笔记</strong></p>
+          <ul>
+            <li><strong>早鸟票 (zǎoniǎo piào)</strong> — 在常规售票阶段之前发售的票，通常有优惠或额外福利。</li>
+            <li><strong>试玩版 (shìwán bǎn)</strong> — 供玩家提前体验部分内容或核心玩法的游戏版本。</li>
+            <li><strong>首曝 (shǒupù)</strong> — 游戏媒体用语，指首次公开一款作品或它的画面、玩法等信息。</li>
+          </ul>
+        </article>
+        <p class="note" lang="de">Deutsch — Heute keine Lektüre von <a href="https://www.deutschlandfunkkultur.de/">Deutschlandfunk Kultur</a>.</p>
+      </section>
+    </main>
+  </div>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-04-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

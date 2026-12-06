@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f8f6f0; color: #242621; }
+    body { max-width: 72rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem; font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-block: 4px double #585b51; padding: 1rem 0; }
+    h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.55rem; margin: 2rem 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid #96988e; }
+    h3 { font-size: 1.12rem; line-height: 1.4; margin: 0 0 .3rem; }
+    p { margin: 0 0 .65rem; }
+    a { color: #20594d; text-underline-offset: .15em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.15rem 2rem; }
+    article { border-bottom: 1px solid #d5d5cb; padding-bottom: .7rem; }
+    .meta, header time, footer { font: .88rem/1.5 system-ui, sans-serif; color: #50534b; }
+    .practice { margin-top: 2.5rem; border-top: 4px double #585b51; }
+    .practice article { max-width: 50rem; margin: 0 auto 1.4rem; }
+    .practice ul { margin-top: 0; }
+    footer { border-top: 1px solid #d5d5cb; margin-top: 1.5rem; padding-top: .8rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <time datetime="2026-12-06">Sunday, December 6, 2026</time>
+  </header>
+  <main>
+    <section aria-labelledby="systems">
+      <h2 id="systems">AI &amp; computing</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/TheAITimeline/status/2129130907454087325">SimpleHC cuts added training overhead from 7% to 2.4%</a></h3>
+          <p>SimpleHC keeps learned read and write gates but drops mixing between residual streams and shares operations across groups of layers to reduce memory traffic. The AI Timeline reports the overhead drop at the largest hidden size tested, alongside a score of 63.1% versus 62.9% for mHC on a 30B mixture-of-experts model.</p>
+          <p class="meta">The AI Timeline · <a href="https://t.co/E8XOFVFmgx">Research link</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/rapidmlx/status/2128922602962104701">Qwen4 runs slower and uses more RAM in a local test</a></h3>
+          <p>Rapid-MLX reports that Qwen4-35B-A3B ran three times slower and used 11 GB more RAM out of the box than its Qwen3.6 comparison. It attributes the slowdown to four-stream Hyper-Connections at batch size one and sparse-attention overhead on short prompts, and much of the extra memory to a 20B-parameter n-gram table. In a separate test, Sebastian Raschka reports little decoding penalty from offloading the table to SSD.</p>
+          <p class="meta">Rapid-MLX · <a href="https://x.com/rasbt/status/2128927958647926911">llama.cpp follow-up</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2129267055279190023">A small weight edit raises Qwen’s MedQA score</a></h3>
+          <p>OpenMed reports that editing 0.2% of Qwen3.5-0.8B’s weights without training raised accuracy from 32.5% to 47.1% on 1,273 MedQA questions. A same-size random edit scored 32%. The number of answers that hit the token limit without finishing fell from 233 to one.</p>
+          <p class="meta">OpenMed · <a href="https://t.co/UuLB0qoLXi">Model card and evaluation files</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2129206661030232471">8-bit MedVL matches 93% of the full model’s answers</a></h3>
+          <p>In OpenMed’s expanded VQA-RAD comparison, the 8-bit and 4-bit variants matched the full model’s exact answers 93% and 77% of the time, respectively. Agreement is not accuracy: on 248 yes/no questions, the full, 8-bit and 4-bit models answered 190, 191 and 181 correctly. The comparison excluded questions with answers longer than 64 tokens.</p>
+          <p class="meta">OpenMed · <a href="https://t.co/uulwqtdvcM">Dataset</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/slimcat0101/status/2129265897416392808">A layout model straightens a 1939 front page</a></h3>
+          <p>Cheng Cui demonstrates PaddleOCR-VL-1.8’s 34M-parameter layout model on a front page skewed by about 40 degrees, straightening the scan and reading it by column. Ross Wightman reports little gain over his existing PDF extraction setup but plans to try it on a workload heavier in scans and faxes.</p>
+          <p class="meta">Cheng Cui · <a href="https://x.com/wightmanr/status/2129366231774032312">Pipeline comparison</a></p>
+        </article>
+        <article>
+          <h3><a href="https://spaces.ac.cn/archives/12036">How a tokenizer learns where words begin and end</a></h3>
+          <p>Spaces AC examines how to infer word boundaries from unlabeled text. BytePiece applies an algorithm the author had proposed earlier; the new contribution is using that algorithm to train a tokenizer.</p>
+          <p class="meta">科学空间 / Spaces AC</p>
+        </article>
+        <article>
+          <h3><a href="https://spaces.ac.cn/archives/12029">The reasoning behind two GDN2 stability fixes</a></h3>
+          <p>A follow-up revisits a potential instability in GDN2. Both proposed fixes rely on a simpler condition that guarantees the desired property but is not necessary for it to hold.</p>
+          <p class="meta">科学空间 / Spaces AC</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2129396241348055386">Attention residuals lead a latent-feedback comparison</a></h3>
+          <p>In a follow-up shared by Songlin Yang, attention residuals again performed best among the designs tested for latent feedback. Hyper-Connections did not pair well with it in the comparison.</p>
+          <p class="meta">Songlin Yang</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/hardmaru/status/2129371565410459986">What breaks when looped language models run deeper?</a></h3>
+          <p>Sakana AI announced a workshop spotlight for a paper examining what goes wrong when looped language models are run at greater depth.</p>
+          <p class="meta">Sakana AI</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/hardmaru/status/2129371546468917408">Dream-Cubed trains on billions of Minecraft cubes</a></h3>
+          <p>Sakana AI announced a workshop spotlight for Dream-Cubed, a project that uses billions of cubes to train a model for controllable generation in Minecraft.</p>
+          <p class="meta">Sakana AI</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/steipete/status/2129360906899632244">An OpenClaw deployment cuts cache rebuilds by a factor of three</a></h3>
+          <p>On an instance handling more than 10 billion tokens a day, investigating cache breaks raised the reported cache rate from 94% to 98% and cut rebuilds to a third of their previous frequency.</p>
+          <p class="meta">@obviyus, via Peter Steinberger</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/steipete/status/2129290623488508209">mcpfs presents MCP servers as filesystems</a></h3>
+          <p>OpenAI’s open-source mcpfs gives users a filesystem interface to Model Context Protocol servers.</p>
+          <p class="meta">@mathieu_brglt, via Peter Steinberger</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="life">
+      <h2 id="life">Life sciences</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2129243232576168220">Pain genetics study spans more than 1.2 million people</a></h3>
+          <p>The study looks for genetic associations across several dimensions of pain, including where genetic effects are shared across pain traits.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2129127694944342359">Proteins that vary together point to possible regulators</a></h3>
+          <p>Researchers use patterns of natural covariation among proteins to predict regulators, then test those predictions with targeted perturbations. Protein transport illustrates how the approach turns observational data into a testable hypothesis.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2129230309740978180">Flow helps human cardiac organoids mature</a></h3>
+          <p>Researchers report that flow improved functional maturation in vascularized heart organoids made with cardiomyocytes derived from human embryonic stem cells.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227802482454917">LASSI tests antibody variant prediction on unfamiliar binding systems</a></h3>
+          <p>On held-out antibodies and antigens, LASSI reports rank correlations of about 0.55 for its sequence-only model and 0.58 for its structure-aware model, against 0.37 for the strongest pretrained baseline. The yeast assay covers single substitutions in antibodies that already bind; it does not establish performance for combinations of mutations or in mammalian systems.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227912767570169">ProtFunc predicts where ligands bind and what kind they are</a></h3>
+          <p>Across 29 ligand classes, the joint model reports an end-to-end micro-F1 of 0.739, versus 0.602 for a separate pocket detector and classifier. A ligand-only model did better when given annotated pockets, and specialized models still ranked individual residues better.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227563021275591">GROVE separates sequence novelty from functional specificity</a></h3>
+          <p>Retrieving exact reference sequences can beat generators on overlap metrics, while novel outputs can still rank poorly for their assigned function. In one computational benchmark, 9.74% of 780 outputs ranked the assigned function first and 28.08% placed it in the top five. Neither result experimentally confirms function.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227712040751210">GPA benchmarks predicted enhancer activity against sequence diversity</a></h3>
+          <p>GPA was competitive on a computational enhancer benchmark, though some baselines also retained sequence diversity. The comparison did not establish that the designs are active in cells.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227487406399847">CassavaLLM brings crop literature and omics data into one tool</a></h3>
+          <p>The assistant can retrieve genome annotations and data from about 1,810 transcriptome and 30 metabolome datasets. It scored 75.1 versus 57.0 on 50 expert-validated questions graded by a language model. Only CassavaLLM had external retrieval, so the comparison does not isolate the effect of fine-tuning. Hallucinations remain a limitation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="ideas">
+      <h2 id="ideas">Ideas &amp; commentary</h2>
+      <p class="meta">From LessWrong</p>
+      <div class="grid">
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning">Does protein-folding performance generalize?</a></h3>
+          <p>The author reports that Claude Mythos relied mainly on recall and local structural cues, trailing specialized models on unfamiliar protein folds.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/E8xAPWLcsemKeenMm/ai-makes-breakthroughs-in-cryptography">What the AI cryptography claims actually say</a></h3>
+          <p>A timeline separates Anthropic’s published theoretical results from reported private disclosures behind calls to accelerate post-quantum migration. It treats neither as evidence of a public practical break.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/ejgo6gdbGiZoyjqQZ/hillclimbing-perplexity-is-bad-for-chain-of-thought">When models perform better without written reasoning</a></h3>
+          <p>The authors find that lower base-model perplexity correlates with stronger performance without written reasoning. They urge frontier labs to publish measurements of the relationship because it could make visible reasoning less useful for safety monitoring.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/WbE3nQQ2pYCJSTyD8/why-i-m-scared-about-ai">Why I’m scared about AI</a></h3>
+          <p>The author draws on security incidents, rapid progress in mathematics and coding, and firsthand workplace experience to argue for stronger oversight of AI developers.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/mPFHKz3QB9DFK2qWv/social-security-between-humanity-and-misaligned-asi-can">Could successor AIs pay humans a pension?</a></h3>
+          <p>An economic model describes how self-interested superintelligent AIs might pay pensions to predecessors, including humans. The argument assumes sustained exponential growth and that alignment is impossible.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/9kdGAAmhLWiwNrRRk/i-am-a-passenger">I am a passenger</a></h3>
+          <p>An essay about the relief of not being in control, from flying as a passenger to imagining life alongside powerful AI.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/f9Fj2goSWPzmCedCr/llm-novelty-vs-the-credulity-of-kids">A parrot, a theorem and what counts as surprising</a></h3>
+          <p>A fictional parrot goes from plausible chatter to proving a theorem. The author uses the parable to explain why recent AI progress might feel less surprising to younger users who grew up with chatbots.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/Z9CB8Hd3fHYFfKqyQ/having-a-blog-is-like-having-a-github-but-for-think-y-jobs">A blog can work like a code portfolio</a></h3>
+          <p>The author gives examples of public writing opening doors to jobs, collaborations and research funding.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/HkHjeARhiukjP7B9k/i-went-to-a-shrimp-welfare-protest">A shrimp welfare campaign, two years on</a></h3>
+          <p>A participant reviews Tesco’s progress since a campaign won new welfare commitments, noting that the protest’s effect is hard to separate from ongoing negotiations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+
+      <article lang="fr">
+        <h3>Français — Le jour où la Nasa a fourni une centaine de tampons à Sally Ride pour une semaine dans l’espace</h3>
+        <p class="meta">Numerama · 5 décembre 2026 · <a href="https://www.numerama.com/sciences/2389853-le-jour-ou-la-nasa-a-fourni-une-centaine-de-tampons-a-sally-ride-pour-une-semaine-dans-lespace.html">Lire l’article</a></p>
+        <p>En juin 1983, Sally Ride devient la première Américaine à aller dans l’espace. À bord de la navette Challenger, son équipage doit déployer des satellites et mener des expériences en six jours. Avant le départ, les ingénieurs de la Nasa, qui n’a encore jamais envoyé de femme dans l’espace, lui demandent si une centaine de tampons suffira pour le voyage. À leurs yeux, mieux vaut prévoir large au cas où le vol se prolongerait ; pour Ride, la quantité peut être réduite de moitié sans problème.</p>
+        <p>Numerama rapproche cet épisode des questions posées à Ride lors des conférences de presse : un journaliste lui demande même si elle pleure quand les choses tournent mal au travail. En revenant sur la préparation du vol, l’article distingue les incertitudes réelles sur les effets de l’impesanteur des idées reçues auxquelles l’astronaute devait répondre.</p>
+        <p><strong>Pourquoi lire :</strong> Un détail de la trousse de bord révèle à la fois les défis pratiques d’un premier vol et les préjugés auxquels Sally Ride a dû faire face.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>spécialiste de mission</strong> — membre de l’équipage chargé de tâches scientifiques ou techniques, par opposition au pilote.</li>
+          <li><strong>déployer un satellite</strong> — libérer un satellite depuis le véhicule qui le transporte pour qu’il poursuive sa mission en orbite.</li>
+          <li><strong>impesanteur</strong> — état dans lequel on ne ressent plus son poids, comme à bord d’un véhicule en orbite.</li>
+        </ul>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — ホンダ社長に四竈氏昇格へ＝４９歳、経営立て直し―三部氏は会長で調整</h3>
+        <p class="meta">nippon.com（時事通信） · 2026年12月5日 · <a href="https://www.nippon.com/ja/articles/-/58457">記事を読む</a></p>
+        <p>ホンダは、四輪車の開発に携わってきた49歳の四竈真人取締役を、2027年4月に社長へ昇格させる方針を固めた。三部敏宏社長は会長に退く方向で調整している。四竈氏は、一定の条件下で車が運転を担う「レベル3」の市販車の開発に携わり、ソフトウエアの更新で機能を高める車の開発も主導してきた。</p>
+        <p>経営面では、電気自動車（EV）戦略の見直しに伴い、2026年3月期の連結純損益が4000億円を超える赤字となり、中国での販売も落ち込んでいる。一方、経営統合の協議が破談になった日産とは、車載ソフトウエアの中核技術を共通化することで合意しており、バッテリーなどでも協業を広げられるかが課題となる。</p>
+        <p><strong>読む理由：</strong> 技術畑出身の次期社長に、EV戦略の立て直しと日産との協業という二つの課題が託される背景が分かる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>連結純損益（れんけつじゅんそんえき）</strong> — 親会社と子会社を一つのグループとして計算した最終的な利益または損失。</li>
+          <li><strong>レベル3（レベルさん）</strong> — 一定の条件下でシステムが運転を担い、要請があれば運転者が引き継ぐ自動運転の段階。</li>
+          <li><strong>協業（きょうぎょう）</strong> — 複数の企業が、技術開発や生産などの事業で協力すること。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 德国外长访华前喊话：用对俄影响力结束战争</h3>
+        <p class="meta">DW 中文 · 2026年12月5日 · <a href="https://www.dw.com/zh/德国外长访华前喊话用对俄影响力结束战争/a-80148797">阅读原文</a></p>
+        <p>德国外长瓦德富尔12月5日启程前往巴基斯坦和中国。他希望两国利用与莫斯科的关系，推动俄方就结束俄乌战争展开谈判。他特别指出，中国是联合国安理会常任理事国，在推动和谈方面负有特殊责任；他也欢迎中方认同欧洲应参与谈判。</p>
+        <p>瓦德富尔计划于12月7日在北京与中国外长王毅举行第九轮中德外交与安全战略对话。除了俄乌战争，双方还将讨论市场准入、贸易失衡和稀土出口等问题。报道也回顾了他去年一度推迟的访华行程，以及中方当时表示愿意考虑向德国企业发放稀土出口通用许可的背景。</p>
+        <p><strong>为什么读：</strong> 这篇报道把德国对俄乌和谈的立场与中德贸易议程放在一起，便于看清柏林此行有哪些具体诉求。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>常任理事国 (chángrèn lǐshìguó)</strong> — 在联合国安理会拥有固定席位、无需定期改选的国家。</li>
+          <li><strong>市场准入 (shìchǎng zhǔnrù)</strong> — 企业或产品进入某个市场所需满足的条件和规则。</li>
+          <li><strong>贸易失衡 (màoyì shīhéng)</strong> — 一方对另一方的出口额与进口额相差较大的情况。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p lang="de">Deutsch: Heute kein Lektürebeitrag.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-06-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

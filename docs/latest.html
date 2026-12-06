@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f7f5ef; color: #242621; }
-    body { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
-    header { border-block: 4px double #343a32; text-align: center; padding: 1rem 0; }
-    h1 { margin: 0; font-size: clamp(3rem, 10vw, 5rem); line-height: 1.1; }
-    header p { margin: .45rem 0 0; }
-    section { margin-top: 2rem; }
-    h2 { border-bottom: 1px solid #8e9687; padding-bottom: .35rem; margin-bottom: 1rem; }
-    h3 { font-size: 1.16rem; line-height: 1.35; margin: 0 0 .35rem; }
-    article { margin: 0 0 1.25rem; }
-    article p { margin: .35rem 0 .65rem; }
-    a { color: #24554c; text-underline-offset: .15em; }
-    .reading { border-top: 4px double #343a32; margin-top: 2.5rem; }
-    .reading article + article { border-top: 1px solid #c9cbbf; padding-top: 1.25rem; }
-    .byline, footer { font-size: .9rem; color: #4c5349; }
-    footer { border-top: 1px solid #c9cbbf; margin-top: 2rem; padding-top: .65rem; }
+    :root { color-scheme: light; background: #f8f6f0; color: #242621; }
+    body { max-width: 72rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem; font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-block: 4px double #585b51; padding: 1rem 0; }
+    h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.55rem; margin: 2rem 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid #96988e; }
+    h3 { font-size: 1.12rem; line-height: 1.4; margin: 0 0 .3rem; }
+    p { margin: 0 0 .65rem; }
+    a { color: #20594d; text-underline-offset: .15em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.15rem 2rem; }
+    article { border-bottom: 1px solid #d5d5cb; padding-bottom: .7rem; }
+    .meta, header time, footer { font: .88rem/1.5 system-ui, sans-serif; color: #50534b; }
+    .practice { margin-top: 2.5rem; border-top: 4px double #585b51; }
+    .practice article { max-width: 50rem; margin: 0 auto 1.4rem; }
+    .practice ul { margin-top: 0; }
+    footer { border-top: 1px solid #d5d5cb; margin-top: 1.5rem; padding-top: .8rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -42,163 +42,208 @@
 <body>
   <header>
     <h1>News</h1>
-    <p><time datetime="2026-12-05">Saturday, December 5, 2026</time></p>
+    <time datetime="2026-12-06">Sunday, December 6, 2026</time>
   </header>
   <main>
-    <section aria-labelledby="ai">
-      <h2 id="ai">AI research</h2>
-      <article>
-        <h3><a href="https://x.com/StanfordAILab/status/2128964493720035650">TRIP reports up to 3× the data efficiency of standard pretraining</a></h3>
-        <p>Stanford AI Lab says TRIP uses reinforcement learning during language-model pretraining to spend extra compute reasoning through difficult next-token predictions.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/nathancgy4/status/2129097440729104570">Atlantic-CC opens up 17.1 trillion tokens for pretraining</a></h3>
-        <p>The newly announced open dataset contains 17.1 trillion tokens for language-model pretraining.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/rasbt/status/2128877203689521377">Qwen4 decodes 4.8× faster in a DGX Spark test, but uses more memory</a></h3>
-        <p>Sebastian Raschka measured about 55 tokens per second for Qwen4-35B-A3B versus 11.5 for dense Qwen3.8-27B in llama.cpp, using 4-bit Q4_K_M weights and an 8K context. Qwen4 processed prompts 2.5× as fast but peaked at 32.5 GB of RAM versus 20.2 GB. In a separate comparison against Qwen3.8-35B-A3B, Raschka attributed most of the roughly 12 GB memory gap to Qwen4’s 20B-parameter n-gram table and <a href="https://x.com/rasbt/status/2128927958647926911">reported moving it to SSD</a> without a large decoding penalty.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/TheAITimeline/status/2128753047417291158">Score centering targets a source of bias in reinforcement learning</a></h3>
-        <p>Differences between training and inference engines can bias policy gradients and destabilize learning. <a href="https://t.co/K19HgRFTtX">Sequence-Level Score Centering</a> addresses the mismatch by accounting for how each token affects the importance weight of the whole response.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/StanfordAILab/status/2129011724330373364">Using language models to evaluate decisions with delayed outcomes</a></h3>
-        <p>Stanford AI Lab presents LLM-as-Environment as a way to evaluate decision-making when outcomes are hard to verify directly, using running a startup and coaching an NFL team as examples.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/Jianlin_S/status/2128887732835619149">Finding word boundaries without labeled examples</a></h3>
-        <p>Jianlin Su shares <a href="https://t.co/qTO2fraran">From Substrings to Words</a>, a method for calibrating word boundaries in unsupervised text segmentation.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/wightmanr/status/2128871418133926145">Birder adds mixture-of-experts layers for Vision Transformers</a></h3>
-        <p>Birder 0.8.0 adds DeepSeek-V3-style layers for vision experiments. The contributor also shared observations about what the individual experts learn.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/OpenMed_AI/status/2128904668851953778">Quantized MedVL matches the full model on eight radiology questions</a></h3>
-        <p>OpenMed reports that its Q8_0 build of Qwen3.5-2B-MedVL matched the full model on eight public questions. The local build uses a 2 GB weights file plus a vision projector; the <a href="https://x.com/OpenMed_AI/status/2128904669862789488">llama.cpp setup</a> runs with thinking mode disabled.</p>
-      </article>
+    <section aria-labelledby="systems">
+      <h2 id="systems">AI &amp; computing</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/TheAITimeline/status/2129130907454087325">SimpleHC cuts added training overhead from 7% to 2.4%</a></h3>
+          <p>SimpleHC keeps learned read and write gates but drops mixing between residual streams and shares operations across groups of layers to reduce memory traffic. The AI Timeline reports the overhead drop at the largest hidden size tested, alongside a score of 63.1% versus 62.9% for mHC on a 30B mixture-of-experts model.</p>
+          <p class="meta">The AI Timeline · <a href="https://t.co/E8XOFVFmgx">Research link</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/rapidmlx/status/2128922602962104701">Qwen4 runs slower and uses more RAM in a local test</a></h3>
+          <p>Rapid-MLX reports that Qwen4-35B-A3B ran three times slower and used 11 GB more RAM out of the box than its Qwen3.6 comparison. It attributes the slowdown to four-stream Hyper-Connections at batch size one and sparse-attention overhead on short prompts, and much of the extra memory to a 20B-parameter n-gram table. In a separate test, Sebastian Raschka reports little decoding penalty from offloading the table to SSD.</p>
+          <p class="meta">Rapid-MLX · <a href="https://x.com/rasbt/status/2128927958647926911">llama.cpp follow-up</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2129267055279190023">A small weight edit raises Qwen’s MedQA score</a></h3>
+          <p>OpenMed reports that editing 0.2% of Qwen3.5-0.8B’s weights without training raised accuracy from 32.5% to 47.1% on 1,273 MedQA questions. A same-size random edit scored 32%. The number of answers that hit the token limit without finishing fell from 233 to one.</p>
+          <p class="meta">OpenMed · <a href="https://t.co/UuLB0qoLXi">Model card and evaluation files</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2129206661030232471">8-bit MedVL matches 93% of the full model’s answers</a></h3>
+          <p>In OpenMed’s expanded VQA-RAD comparison, the 8-bit and 4-bit variants matched the full model’s exact answers 93% and 77% of the time, respectively. Agreement is not accuracy: on 248 yes/no questions, the full, 8-bit and 4-bit models answered 190, 191 and 181 correctly. The comparison excluded questions with answers longer than 64 tokens.</p>
+          <p class="meta">OpenMed · <a href="https://t.co/uulwqtdvcM">Dataset</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/slimcat0101/status/2129265897416392808">A layout model straightens a 1939 front page</a></h3>
+          <p>Cheng Cui demonstrates PaddleOCR-VL-1.8’s 34M-parameter layout model on a front page skewed by about 40 degrees, straightening the scan and reading it by column. Ross Wightman reports little gain over his existing PDF extraction setup but plans to try it on a workload heavier in scans and faxes.</p>
+          <p class="meta">Cheng Cui · <a href="https://x.com/wightmanr/status/2129366231774032312">Pipeline comparison</a></p>
+        </article>
+        <article>
+          <h3><a href="https://spaces.ac.cn/archives/12036">How a tokenizer learns where words begin and end</a></h3>
+          <p>Spaces AC examines how to infer word boundaries from unlabeled text. BytePiece applies an algorithm the author had proposed earlier; the new contribution is using that algorithm to train a tokenizer.</p>
+          <p class="meta">科学空间 / Spaces AC</p>
+        </article>
+        <article>
+          <h3><a href="https://spaces.ac.cn/archives/12029">The reasoning behind two GDN2 stability fixes</a></h3>
+          <p>A follow-up revisits a potential instability in GDN2. Both proposed fixes rely on a simpler condition that guarantees the desired property but is not necessary for it to hold.</p>
+          <p class="meta">科学空间 / Spaces AC</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2129396241348055386">Attention residuals lead a latent-feedback comparison</a></h3>
+          <p>In a follow-up shared by Songlin Yang, attention residuals again performed best among the designs tested for latent feedback. Hyper-Connections did not pair well with it in the comparison.</p>
+          <p class="meta">Songlin Yang</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/hardmaru/status/2129371565410459986">What breaks when looped language models run deeper?</a></h3>
+          <p>Sakana AI announced a workshop spotlight for a paper examining what goes wrong when looped language models are run at greater depth.</p>
+          <p class="meta">Sakana AI</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/hardmaru/status/2129371546468917408">Dream-Cubed trains on billions of Minecraft cubes</a></h3>
+          <p>Sakana AI announced a workshop spotlight for Dream-Cubed, a project that uses billions of cubes to train a model for controllable generation in Minecraft.</p>
+          <p class="meta">Sakana AI</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/steipete/status/2129360906899632244">An OpenClaw deployment cuts cache rebuilds by a factor of three</a></h3>
+          <p>On an instance handling more than 10 billion tokens a day, investigating cache breaks raised the reported cache rate from 94% to 98% and cut rebuilds to a third of their previous frequency.</p>
+          <p class="meta">@obviyus, via Peter Steinberger</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/steipete/status/2129290623488508209">mcpfs presents MCP servers as filesystems</a></h3>
+          <p>OpenAI’s open-source mcpfs gives users a filesystem interface to Model Context Protocol servers.</p>
+          <p class="meta">@mathieu_brglt, via Peter Steinberger</p>
+        </article>
+      </div>
     </section>
-    <section aria-labelledby="biology">
-      <h2 id="biology">Genomics and cell biology</h2>
-      <article>
-        <h3><a href="https://x.com/naturemethods/status/2128889234002214968">Nature Methods names genome-scale cell perturbation its Method of the Year</a></h3>
-        <p>The December issue includes a <a href="https://t.co/8APQgSaHMx">technology feature</a> on the field’s development and outlook and <a href="https://t.co/JKLkeFhknO">six opinion pieces</a>. Barbara Di Ventura discusses how optogenetics can probe dynamic processes in living cells and organisms.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/anshulkundaje/status/2129094453889761442">Virtual cells: predicting a response is not the same as planning an experiment</a></h3>
-        <p>Discussing Charlotte Bunne’s <cite>Simulating the cell: from prediction to planning</cite>, Anshul Kundaje argues that scaling Perturb-seq alone won’t suffice. A <a href="https://x.com/razoralign/status/2128916439507853526">related discussion</a> explains why: competing mechanisms can produce the same expression response, so more data of the same kind can improve predictions without distinguishing the mechanisms.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129030388035260613">SPIDER looks for gene regulatory feedback with sparse perturbation data</a></h3>
-        <p>The method uses unperturbed expression data to narrow the search to neighborhoods around perturbed genes. Its model allows for feedback loops rather than assuming regulation flows in only one direction.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129036709929377811">Perturbation screens help prioritize genes behind trait associations</a></h3>
-        <p>A <cite>Cell Genomics</cite> study combines perturbation screens with genetic links to gene expression and signals from genome-wide association studies. The aim is to identify candidate genes that may mediate associations with complex traits.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129029854725378082">NEST fills gaps in spatial gene-expression data</a></h3>
-        <p>With a reference, NEST estimates expression for genes absent from an assay while anchoring those estimates to tissue measurements. Without a reference, it uses related measured genes to estimate zero entries. Both modes limit mixing across distinct expression states.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129029243296498090">A genome browser maps predicted enhancers across 240 mammal species</a></h3>
-        <p>Jay Shendure highlights an interactive resource for comparing predicted regulatory elements across species and major cell-type lineages.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2128897766034444355">ZebraMotif catalogs DNA-binding motifs for 2,543 zebrafish transcription factors</a></h3>
-        <p>A Biohub preprint presents a species-wide reference for interpreting candidate regulatory elements in zebrafish.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129029265190793296">Zo-1 predicts single-cell responses without pretraining</a></h3>
-        <p>Matthew Hirschey reports that the 520,000-parameter model predicts responses to perturbations, offering a small baseline for testing what larger pretrained models add.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2128897871642837291">Partial reprogramming improves health markers in aging mice</a></h3>
-        <p>A study reports improvements in health markers after targeted partial reprogramming in aging mouse models. The reported outcomes concern health markers, not lifespan extension.</p>
-      </article>
+
+    <section aria-labelledby="life">
+      <h2 id="life">Life sciences</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2129243232576168220">Pain genetics study spans more than 1.2 million people</a></h3>
+          <p>The study looks for genetic associations across several dimensions of pain, including where genetic effects are shared across pain traits.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2129127694944342359">Proteins that vary together point to possible regulators</a></h3>
+          <p>Researchers use patterns of natural covariation among proteins to predict regulators, then test those predictions with targeted perturbations. Protein transport illustrates how the approach turns observational data into a testable hypothesis.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2129230309740978180">Flow helps human cardiac organoids mature</a></h3>
+          <p>Researchers report that flow improved functional maturation in vascularized heart organoids made with cardiomyocytes derived from human embryonic stem cells.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227802482454917">LASSI tests antibody variant prediction on unfamiliar binding systems</a></h3>
+          <p>On held-out antibodies and antigens, LASSI reports rank correlations of about 0.55 for its sequence-only model and 0.58 for its structure-aware model, against 0.37 for the strongest pretrained baseline. The yeast assay covers single substitutions in antibodies that already bind; it does not establish performance for combinations of mutations or in mammalian systems.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227912767570169">ProtFunc predicts where ligands bind and what kind they are</a></h3>
+          <p>Across 29 ligand classes, the joint model reports an end-to-end micro-F1 of 0.739, versus 0.602 for a separate pocket detector and classifier. A ligand-only model did better when given annotated pockets, and specialized models still ranked individual residues better.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227563021275591">GROVE separates sequence novelty from functional specificity</a></h3>
+          <p>Retrieving exact reference sequences can beat generators on overlap metrics, while novel outputs can still rank poorly for their assigned function. In one computational benchmark, 9.74% of 780 outputs ranked the assigned function first and 28.08% placed it in the top five. Neither result experimentally confirms function.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227712040751210">GPA benchmarks predicted enhancer activity against sequence diversity</a></h3>
+          <p>GPA was competitive on a computational enhancer benchmark, though some baselines also retained sequence diversity. The comparison did not establish that the designs are active in cells.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2129227487406399847">CassavaLLM brings crop literature and omics data into one tool</a></h3>
+          <p>The assistant can retrieve genome annotations and data from about 1,810 transcriptome and 30 metabolome datasets. It scored 75.1 versus 57.0 on 50 expert-validated questions graded by a language model. Only CassavaLLM had external retrieval, so the comparison does not isolate the effect of fine-tuning. Hallucinations remain a limitation.</p>
+        </article>
+      </div>
     </section>
-    <section aria-labelledby="tools">
-      <h2 id="tools">Research tools and infrastructure</h2>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2128862253307101385">BiomniBench-DA v2 tests agents on real biomedical data</a></h3>
-        <p>The benchmark asks AI agents to carry out data analyses rather than simply answer biomedical questions.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2128897846292410588">OpenMedReason releases 450,000 multimodal biomedical reasoning examples</a></h3>
-        <p>The dataset is intended for developing models that reason across more than one type of biomedical input.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/anshulkundaje/status/2129058620122038348">Open-source Python tools for finding rare variants in exome data</a></h3>
-        <p>Manuel Rivas announced two Python packages for rare-variant discovery alongside Claude Code plugins.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2128897832509964453">Cell Ranger 11 consolidates three pipelines into one command</a></h3>
-        <p>Dylan Webster highlights the single-cell workflow update, with reported speedups of up to 7× and compute cost reductions of up to 86%.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/HannesStaerk/status/2128740973123457383">Nucleo brings RNA cofolding to CASP17</a></h3>
-        <p>The Das Lab released a structure-prediction model for RNA and RNA-containing complexes. The announcement reports strong results on CASP17 RNA targets when the model was used with agents.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/rishabh16_/status/2128995983769928156">Flow matching for samples that contain many states</a></h3>
-        <p>RWEFM extends flow matching to model distributions of point clouds. Examples include ensembles of molecular conformations and patient-level single-cell RNA sequencing samples, where each sample represents many states rather than a single observation.</p>
-      </article>
-      <article>
-        <h3><a href="https://x.com/sokrypton/status/2128989418400739425">A proposal for AI companies to help fund preprint hosting</a></h3>
-        <p>Sergey Ovchinnikov suggests that AI companies contribute hardware to preprint services. He points to automated article retrieval as a possible contributor to availability problems, not an established cause.</p>
-      </article>
+
+    <section aria-labelledby="ideas">
+      <h2 id="ideas">Ideas &amp; commentary</h2>
+      <p class="meta">From LessWrong</p>
+      <div class="grid">
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning">Does protein-folding performance generalize?</a></h3>
+          <p>The author reports that Claude Mythos relied mainly on recall and local structural cues, trailing specialized models on unfamiliar protein folds.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/E8xAPWLcsemKeenMm/ai-makes-breakthroughs-in-cryptography">What the AI cryptography claims actually say</a></h3>
+          <p>A timeline separates Anthropic’s published theoretical results from reported private disclosures behind calls to accelerate post-quantum migration. It treats neither as evidence of a public practical break.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/ejgo6gdbGiZoyjqQZ/hillclimbing-perplexity-is-bad-for-chain-of-thought">When models perform better without written reasoning</a></h3>
+          <p>The authors find that lower base-model perplexity correlates with stronger performance without written reasoning. They urge frontier labs to publish measurements of the relationship because it could make visible reasoning less useful for safety monitoring.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/WbE3nQQ2pYCJSTyD8/why-i-m-scared-about-ai">Why I’m scared about AI</a></h3>
+          <p>The author draws on security incidents, rapid progress in mathematics and coding, and firsthand workplace experience to argue for stronger oversight of AI developers.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/mPFHKz3QB9DFK2qWv/social-security-between-humanity-and-misaligned-asi-can">Could successor AIs pay humans a pension?</a></h3>
+          <p>An economic model describes how self-interested superintelligent AIs might pay pensions to predecessors, including humans. The argument assumes sustained exponential growth and that alignment is impossible.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/9kdGAAmhLWiwNrRRk/i-am-a-passenger">I am a passenger</a></h3>
+          <p>An essay about the relief of not being in control, from flying as a passenger to imagining life alongside powerful AI.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/f9Fj2goSWPzmCedCr/llm-novelty-vs-the-credulity-of-kids">A parrot, a theorem and what counts as surprising</a></h3>
+          <p>A fictional parrot goes from plausible chatter to proving a theorem. The author uses the parable to explain why recent AI progress might feel less surprising to younger users who grew up with chatbots.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/Z9CB8Hd3fHYFfKqyQ/having-a-blog-is-like-having-a-github-but-for-think-y-jobs">A blog can work like a code portfolio</a></h3>
+          <p>The author gives examples of public writing opening doors to jobs, collaborations and research funding.</p>
+        </article>
+        <article>
+          <h3><a href="https://www.lesswrong.com/posts/HkHjeARhiukjP7B9k/i-went-to-a-shrimp-welfare-protest">A shrimp welfare campaign, two years on</a></h3>
+          <p>A participant reviews Tesco’s progress since a campaign won new welfare commitments, noting that the protest’s effect is hard to separate from ongoing negotiations.</p>
+        </article>
+      </div>
     </section>
-    <section class="reading" aria-labelledby="practice">
+
+    <section class="practice" aria-labelledby="practice">
       <h2 id="practice">Language practice</h2>
+
       <article lang="fr">
-        <h3>Français — Mouvement de la jeunesse : des annonces attendues lundi, la situation très tendue dans certains lycées</h3>
-        <p class="byline">France 24 (AFP) · <time datetime="2026-12-04">4 décembre 2026</time> · <a href="https://www.france24.com/fr/info-en-continu/20261204-mouvement-de-la-jeunesse-des-annonces-attendues-lundi-la-situation-tr%C3%A8s-tendue-dans-certains-lyc%C3%A9es">Lire l’article</a></p>
-        <p>Le Premier ministre Sébastien Lecornu doit présenter lundi de nouvelles mesures pour les lycéens et les étudiants, que le gouvernement entend inscrire dans le budget 2027. Il a notamment évoqué les bourses pour les étudiants issus des classes moyennes et le nombre de places dans le supérieur. Le gouvernement avait déjà annoncé 20 000 places supplémentaires fin octobre, alors que les organisations de jeunesse en réclament 250 000. Sur le plan parlementaire, le recours au 49.3 reste une option, avec le risque d’une motion de censure.</p>
-        <p>La mobilisation a perdu de son ampleur depuis le pic d’octobre, mais le reportage montre ce que cette baisse masque à l’échelle locale. À Bordeaux et à Paris, des lycées connaissent encore des blocages. À l’université de Lille, des étudiants doutent de reprendre les cours en présentiel avant janvier. Une étudiante en master raconte ses difficultés à suivre les cours en visioconférence, tandis qu’une lycéenne parisienne explique pourquoi elle entend poursuivre le mouvement malgré le retard pris sur le programme.</p>
-        <p><strong>Pourquoi lire :</strong> Le reportage relie les négociations budgétaires aux effets concrets de la mobilisation sur les élèves et les étudiants.</p>
+        <h3>Français — Le jour où la Nasa a fourni une centaine de tampons à Sally Ride pour une semaine dans l’espace</h3>
+        <p class="meta">Numerama · 5 décembre 2026 · <a href="https://www.numerama.com/sciences/2389853-le-jour-ou-la-nasa-a-fourni-une-centaine-de-tampons-a-sally-ride-pour-une-semaine-dans-lespace.html">Lire l’article</a></p>
+        <p>En juin 1983, Sally Ride devient la première Américaine à aller dans l’espace. À bord de la navette Challenger, son équipage doit déployer des satellites et mener des expériences en six jours. Avant le départ, les ingénieurs de la Nasa, qui n’a encore jamais envoyé de femme dans l’espace, lui demandent si une centaine de tampons suffira pour le voyage. À leurs yeux, mieux vaut prévoir large au cas où le vol se prolongerait ; pour Ride, la quantité peut être réduite de moitié sans problème.</p>
+        <p>Numerama rapproche cet épisode des questions posées à Ride lors des conférences de presse : un journaliste lui demande même si elle pleure quand les choses tournent mal au travail. En revenant sur la préparation du vol, l’article distingue les incertitudes réelles sur les effets de l’impesanteur des idées reçues auxquelles l’astronaute devait répondre.</p>
+        <p><strong>Pourquoi lire :</strong> Un détail de la trousse de bord révèle à la fois les défis pratiques d’un premier vol et les préjugés auxquels Sally Ride a dû faire face.</p>
         <p><strong>Vocabulaire utile</strong></p>
         <ul>
-          <li><strong>projet de loi de finances</strong> — texte présenté par le gouvernement qui fixe les recettes et les dépenses de l’État pour l’année à venir.</li>
-          <li><strong>49.3</strong> — disposition de la Constitution qui permet au gouvernement de faire adopter un texte sans vote à l’Assemblée nationale, sauf si celle-ci adopte une motion de censure.</li>
-          <li><strong>motion de censure</strong> — texte soumis au vote des députés qui, s’il est adopté, oblige le gouvernement à démissionner.</li>
+          <li><strong>spécialiste de mission</strong> — membre de l’équipage chargé de tâches scientifiques ou techniques, par opposition au pilote.</li>
+          <li><strong>déployer un satellite</strong> — libérer un satellite depuis le véhicule qui le transporte pour qu’il poursuive sa mission en orbite.</li>
+          <li><strong>impesanteur</strong> — état dans lequel on ne ressent plus son poids, comme à bord d’un véhicule en orbite.</li>
         </ul>
       </article>
+
       <article lang="ja">
-        <h3>日本語 — 政府 社会支える「エッセンシャルサービス」にAI導入加速へ</h3>
-        <p class="byline">NHKニュース · <time datetime="2026-12-05">2026年12月5日</time> · <a href="https://news.web.nhk/newsweb/na/nd-20261205de86700">記事を読む</a></p>
-        <p>日本政府は、社会でAIの活用を広げるため、今後の施策の方向性をまとめた行動計画を近く公表する。</p>
-        <p>計画でとくに重視するのは、医療や防災など、暮らしに欠かせない「エッセンシャルサービス」だ。政府は、こうした分野でAIの導入を急ぐ方針だ。</p>
-        <p><strong>読む理由：</strong> 日本のAI政策で、医療や防災といった身近な分野がどう位置づけられているかがわかる。</p>
+        <h3>日本語 — ホンダ社長に四竈氏昇格へ＝４９歳、経営立て直し―三部氏は会長で調整</h3>
+        <p class="meta">nippon.com（時事通信） · 2026年12月5日 · <a href="https://www.nippon.com/ja/articles/-/58457">記事を読む</a></p>
+        <p>ホンダは、四輪車の開発に携わってきた49歳の四竈真人取締役を、2027年4月に社長へ昇格させる方針を固めた。三部敏宏社長は会長に退く方向で調整している。四竈氏は、一定の条件下で車が運転を担う「レベル3」の市販車の開発に携わり、ソフトウエアの更新で機能を高める車の開発も主導してきた。</p>
+        <p>経営面では、電気自動車（EV）戦略の見直しに伴い、2026年3月期の連結純損益が4000億円を超える赤字となり、中国での販売も落ち込んでいる。一方、経営統合の協議が破談になった日産とは、車載ソフトウエアの中核技術を共通化することで合意しており、バッテリーなどでも協業を広げられるかが課題となる。</p>
+        <p><strong>読む理由：</strong> 技術畑出身の次期社長に、EV戦略の立て直しと日産との協業という二つの課題が託される背景が分かる。</p>
         <p><strong>語彙メモ</strong></p>
         <ul>
-          <li><strong>エッセンシャルサービス</strong> — 社会や日常生活を維持するうえで欠かせないサービス。</li>
-          <li><strong>行動計画（こうどうけいかく）</strong> — 目標に向けて、これから何に取り組むかをまとめた計画。</li>
-          <li><strong>施策（しさく）</strong> — 政府や自治体などが、政策上の目標を達成するために講じる対策や取り組み。</li>
+          <li><strong>連結純損益（れんけつじゅんそんえき）</strong> — 親会社と子会社を一つのグループとして計算した最終的な利益または損失。</li>
+          <li><strong>レベル3（レベルさん）</strong> — 一定の条件下でシステムが運転を担い、要請があれば運転者が引き継ぐ自動運転の段階。</li>
+          <li><strong>協業（きょうぎょう）</strong> — 複数の企業が、技術開発や生産などの事業で協力すること。</li>
         </ul>
       </article>
-      <article lang="zh">
-        <h3>中文 — 黄循财总理：贸易壁垒与科技限制日增 柔新经济特区更显重要</h3>
-        <p class="byline">联合早报 · <time datetime="2026-12-05">2026-12-05</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261205-10108578">原文</a></p>
-        <p>新加坡总理黄循财在马来西亚怡保与首相安华举行联合记者会时说，全球贸易壁垒增多、科技领域的限制扩大，让柔佛—新加坡经济特区更显重要。不过，他强调，设立特区并不是为了应对美国的关税或晶片出口限制，而是为了让新马发挥各自优势，衔接两地的投资环境，吸引更多投资。</p>
-        <p>黄循财说，新马都关切美国的关税和晶片限制，两国会继续各自向美方阐明立场。安华指出，新马同为依赖贸易的经济体，都不赞成单方面采取贸易措施；他主张两国先交换信息和意见，在可行时再共同制定应对策略。</p>
-        <p><strong>为什么读：</strong> 这篇报道帮你分清新马设立经济特区的长期目标，以及两国眼下如何应对美国贸易政策带来的不确定性。</p>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 德国外长访华前喊话：用对俄影响力结束战争</h3>
+        <p class="meta">DW 中文 · 2026年12月5日 · <a href="https://www.dw.com/zh/德国外长访华前喊话用对俄影响力结束战争/a-80148797">阅读原文</a></p>
+        <p>德国外长瓦德富尔12月5日启程前往巴基斯坦和中国。他希望两国利用与莫斯科的关系，推动俄方就结束俄乌战争展开谈判。他特别指出，中国是联合国安理会常任理事国，在推动和谈方面负有特殊责任；他也欢迎中方认同欧洲应参与谈判。</p>
+        <p>瓦德富尔计划于12月7日在北京与中国外长王毅举行第九轮中德外交与安全战略对话。除了俄乌战争，双方还将讨论市场准入、贸易失衡和稀土出口等问题。报道也回顾了他去年一度推迟的访华行程，以及中方当时表示愿意考虑向德国企业发放稀土出口通用许可的背景。</p>
+        <p><strong>为什么读：</strong> 这篇报道把德国对俄乌和谈的立场与中德贸易议程放在一起，便于看清柏林此行有哪些具体诉求。</p>
         <p><strong>词汇笔记</strong></p>
         <ul>
-          <li><strong>贸易壁垒 (màoyì bìlěi)</strong> — 阻碍跨境贸易的措施，例如关税、进口配额或限制性规定。</li>
-          <li><strong>经济特区 (jīngjì tèqū)</strong> — 为吸引投资或促进经济发展而实行特定政策的划定区域。</li>
-          <li><strong>出口限制 (chūkǒu xiànzhì)</strong> — 对特定商品或技术的出口设置条件，例如要求事先取得许可证。</li>
+          <li><strong>常任理事国 (chángrèn lǐshìguó)</strong> — 在联合国安理会拥有固定席位、无需定期改选的国家。</li>
+          <li><strong>市场准入 (shìchǎng zhǔnrù)</strong> — 企业或产品进入某个市场所需满足的条件和规则。</li>
+          <li><strong>贸易失衡 (màoyì shīhéng)</strong> — 一方对另一方的出口额与进口额相差较大的情况。</li>
         </ul>
       </article>
     </section>
   </main>
   <footer>
-    <p lang="de">Deutsch — heute keine Lektüre.</p>
+    <p lang="de">Deutsch: Heute kein Lektürebeitrag.</p>
   </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-05-1";
+  const key = 'newspaper:read:' + "2026-12-06-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

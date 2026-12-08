@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f8f6f0; color: #242621; }
+    body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.0625rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-bottom: 3px double #807e73; padding: .5rem 0 1.25rem; }
+    h1 { font-size: clamp(3rem, 11vw, 5rem); line-height: 1; margin: 0 0 .4rem; }
+    h2 { margin: 2rem 0 1rem; line-height: 1.25; }
+    h3 { font-size: 1.2rem; line-height: 1.4; margin: 0 0 .25rem; }
+    p { margin: .35rem 0 .8rem; }
+    article + article { border-top: 1px solid #d5d0c3; margin-top: 1rem; padding-top: 1rem; }
+    a { color: #155249; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    .meta, footer { font: .875rem/1.5 system-ui, sans-serif; color: #55574e; }
+    .practice { border-top: 3px double #807e73; margin-top: 2.5rem; }
+    footer { border-top: 1px solid #d5d0c3; margin-top: 2rem; padding-top: .75rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <div class="meta"><time datetime="2026-12-08">December 8, 2026</time></div>
+  </header>
+  <main>
+    <section aria-labelledby="single-cell">
+      <h2 id="single-cell">Single-cell research</h2>
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2129937889396211750">AI screen flags a rare cilia-enriched state in lung cancer</a></h3>
+        <p>ScAI Scientist identified 102 malignant cells (0.108%) enriched for motile-cilia markers in single-cell RNA-seq data from non-small-cell lung cancer. An independent lung adenocarcinoma cohort showed similar markers but did not validate the proposed drug-resistance mechanism. Across 83 clusters in 20 disease contexts, 51 findings passed the system’s screen.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130100338145583577">hemosim simulates single-cell data with known effects</a></h3>
+        <p>The simulator builds known donor and condition effects into RNA-seq data so researchers can test whether analysis methods recover them. Within cell types, classifiers distinguishing simulated cells from held-out real blood cells achieved AUCs of 0.62–0.74.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130100846667157684">scFPC-DE tests how gene expression changes along a trajectory</a></h3>
+        <p>The method estimates shared patterns of change over time, then tests differences for individual genes across the trajectory rather than at a single endpoint.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/anshulkundaje/status/2130100179701543011">MUSS models single-cell gene regulation from sequence</a></h3>
+        <p>Mohammad Lotfollahi announced MUSS, a NeurIPS 2026 paper that models gene regulation at single-cell resolution using sequence information at multiple scales.</p>
+      </article>
+    </section>
+    <section aria-labelledby="virtual-cells">
+      <h2 id="virtual-cells">Virtual cells and molecular modeling</h2>
+      <article>
+        <h3><a href="https://x.com/anshulkundaje/status/2130109853511352785">What do virtual cells actually need to predict?</a></h3>
+        <p>Anshul Kundaje questions whether downstream applications need forecasts for every gene at an arbitrary endpoint. He argues that many current models interpolate without explaining mechanisms, and often interpolate poorly. In a <a href="https://x.com/anshulkundaje/status/2130102861002584441">separate critique of CellGemma</a>, he argues that its drug-response forecasts rely on memorization rather than generalization.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130099857096679503">PertOmni links perturbations to measured cell responses</a></h3>
+        <p>PertOmni uses contrastive learning to align language-model descriptions of genetic and small-molecule perturbations with observed changes in gene expression or cell morphology. The shared representation connects screens that measure different kinds of responses.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/DdelAlamo/status/2130142029422432766">SimpleFold2 predicts structures of biomolecular complexes</a></h3>
+        <p>Apple’s SimpleFold2 uses standard transformer blocks to model proteins, nucleic acids, and ligands together. The discussion highlights that the architecture makes sampling inexpensive and that drawing more samples improves predictions in protein–ligand cases.</p>
+      </article>
+    </section>
+    <section aria-labelledby="development">
+      <h2 id="development">Development and emerging methods</h2>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130099053946175707">Mouse gastruloid study examines loss of all four Hox clusters</a></h3>
+        <p>Alfonso Martinez Arias highlighted a study that deletes all four Hox clusters in mouse gastruloids to investigate their collective role in developmental patterning.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/naturemethods/status/2129989436381311113"><i>Nature Methods</i> names its 2026 Methods to Watch</a></h3>
+        <p>The editorial watchlist, separate from the journal’s Method of the Year award, highlights emerging genome engineering enzymes, methods for studying somatic variation, and single-cell metabolomics.</p>
+      </article>
+    </section>
+    <section class="practice" aria-labelledby="language-practice">
+      <h2 id="language-practice">Language practice</h2>
+      <article lang="de">
+        <h3>Deutsch — AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?</h3>
+        <p class="meta">Deutsche Welle · 7. Dezember 2026 · <a href="https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219">Zum Artikel</a></p>
+        <p>Bei der Landtagswahl in Sachsen-Anhalt im September wurde die AfD mit knapp 44 Prozent stärkste Kraft, verfehlte aber die absolute Mehrheit. Vor der Wahl des Ministerpräsidenten am 8. Dezember erläutert die Deutsche Welle, warum das Verhalten des BSW und einzelner CDU-Abgeordneter für den AfD-Kandidaten Ulrich Siegmund entscheidend sein könnte.</p>
+        <p>Der Artikel schaut auch ins Regierungsprogramm der AfD, die der Landesverfassungsschutz als gesichert rechtsextremistisch einstuft. Besonders deutlich wird ein Spannungsfeld in der Migrationspolitik: Die Partei will mehr Menschen abschieben und zugleich den Personalmangel in Kliniken und Pflegeeinrichtungen lindern, indem sie abgewanderte deutsche Fachkräfte zur Rückkehr bewegt.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel erklärt nicht nur, worauf es bei der Wahl im Landtag ankommt, sondern zeigt an konkreten Vorhaben, was ein Regierungswechsel für Sachsen-Anhalt bedeuten könnte.</p>
+      </article>
+      <article lang="fr">
+        <h3>Français — Fauteuil 41 : un nouveau support pour donner envie de lire</h3>
+        <p class="meta">ActuaLitté · 6 décembre 2026 · <a href="https://actualitte.com/article/135675/presse/fauteuil-41-un-nouveau-support-pour-donner-envie-de-lire">Lire l’article</a></p>
+        <p>Le 10 décembre, la journaliste Laure Rebois lancera <em>Fauteuil 41</em>, un magazine numérique qui veut parler de livres à des gens qui ne lisent pas forcément la presse littéraire. Parrainé par le romancier David Foenkinos, le projet mise sur des personnalités du cinéma, de la musique et d’autres milieux. Dans des entretiens filmés de 41 minutes, les invités raconteront ce que des romans, des chansons ou des lettres ont changé dans leur vie.</p>
+        <p>Le magazine associe aussi lecture et vente : chaque semaine, les internautes pourront découvrir un chapitre d’un roman, puis commander le livre dans la boutique du site. ActuaLitté revient enfin sur le nom du projet : au XIXe siècle, l’écrivain Arsène Houssaye avait imaginé un 41e fauteuil à l’Académie française pour évoquer les auteurs célèbres qui n’y avaient jamais siégé. Le magazine reprend cette image pour inviter à parler de littérature sans se croire obligé d’en être spécialiste.</p>
+        <p><strong>Pourquoi lire :</strong> L’article montre comment un nouveau média emprunte les codes de la presse people pour donner envie de lire.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>un titre de presse</strong> — une publication, comme un journal ou un magazine, plutôt que le titre d’un article.</li>
+          <li><strong>un micro-trottoir</strong> — un reportage qui recueille de courtes réponses en interrogeant des personnes dans un lieu public.</li>
+          <li><strong>une édition originale</strong> — la première édition publiée d’une œuvre.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 注目の大都市オープンワールド『無限大ANANTA』、カンフー・麻雀・治安最悪街歩きなど情報量多すぎ新映像公開。遊び大量自由生活、来年1月15日いよいよ始動へ</h3>
+        <p class="meta">AUTOMATON · 2026-12-08 · <a href="https://automaton-media.com/articles/newsjp/20261208-483273">記事を読む</a></p>
+        <p>NetEase Gamesは12月8日、二つの大都市を舞台にしたRPG『無限大ANANTA』の紹介映像を公開した。プレイヤーはカオス対策局の調査員として街の問題に取り組む。巡察官や配達員など、職業の異なるキャラクターに切り替えると、それぞれの視点から別の物語を楽しめるという。</p>
+        <p>8分を超える映像には、ビルの間を飛び回る場面やカーチェイスだけでなく、料理や麻雀、囲碁といった街での遊びも登場する。戦闘では複数の武術の流派を学んで使えるという。配信は2027年1月15日を予定しており、PC、PS5、iOS、Androidで基本プレイ無料となる。</p>
+        <p><strong>読む理由：</strong> ビルの間を飛び回る移動から雀卓を囲む遊びまで、大都市を舞台にしたゲームで何ができるのかを具体的に知ることができる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>オープンワールド（おーぷんわーるど）</strong> — 広いゲーム世界を、決められた順路に縛られずに探索できる形式。</li>
+          <li><strong>巡察官（じゅんさつかん）</strong> — 担当する地域を見回り、治安を守る役目の人。</li>
+          <li><strong>武術流派（ぶじゅつりゅうは）</strong> — 技や教えの体系によって分かれる武術の系統。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 澳洲逮捕疑似中国间谍 涉主动搜集香港活动人士情报</h3>
+        <p class="meta">BBC 中文 · 2026-12-08 · <a href="https://www.bbc.com/zhongwen/articles/cwe8545v8r16o/simp">https://www.bbc.com/zhongwen/articles/cwe8545v8r16o/simp</a></p>
+        <p>澳洲联邦警察12月8日在悉尼拘捕一名40岁的会计师。警方指称，他主动接触中国国家安全部，并涉嫌雇用私家侦探，搜集一名居澳香港民主活动人士的个人资料。警方还指控他利用公开来源资讯，为中方整理涉及宗教领袖及澳洲、新西兰公职人员等人的档案。</p>
+        <p>这名男子将面临“蓄意外国干预”等控罪；如果罪名成立，最高可判监禁20年。警方没有公开涉事香港活动人士的身份，也未说明嫌疑人的动机或是否涉及金钱往来。报道还回顾了澳洲此前以“鲁莽外国干预”罪起诉的案件。截至报道时，中方尚未回应这次指控。</p>
+        <p><strong>为什么读：</strong> 这篇报道把本案与澳洲以往的案件并列，适合比较国安报道中“蓄意”与“鲁莽”两种不同的控罪表述。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>外国干预 (wàiguó gānyù)</strong> — 外国势力通过隐蔽、欺骗或胁迫等方式干涉另一国事务；在文中也是澳洲刑事控罪的一部分。</li>
+          <li><strong>公开来源资讯 (gōngkāi láiyuán zīxùn)</strong> — 可从媒体、网站或公开档案等渠道取得的资料。</li>
+          <li><strong>撤控 (chèkòng)</strong> — 检控方撤回已提出的刑事指控，不等于法院作出无罪判决。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>Source note: The X AI Research feed was unavailable for this edition.</footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-08-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

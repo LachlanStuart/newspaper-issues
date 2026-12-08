@@ -5,21 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f7f5ef; color: #242620; }
-    body { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; overflow-wrap: anywhere; }
-    header { text-align: center; padding: 1rem 0 1.25rem; border-bottom: 4px double #6c7267; }
-    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
-    header p { margin: .5rem 0 0; }
-    section { margin-top: 2rem; }
-    h2 { font-size: 1.55rem; border-bottom: 1px solid #aeb2a7; padding-bottom: .35rem; }
-    h3 { font-size: 1.19rem; line-height: 1.4; margin: 0; }
-    p { margin: .45rem 0 .75rem; }
-    article + article { margin-top: 1.1rem; }
-    a { color: #235d51; text-underline-offset: .15em; }
-    .practice { border-top: 4px double #6c7267; padding-top: .5rem; }
-    .practice article + article { border-top: 1px solid #d5d7cf; padding-top: 1.1rem; }
-    .byline { color: #53594f; font-size: .92em; }
-    ul { margin-top: .35rem; padding-inline-start: 1.5rem; }
+    :root { color-scheme: light; background: #f8f6f0; color: #242621; }
+    body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.0625rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-bottom: 3px double #807e73; padding: .5rem 0 1.25rem; }
+    h1 { font-size: clamp(3rem, 11vw, 5rem); line-height: 1; margin: 0 0 .4rem; }
+    h2 { margin: 2rem 0 1rem; line-height: 1.25; }
+    h3 { font-size: 1.2rem; line-height: 1.4; margin: 0 0 .25rem; }
+    p { margin: .35rem 0 .8rem; }
+    article + article { border-top: 1px solid #d5d0c3; margin-top: 1rem; padding-top: 1rem; }
+    a { color: #155249; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    .meta, footer { font: .875rem/1.5 system-ui, sans-serif; color: #55574e; }
+    .practice { border-top: 3px double #807e73; margin-top: 2.5rem; }
+    footer { border-top: 1px solid #d5d0c3; margin-top: 2rem; padding-top: .75rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -42,140 +39,108 @@
 <body>
   <header>
     <h1>News</h1>
-    <p><time datetime="2026-12-07">Monday, December 7, 2026</time></p>
+    <div class="meta"><time datetime="2026-12-08">December 8, 2026</time></div>
   </header>
-
   <main>
-    <section aria-labelledby="ai">
-      <h2 id="ai">AI &amp; Computing</h2>
-
+    <section aria-labelledby="single-cell">
+      <h2 id="single-cell">Single-cell research</h2>
       <article>
-        <h3><a href="https://x.com/TheAITimeline/status/2129633740351750171">Active Vision Transformers run a vision encoder at 37 FPS on an iPhone 13</a></h3>
-        <p>Instead of processing every part of a scene at high resolution, the approach takes detailed glimpses around selected points and uses persistent spatial memory to combine them. The AI Timeline reports 37 frames per second for the VGGT-Omega encoder, versus roughly 3 for the original encoder on the same phone. <a href="https://t.co/hjzxb3wEx8">Paper</a></p>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2129937889396211750">AI screen flags a rare cilia-enriched state in lung cancer</a></h3>
+        <p>ScAI Scientist identified 102 malignant cells (0.108%) enriched for motile-cilia markers in single-cell RNA-seq data from non-small-cell lung cancer. An independent lung adenocarcinoma cohort showed similar markers but did not validate the proposed drug-resistance mechanism. Across 83 clusters in 20 disease contexts, 51 findings passed the system’s screen.</p>
       </article>
-
       <article>
-        <h3><a href="https://x.com/YouJiacheng/status/2129550193356058726">Long-context cache test suggests about 3,000 tokens were recomputed</a></h3>
-        <p>You Jiacheng added about 400 tokens to a 500,000-token context and measured a 99.4% cache hit rate, compared with 99.92% if the entire prefix had been reused. He estimates that roughly 3,000 tokens were processed again and suggests widely spaced cache checkpoints for sliding-window attention as one possible explanation.</p>
+        <h3><a href="https://x.com/razoralign/status/2130100338145583577">hemosim simulates single-cell data with known effects</a></h3>
+        <p>The simulator builds known donor and condition effects into RNA-seq data so researchers can test whether analysis methods recover them. Within cell types, classifiers distinguishing simulated cells from held-out real blood cells achieved AUCs of 0.62–0.74.</p>
       </article>
-
       <article>
-        <h3><a href="https://x.com/wightmanr/status/2129366231774032312">A document-layout upgrade adds little to one PDF extraction workflow</a></h3>
-        <p>Ross Wightman found little benefit from PP-DocLayoutV4 over his existing page-orientation and layout pipeline for his current PDF extraction task. He plans to use it on a separate workload involving messy scans and faxes.</p>
+        <h3><a href="https://x.com/razoralign/status/2130100846667157684">scFPC-DE tests how gene expression changes along a trajectory</a></h3>
+        <p>The method estimates shared patterns of change over time, then tests differences for individual genes across the trajectory rather than at a single endpoint.</p>
       </article>
-    </section>
-
-    <section aria-labelledby="biology">
-      <h2 id="biology">Biology &amp; Health</h2>
-
       <article>
-        <h3><a href="https://x.com/razoralign/status/2129710544605323384">EBB&amp;Flow assigns spatial transcripts to cells together</a></h3>
-        <p>The method uses flow matching to assign transcripts jointly within image patches rather than scoring each one independently. It is designed to account for cells missed during initial segmentation, whose transcripts might otherwise be assigned to neighbors or left unassigned.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638438165196930">DiCoLo looks for local shifts in gene co-expression</a></h3>
-        <p>DiCoLo detects changes confined to subsets of cells without requiring dataset integration or predefined clusters. Such changes can disappear when averaged across broader cell populations.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638363774992413">Pseudodynamics+ models how cell populations change over time</a></h3>
-        <p>The method uses physics-informed modeling to infer population dynamics from single-cell measurements taken at discrete times.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638480749994127">CeLLTra connects cell-type labels with expression profiles</a></h3>
-        <p>A pathway-informed transformer aligns cell-type names with measured gene-expression patterns.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638463515525267">scE2TM looks for signatures of cellular perturbations</a></h3>
-        <p>The method aims to make learned single-cell representations interpretable so they can highlight patterns associated with a perturbation, rather than merely distinguish perturbed cells from controls.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638403646091283">OTMODE identifies differences in single-cell multi-omics data</a></h3>
-        <p>OTMODE uses optimal transport to identify which molecular features differ, rather than only building a shared representation of multiple assays.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638347144610155">ClustSIGNAL uses spatial context to group cells</a></h3>
-        <p>The method applies adaptive smoothing to cluster cells at scale, with the goal of distinguishing cell types and subtypes.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638284175507553">tinydenseR puts biological samples at the center of single-cell analysis</a></h3>
-        <p>The tool is designed for sample-level modeling in large datasets. In cohort studies, measuring more cells from one sample does not create more independent biological replicates.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129638128537514213">A study links clonal identity and gene expression in human T-cell memory</a></h3>
-        <p>The study examines which T cells belong to the same clone and which transcriptional states they occupy, distinguishing shared ancestry from similarity in gene expression.</p>
-      </article>
-
-      <article>
-        <h3><a href="https://x.com/razoralign/status/2129470768585306418">TNF blockade reportedly improves cardiac pacemaker function in aged mice</a></h3>
-        <p>An approved TNF blocker reportedly reversed age-related changes in cardiac pacemaker function in aged mice. The post also reports less frailty and better survival during treatment. The findings do not establish benefit in humans.</p>
+        <h3><a href="https://x.com/anshulkundaje/status/2130100179701543011">MUSS models single-cell gene regulation from sequence</a></h3>
+        <p>Mohammad Lotfollahi announced MUSS, a NeurIPS 2026 paper that models gene regulation at single-cell resolution using sequence information at multiple scales.</p>
       </article>
     </section>
-
-    <section class="practice" aria-labelledby="practice">
-      <h2 id="practice">Language Practice</h2>
-
+    <section aria-labelledby="virtual-cells">
+      <h2 id="virtual-cells">Virtual cells and molecular modeling</h2>
+      <article>
+        <h3><a href="https://x.com/anshulkundaje/status/2130109853511352785">What do virtual cells actually need to predict?</a></h3>
+        <p>Anshul Kundaje questions whether downstream applications need forecasts for every gene at an arbitrary endpoint. He argues that many current models interpolate without explaining mechanisms, and often interpolate poorly. In a <a href="https://x.com/anshulkundaje/status/2130102861002584441">separate critique of CellGemma</a>, he argues that its drug-response forecasts rely on memorization rather than generalization.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130099857096679503">PertOmni links perturbations to measured cell responses</a></h3>
+        <p>PertOmni uses contrastive learning to align language-model descriptions of genetic and small-molecule perturbations with observed changes in gene expression or cell morphology. The shared representation connects screens that measure different kinds of responses.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/DdelAlamo/status/2130142029422432766">SimpleFold2 predicts structures of biomolecular complexes</a></h3>
+        <p>Apple’s SimpleFold2 uses standard transformer blocks to model proteins, nucleic acids, and ligands together. The discussion highlights that the architecture makes sampling inexpensive and that drawing more samples improves predictions in protein–ligand cases.</p>
+      </article>
+    </section>
+    <section aria-labelledby="development">
+      <h2 id="development">Development and emerging methods</h2>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2130099053946175707">Mouse gastruloid study examines loss of all four Hox clusters</a></h3>
+        <p>Alfonso Martinez Arias highlighted a study that deletes all four Hox clusters in mouse gastruloids to investigate their collective role in developmental patterning.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/naturemethods/status/2129989436381311113"><i>Nature Methods</i> names its 2026 Methods to Watch</a></h3>
+        <p>The editorial watchlist, separate from the journal’s Method of the Year award, highlights emerging genome engineering enzymes, methods for studying somatic variation, and single-cell metabolomics.</p>
+      </article>
+    </section>
+    <section class="practice" aria-labelledby="language-practice">
+      <h2 id="language-practice">Language practice</h2>
       <article lang="de">
-        <h3>Deutsch — Neu bei Steam: Der neue Action-RPG-König besteigt diese Woche seinen Thron</h3>
-        <p class="byline">GameStar · <time datetime="2026-12-07">07.12.2026</time> · <a href="https://www.gamestar.de/artikel/neu-bei-steam,3464550.html">Zum Artikel</a></p>
-        <p>Nach zwei Jahren im kostenpflichtigen Early Access soll Path of Exile 2 am Freitag, dem 11. Dezember, als kostenlose Vollversion auf Steam erscheinen. Zwei neue Akte führen zurück nach Oriath und schließen die Kampagne ab. Außerdem kommen zwei spielbare Klassen hinzu: Der Duelist wechselt mit dem Schwert zwischen Kampfhaltungen, der Shadow setzt auf Tarnung und Fallen.</p>
-        <p>GameStar wirft auch einen Blick darauf, was nach der Kampagne passiert: In der neuen Liga bauen Spieler eine Festung aus und ringen mit anderen Fraktionen um Burgen. Wer mit dem Diablo-Konkurrenten wenig anfangen kann, findet im Wochenüberblick auch einen neuen Städtebau-Titel im Early Access.</p>
-        <p><strong>Warum lesen:</strong> Der Überblick zeigt, was sich mit Version 1.0 für bisherige Spieler ändert und was Neueinsteiger kostenlos ausprobieren können.</p>
+        <h3>Deutsch — AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?</h3>
+        <p class="meta">Deutsche Welle · 7. Dezember 2026 · <a href="https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219">Zum Artikel</a></p>
+        <p>Bei der Landtagswahl in Sachsen-Anhalt im September wurde die AfD mit knapp 44 Prozent stärkste Kraft, verfehlte aber die absolute Mehrheit. Vor der Wahl des Ministerpräsidenten am 8. Dezember erläutert die Deutsche Welle, warum das Verhalten des BSW und einzelner CDU-Abgeordneter für den AfD-Kandidaten Ulrich Siegmund entscheidend sein könnte.</p>
+        <p>Der Artikel schaut auch ins Regierungsprogramm der AfD, die der Landesverfassungsschutz als gesichert rechtsextremistisch einstuft. Besonders deutlich wird ein Spannungsfeld in der Migrationspolitik: Die Partei will mehr Menschen abschieben und zugleich den Personalmangel in Kliniken und Pflegeeinrichtungen lindern, indem sie abgewanderte deutsche Fachkräfte zur Rückkehr bewegt.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel erklärt nicht nur, worauf es bei der Wahl im Landtag ankommt, sondern zeigt an konkreten Vorhaben, was ein Regierungswechsel für Sachsen-Anhalt bedeuten könnte.</p>
       </article>
-
       <article lang="fr">
-        <h3>Français — A Notre-Dame de Paris, en compagnie de Claire Tabouret, qui dévoile les secrets de ses vitraux : « On sent une vibration dans le verre »</h3>
-        <p class="byline">Le Monde · <time datetime="2026-12-03">3 décembre 2026</time> · <a href="https://www.lemonde.fr/culture/article/2026/12/03/a-notre-dame-de-paris-en-compagnie-de-claire-tabouret-qui-devoile-les-secrets-de-ses-vitraux-on-sent-une-vibration-dans-le-verre_6817823_3246.html">Lire l’article</a></p>
-        <p>À quelques jours de la présentation des nouveaux vitraux de Notre-Dame, Le Monde retrouve la peintre Claire Tabouret sur un échafaudage, côté sud de la cathédrale. Elle y examine les derniers réglages avec la maître-verrière Anne-Catherine Perreau. Un détail résume l’écart entre le dessin et l’œuvre en place : après avoir vu la lumière entrer par grand soleil, Tabouret a renoncé aux tons pastel, trop pâles dans ces conditions.</p>
-        <p>Les six baies mesurent chacune sept mètres de haut sur quatre de large. Le reportage fait regarder de près ce qu’on distingue mal depuis le sol : les joints de plomb qui dessinent les contours et les pierres qu’il a fallu réparer ou remplacer avant la pose. La suite de l’article est réservée aux abonnés.</p>
-        <p><strong>Pourquoi lire :</strong> Pour comprendre comment la lumière et la structure d’un édifice orientent les choix d’une peintre qui travaille le vitrail.</p>
+        <h3>Français — Fauteuil 41 : un nouveau support pour donner envie de lire</h3>
+        <p class="meta">ActuaLitté · 6 décembre 2026 · <a href="https://actualitte.com/article/135675/presse/fauteuil-41-un-nouveau-support-pour-donner-envie-de-lire">Lire l’article</a></p>
+        <p>Le 10 décembre, la journaliste Laure Rebois lancera <em>Fauteuil 41</em>, un magazine numérique qui veut parler de livres à des gens qui ne lisent pas forcément la presse littéraire. Parrainé par le romancier David Foenkinos, le projet mise sur des personnalités du cinéma, de la musique et d’autres milieux. Dans des entretiens filmés de 41 minutes, les invités raconteront ce que des romans, des chansons ou des lettres ont changé dans leur vie.</p>
+        <p>Le magazine associe aussi lecture et vente : chaque semaine, les internautes pourront découvrir un chapitre d’un roman, puis commander le livre dans la boutique du site. ActuaLitté revient enfin sur le nom du projet : au XIXe siècle, l’écrivain Arsène Houssaye avait imaginé un 41e fauteuil à l’Académie française pour évoquer les auteurs célèbres qui n’y avaient jamais siégé. Le magazine reprend cette image pour inviter à parler de littérature sans se croire obligé d’en être spécialiste.</p>
+        <p><strong>Pourquoi lire :</strong> L’article montre comment un nouveau média emprunte les codes de la presse people pour donner envie de lire.</p>
         <p><strong>Vocabulaire utile</strong></p>
         <ul>
-          <li><strong>Collatéral</strong> — allée latérale qui longe la nef d’une église ou d’une cathédrale.</li>
-          <li><strong>Lancette</strong> — partie haute et étroite d’une baie gothique, généralement terminée en pointe.</li>
-          <li><strong>Rosace</strong> — motif ou ouverture circulaire dont le dessin rayonne autour d’un centre.</li>
+          <li><strong>un titre de presse</strong> — une publication, comme un journal ou un magazine, plutôt que le titre d’un article.</li>
+          <li><strong>un micro-trottoir</strong> — un reportage qui recueille de courtes réponses en interrogeant des personnes dans un lieu public.</li>
+          <li><strong>une édition originale</strong> — la première édition publiée d’une œuvre.</li>
         </ul>
       </article>
-
       <article lang="ja">
-        <h3>日本語 — 11世紀の刺繍に描かれたノルマン征服を追体験。大英博物館が制作に協力した歴史TRPG「Tapestry: Age of Conquest」の英語PDF版が発売</h3>
-        <p class="byline">4Gamer · <time datetime="2026-12-05">2026年12月5日</time> · <a href="https://www.4gamer.net/games/991/G999112/20261205008/">記事を読む</a></p>
-        <p>約70メートルの布にイングランド征服までの経緯を描いた、11世紀の「バイユーのタペストリー」。その実物が900年以上ぶりに英国で展示されるのに合わせ、大英博物館とエディンバラ大学が制作に協力した歴史TRPGの英語PDF版が発売された。</p>
-        <p>舞台は1066年。プレイヤーは宮廷に人脈を持つ貴族や王に忠誠を誓う戦士を演じ、ハロルドの戴冠からヘイスティングズの戦いまでを、三つのシナリオでたどる。記事では、1から100までの出目で技能の成否を決めるルールや、すぐに遊べる作成済みキャラクターも紹介している。</p>
-        <p><strong>読む理由：</strong> 中世の刺繍に描かれた王位争いが、プレイヤーの役柄やゲームのルールにどう落とし込まれたかがわかる。</p>
+        <h3>日本語 — 注目の大都市オープンワールド『無限大ANANTA』、カンフー・麻雀・治安最悪街歩きなど情報量多すぎ新映像公開。遊び大量自由生活、来年1月15日いよいよ始動へ</h3>
+        <p class="meta">AUTOMATON · 2026-12-08 · <a href="https://automaton-media.com/articles/newsjp/20261208-483273">記事を読む</a></p>
+        <p>NetEase Gamesは12月8日、二つの大都市を舞台にしたRPG『無限大ANANTA』の紹介映像を公開した。プレイヤーはカオス対策局の調査員として街の問題に取り組む。巡察官や配達員など、職業の異なるキャラクターに切り替えると、それぞれの視点から別の物語を楽しめるという。</p>
+        <p>8分を超える映像には、ビルの間を飛び回る場面やカーチェイスだけでなく、料理や麻雀、囲碁といった街での遊びも登場する。戦闘では複数の武術の流派を学んで使えるという。配信は2027年1月15日を予定しており、PC、PS5、iOS、Androidで基本プレイ無料となる。</p>
+        <p><strong>読む理由：</strong> ビルの間を飛び回る移動から雀卓を囲む遊びまで、大都市を舞台にしたゲームで何ができるのかを具体的に知ることができる。</p>
         <p><strong>語彙メモ</strong></p>
         <ul>
-          <li><strong>ノルマン征服（ノルマンせいふく）</strong> — 1066年にノルマンディー公ウィリアムがイングランドを征服した出来事。</li>
-          <li><strong>戴冠（たいかん）</strong> — 王などが即位の儀式で冠を受けること。</li>
-          <li><strong>パーセントダイス（パーセントダイス）</strong> — 1から100までの数を出すために使うサイコロの仕組み。</li>
+          <li><strong>オープンワールド（おーぷんわーるど）</strong> — 広いゲーム世界を、決められた順路に縛られずに探索できる形式。</li>
+          <li><strong>巡察官（じゅんさつかん）</strong> — 担当する地域を見回り、治安を守る役目の人。</li>
+          <li><strong>武術流派（ぶじゅつりゅうは）</strong> — 技や教えの体系によって分かれる武術の系統。</li>
         </ul>
       </article>
-
       <article lang="zh-Hans">
-        <h3>中文 — 法国总统大选升温 梅朗雄、格吕克斯曼、勒庞竞逐左中右格局</h3>
-        <p class="byline">法国国际广播电台 · <time datetime="2026-12-06">2026-12-06</time> · <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E8%A6%81%E9%97%BB%E5%88%86%E6%9E%90/20261206-%E6%B3%95%E5%9B%BD%E6%80%BB%E7%BB%9F%E5%A4%A7%E9%80%89%E5%8D%87%E6%B8%A9-%E6%A2%85%E6%9C%97%E9%9B%84-%E6%A0%BC%E5%90%95%E5%85%8B%E6%96%AF%E6%9B%BC-%E5%8B%92%E5%BA%9E%E7%AB%9E%E9%80%90%E5%B7%A6%E4%B8%AD%E5%8F%B3%E6%A0%BC%E5%B1%80">原文</a></p>
-        <p>法国2027年总统选举的竞选活动正在升温。社会民主派候选人格吕克斯曼在巴黎举行首场大型竞选集会，提出改革国会选举制度、采用比例代表制，并主张对巨额遗产征税，为部分劳动者加薪筹措资金。报道援引的近期民调显示，他的首轮支持率约为9%至11%，低于国民联盟领袖勒庞的31%至33%。</p>
-        <p>与此同时，勒庞在罗马争取欧洲右翼盟友，主张让欧盟成员国在制定政策时拥有更多自主权；梅朗雄则在勒阿弗尔强调提高最低工资、恢复60岁退休和增加公共服务投入。文章比较了几种可能的第二轮对决：勒庞若对上梅朗雄，当前民调显示她占优；若对手是自由派候选人利斯纳，双方差距可能更小。</p>
-        <p><strong>为什么读：</strong> 文章把法国各阵营的政策主张和两轮选举的民调放在一起，说明首轮领先并不意味着第二轮稳胜。</p>
+        <h3>中文 — 澳洲逮捕疑似中国间谍 涉主动搜集香港活动人士情报</h3>
+        <p class="meta">BBC 中文 · 2026-12-08 · <a href="https://www.bbc.com/zhongwen/articles/cwe8545v8r16o/simp">https://www.bbc.com/zhongwen/articles/cwe8545v8r16o/simp</a></p>
+        <p>澳洲联邦警察12月8日在悉尼拘捕一名40岁的会计师。警方指称，他主动接触中国国家安全部，并涉嫌雇用私家侦探，搜集一名居澳香港民主活动人士的个人资料。警方还指控他利用公开来源资讯，为中方整理涉及宗教领袖及澳洲、新西兰公职人员等人的档案。</p>
+        <p>这名男子将面临“蓄意外国干预”等控罪；如果罪名成立，最高可判监禁20年。警方没有公开涉事香港活动人士的身份，也未说明嫌疑人的动机或是否涉及金钱往来。报道还回顾了澳洲此前以“鲁莽外国干预”罪起诉的案件。截至报道时，中方尚未回应这次指控。</p>
+        <p><strong>为什么读：</strong> 这篇报道把本案与澳洲以往的案件并列，适合比较国安报道中“蓄意”与“鲁莽”两种不同的控罪表述。</p>
         <p><strong>词汇笔记</strong></p>
         <ul>
-          <li><strong>比例代表制 (bǐlì dàibiǎozhì)</strong> — 大体按各政党或候选名单的得票比例分配议席的制度。</li>
-          <li><strong>战略自主 (zhànlüè zìzhǔ)</strong> — 在外交、安全等重大事务上独立作出决定和采取行动的能力。</li>
-          <li><strong>生态规划 (shēngtài guīhuà)</strong> — 通过公共政策统筹能源、产业等领域的转型，以实现环境目标。</li>
+          <li><strong>外国干预 (wàiguó gānyù)</strong> — 外国势力通过隐蔽、欺骗或胁迫等方式干涉另一国事务；在文中也是澳洲刑事控罪的一部分。</li>
+          <li><strong>公开来源资讯 (gōngkāi láiyuán zīxùn)</strong> — 可从媒体、网站或公开档案等渠道取得的资料。</li>
+          <li><strong>撤控 (chèkòng)</strong> — 检控方撤回已提出的刑事指控，不等于法院作出无罪判决。</li>
         </ul>
       </article>
     </section>
   </main>
+  <footer>Source note: The X AI Research feed was unavailable for this edition.</footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-07-1";
+  const key = 'newspaper:read:' + "2026-12-08-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

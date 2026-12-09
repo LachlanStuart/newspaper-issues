@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0 auto; max-width: 46rem; padding: 1.5rem 1.25rem 3rem; background: #faf8f3; color: #242321; font: 1.06rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; padding-bottom: 1.2rem; border-bottom: 3px double #6f6a61; }
+    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: .25em 0; }
+    h2 { font-size: 1.45rem; margin: 1.5em 0 .4em; }
+    h3 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 .4em; }
+    p { margin: .55em 0; }
+    article { padding: .95rem 0; border-bottom: 1px solid #d9d4c9; }
+    a { color: #125571; text-underline-offset: .15em; }
+    .meta, footer { font: .9rem/1.5 system-ui, sans-serif; color: #57534b; }
+    .practice { margin-top: 2rem; border-top: 3px double #6f6a61; }
+    ul { margin-top: .25em; padding-inline-start: 1.4em; }
+    footer { margin-top: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <time class="meta" datetime="2026-12-09">Wednesday, 9 December 2026</time>
+  </header>
+  <main>
+    <section aria-labelledby="structures">
+      <h2 id="structures">Protein prediction &amp; drug discovery</h2>
+      <article>
+        <h3>C++ and CUDA ports reportedly speed up structure prediction 7–26×</h3>
+        <p>Sergey Ovchinnikov reports that C++ and CUDA implementations built with help from Claude and Gemini ran 7–26 times as fast as the original Python-based versions. His update covers AlphaFold 3, Boltz-2, Chai-1 and other models, and describes Metal support on Apple silicon.</p>
+        <p class="meta"><a href="https://x.com/sokrypton/status/2130491029027750161">Sergey Ovchinnikov on X</a></p>
+      </article>
+      <article>
+        <h3>Can mispaired sequences mislead protein cofolding models?</h3>
+        <p>Diego del Alamo asks whether cofolding models pick up misleading signals when sequence alignments pair proteins from the same organism that do not actually interact. Ovchinnikov notes that AlphaFold 3 appears not to label genuine and artificial pairings explicitly. How much this affects predictions is still an open question.</p>
+        <p class="meta"><a href="https://x.com/DdelAlamo/status/2130299559461245347">Diego del Alamo’s discussion on X</a></p>
+      </article>
+      <article>
+        <h3>Gilead to use Chai’s platform in early drug discovery</h3>
+        <p>Chai Discovery says Gilead will use its platform in early R&amp;D after a wet-lab evaluation that assessed high-affinity binding, performance on challenging targets, developability and whether candidates bound to the intended sites.</p>
+        <p class="meta"><a href="https://x.com/chaidiscovery/status/2130313214550331573">Chai Discovery’s announcement on X</a></p>
+      </article>
+    </section>
+    <section aria-labelledby="cells">
+      <h2 id="cells">Single-cell data &amp; virtual cells</h2>
+      <article>
+        <h3>cellink connects donor genotypes to single-cell profiles</h3>
+        <p>cellink’s HiData format uses a shared donor identifier to link genotypes in AnnData to single-cell measurements in AnnData or MuData. Researchers can use one interface to access both, keeping measurements from many cells matched to the right donor.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2130464216171884903">cellink update on X</a></p>
+      </article>
+      <article>
+        <h3>CellGemma details its training data</h3>
+        <p>A technical follow-up describes CellGemma as a Gemma 4 E4B model trained on more than 564 million single-cell profiles and fine-tuned on 10 datasets covering 15,905 perturbations. It uses roughly 20,000 gene-specific tokens and draws on drug structures and protein interaction networks to predict changes in gene expression.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2130465577689125226">CellGemma follow-up on X</a></p>
+      </article>
+      <article>
+        <h3>A virtual-cell proposal asks which experiment should come next</h3>
+        <p>“Simulating the cell: from prediction to planning” proposes learning how cell states change from multiple types of measurements. Rather than predict the response to a single intervention, the proposed model would forecast what happens as dose, timing and order vary, then use those forecasts to suggest the next intervention or measurement.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2130464578815635804">Virtual-cell proposal on X</a></p>
+      </article>
+    </section>
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="de">
+        <h3>Deutsch — Alice Schwarzer will "erst mal Pause" nach letzter "Emma"-Ausgabe</h3>
+        <p class="meta">Deutschlandfunk Kultur · <time datetime="2026-12-09">09.12.2026</time> · <a href="https://www.deutschlandfunkkultur.de/letzte-ausgabe-des-feministischen-magazins-emma-erscheint-104.html">Zum Artikel</a></p>
+        <p>Nach rund 50 Jahren erscheint die feministische Zeitschrift „Emma“ zum letzten Mal. Ihre Gründerin Alice Schwarzer will nach der letzten Ausgabe zunächst eine Pause machen.</p>
+        <p>Zum Abschied zieht Schwarzer Bilanz: Bei der Emanzipation sei in diesen Jahrzehnten viel erreicht worden. Ihrer Zeitschrift schreibt sie dabei eine wichtige Rolle zu. „Emma“ habe nicht nur Frauen, sondern auch Männern Mut gemacht.</p>
+        <p><strong>Warum lesen:</strong> Die Meldung verbindet das Ende einer deutschen Zeitschrift mit der Frage, welchen Beitrag sie zur Frauenbewegung geleistet hat.</p>
+      </article>
+      <article lang="fr">
+        <h3>Français — «Nous avons toujours été des nomades», souligne l'artiste anglo-nigérian Yinka Shonibare</h3>
+        <p class="meta">RFI · <time datetime="2026-12-09">9 décembre 2026</time> · <a href="https://www.rfi.fr/fr/podcasts/invit%C3%A9-culture/20261208-nous-avons-toujours-%C3%A9t%C3%A9-des-nomades-souligne-l-artiste-anglo-nig%C3%A9rian-yinka-shonibare">Lire l’entretien</a></p>
+        <p>Le musée du quai Branly a acquis <em>Refugee Astronaut XII</em>, une sculpture de Yinka Shonibare. L’astronaute porte sur son dos des objets aussi ordinaires que des casseroles et des assiettes : il emporte de quoi recommencer sa vie ailleurs. Dans l’entretien, l’artiste explique comment cette figure de science-fiction lui permet de parler du déracinement et d’imaginer ce qui se passerait si le réchauffement obligeait les humains à quitter la Terre.</p>
+        <p>La combinaison raconte une autre histoire de déplacements. Shonibare se souvient avoir cru que les tissus qu’il utilise étaient d’origine africaine, avant de découvrir les racines indonésiennes du batik et le rôle du commerce avec l’Occident dans sa diffusion. Il voit dans cette trajectoire un exemple d’hybridité culturelle. L’entretien aborde aussi la résidence qu’il a créée à Lagos pour permettre à des artistes africains et à des créateurs venus d’autres régions du monde de travailler et d’échanger.</p>
+        <p><strong>Pourquoi lire :</strong> Pour comprendre comment le tissu d’une combinaison spatiale peut raconter à la fois l’histoire du commerce colonial et celle des migrations.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>batik</strong> — technique de teinture qui protège certaines zones du tissu avec de la cire pour former des motifs, et nom du tissu ainsi décoré.</li>
+          <li><strong>hybridité culturelle</strong> — mélange d’influences issues de cultures différentes dans une pratique ou une création.</li>
+          <li><strong>résidence artistique</strong> — séjour de travail durant lequel une structure accueille des artistes pour leur permettre de créer ou de mener des recherches.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 『マインクラフト』冬アプデ「ディープ・フリーズ」12月9日配信決定。つららにクレバス、「氷の洞窟」は頭上も足元も油断禁物</h3>
+        <p class="meta">AUTOMATON · <time datetime="2026-12-05">2026年12月5日</time> · <a href="https://automaton-media.com/articles/newsjp/20261205-482946/">記事を読む</a></p>
+        <p>『マインクラフト』のJava版とBedrock版に、冬のアップデート「ディープ・フリーズ」が日本時間12月9日に配信される予定だ。目玉は寒冷地の地下にできる「氷の洞窟」。天井のつららは明るさによって落下することがあり、足元には薄い氷に隠れたクレバスもある。</p>
+        <p>洞窟には、体当たりや氷玉でプレイヤーを凍らせる新たな敵「フロストバイト」が現れる。倒したときに手に入ることがある氷玉は、凍結のポーションの材料になる。氷塊や雪、方解石を使った建築用ブロックも加わり、洞窟を探検するだけでなく、冬らしい建物づくりも楽しめそうだ。</p>
+        <p><strong>読む理由：</strong> 氷や雪が見た目を変えるだけでなく、洞窟の歩き方や建築の選択肢までどう変えるのかが分かる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>バイオーム</strong> — 気候や地形などの特徴で分けられた、ゲーム内の環境の区分。</li>
+          <li><strong>クレバス</strong> — 氷河などの氷にできる深い裂け目。</li>
+          <li><strong>方解石（ほうかいせき）</strong> — 炭酸カルシウムを主成分とする鉱物で、作中では建材にもなる。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 解读｜中国《刑事诉讼法》修订涉“指定居所监视居住”，哪些争议仍未解决？</h3>
+        <p class="meta">端传媒 · <time datetime="2026-12-09">2026-12-09</time> · <a href="https://theinitium.com/20261209-mainland-residential-surveillance-at-a-designated-location-zh-hans/">原文</a></p>
+        <p>中国《刑事诉讼法》修正草案的公开征求意见已于12月5日结束。草案拟删除一项现行规定：没有固定住处，也可以成为在指定居所执行监视居住的理由。如果草案通过，这项措施将只适用于涉嫌危害国家安全犯罪和恐怖活动犯罪的案件。</p>
+        <p>受访法学者肯定了适用范围的收窄，但谁来审批、如何执行、由谁监督，仍有争议。指定居所监视居住在法律上属于非羁押措施，最长可持续六个月；有法学者指出，在实际执行中，它可能比关在看守所更严厉。全文仅限会员阅读。</p>
+        <p><strong>为什么读：</strong> 读懂草案收紧了哪些条件，也看清为什么缩小适用范围并不能代替对执行过程的监督。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>指定居所监视居住 (zhǐdìng jūsuǒ jiānshì jūzhù)</strong> — 由办案机关指定地点，在该处执行监视居住。</li>
+          <li><strong>非羁押 (fēi jīyā)</strong> — 不将当事人关押在看守所等场所，但仍可依法限制其行动。</li>
+          <li><strong>征求意见 (zhēngqiú yìjiàn)</strong> — 在草案定稿前收集公众或相关人士的意见。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>Source note: The X AI research feed was unavailable for this edition.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-09-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

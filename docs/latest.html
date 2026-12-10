@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0 auto; max-width: 46rem; padding: 1.5rem 1.25rem 3rem; background: #faf8f3; color: #242321; font: 1.06rem/1.6 Georgia, "Noto Serif", serif; }
-    header { text-align: center; padding-bottom: 1.2rem; border-bottom: 3px double #6f6a61; }
-    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: .25em 0; }
-    h2 { font-size: 1.45rem; margin: 1.5em 0 .4em; }
-    h3 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 .4em; }
-    p { margin: .55em 0; }
-    article { padding: .95rem 0; border-bottom: 1px solid #d9d4c9; }
-    a { color: #125571; text-underline-offset: .15em; }
-    .meta, footer { font: .9rem/1.5 system-ui, sans-serif; color: #57534b; }
-    .practice { margin-top: 2rem; border-top: 3px double #6f6a61; }
-    ul { margin-top: .25em; padding-inline-start: 1.4em; }
-    footer { margin-top: 1.5rem; }
+    :root { color-scheme: light; background: #f8f6f0; color: #242720; }
+    body { max-width: 62rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; padding: 1rem 0; border-top: 4px solid; border-bottom: 1px solid; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
+    h2 { margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid #c9c8bc; font-size: 1.55rem; }
+    h3 { margin: 0 0 .45rem; font-size: 1.15rem; line-height: 1.35; }
+    section { margin-top: 2rem; }
+    article { margin-bottom: 1.4rem; }
+    p { margin: .45rem 0 .7rem; }
+    a { color: #17544c; text-underline-offset: .15em; }
+    .meta, footer { color: #53584e; font: .9rem/1.5 system-ui, sans-serif; }
+    .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .25rem 2rem; }
+    .practice { padding-top: 1.25rem; border-top: 3px double #6f7367; }
+    .practice article + article { border-top: 1px solid #c9c8bc; padding-top: 1.25rem; }
+    footer { border-top: 1px solid #c9c8bc; margin-top: 2rem; padding-top: .75rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -40,101 +42,149 @@
 <body>
   <header>
     <h1>News</h1>
-    <time class="meta" datetime="2026-12-09">Wednesday, 9 December 2026</time>
+    <p class="meta"><time datetime="2026-12-10">Thursday, December 10, 2026</time></p>
   </header>
   <main>
-    <section aria-labelledby="structures">
-      <h2 id="structures">Protein prediction &amp; drug discovery</h2>
-      <article>
-        <h3>C++ and CUDA ports reportedly speed up structure prediction 7–26×</h3>
-        <p>Sergey Ovchinnikov reports that C++ and CUDA implementations built with help from Claude and Gemini ran 7–26 times as fast as the original Python-based versions. His update covers AlphaFold 3, Boltz-2, Chai-1 and other models, and describes Metal support on Apple silicon.</p>
-        <p class="meta"><a href="https://x.com/sokrypton/status/2130491029027750161">Sergey Ovchinnikov on X</a></p>
-      </article>
-      <article>
-        <h3>Can mispaired sequences mislead protein cofolding models?</h3>
-        <p>Diego del Alamo asks whether cofolding models pick up misleading signals when sequence alignments pair proteins from the same organism that do not actually interact. Ovchinnikov notes that AlphaFold 3 appears not to label genuine and artificial pairings explicitly. How much this affects predictions is still an open question.</p>
-        <p class="meta"><a href="https://x.com/DdelAlamo/status/2130299559461245347">Diego del Alamo’s discussion on X</a></p>
-      </article>
-      <article>
-        <h3>Gilead to use Chai’s platform in early drug discovery</h3>
-        <p>Chai Discovery says Gilead will use its platform in early R&amp;D after a wet-lab evaluation that assessed high-affinity binding, performance on challenging targets, developability and whether candidates bound to the intended sites.</p>
-        <p class="meta"><a href="https://x.com/chaidiscovery/status/2130313214550331573">Chai Discovery’s announcement on X</a></p>
-      </article>
+    <section aria-labelledby="genomics">
+      <h2 id="genomics">Genomics &amp; gene regulation</h2>
+      <div class="columns">
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2130884749740892441">Genome models struggle with edits far from the PPIF promoter</a></h3>
+          <p>AlphaGenome 1 and 2 and Cerberus performed well on nearby edits but struggled with more distant ones. Follow-up tests of AlphaGenome 1 found gaps in how it captures promoter responsiveness and regulation mediated by CTCF.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2130790906450297112">FlashCellGemma ranks responses across the transcriptome</a></h3>
+          <p>FlashCellGemma ranks genes by predicted increases or decreases in expression without retraining CellGemma or sampling its outputs. An assay-conditioned decoder improved transfer between assays. At a 90% coverage target, its prediction sets contained 95.8% of the true top 100 differentially expressed genes.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2130790677646819533">CID separates cell abundance from co-regulation in bulk RNA</a></h3>
+          <p>Two genes can appear to rise together simply because the cells expressing them become more abundant. CID uses single-cell references to separate that effect from co-regulation within a cell type and from mixed effects. An empirical null helps account for false positives introduced by deconvolution.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2130824563793797258">Mobile DNA can give transcription factors new functions</a></h3>
+          <p>A study in <i>Cell</i> reports that the co-option of transposable elements can drive transcription factors to acquire new functions, linking mobile DNA to the evolution of gene regulation.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2130701883656507497">Molecular data help interpret immune-related genetic associations</a></h3>
+          <p>A <i>Cell Genomics</i> study combines quantitative trait loci from several molecular assays with predictive models in CD4+ T cells to investigate how disease-associated variants may affect gene regulation.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2130727662767501785">A 3D atlas of germ-cell development</a></h3>
+          <p>A preprint highlighted by Anders Hansen maps genome organization at high resolution across stages of germ-cell development, offering a way to track changes in chromosome folding.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2130790325593731478">FIBRA+ makes compressed sequencing reads searchable</a></h3>
+          <p>The lossless FASTQ archive format supports exact searches and selective retrieval of reads and quality scores without decompressing the full archive. Its index can be rebuilt.</p>
+        </article>
+      </div>
     </section>
-    <section aria-labelledby="cells">
-      <h2 id="cells">Single-cell data &amp; virtual cells</h2>
-      <article>
-        <h3>cellink connects donor genotypes to single-cell profiles</h3>
-        <p>cellink’s HiData format uses a shared donor identifier to link genotypes in AnnData to single-cell measurements in AnnData or MuData. Researchers can use one interface to access both, keeping measurements from many cells matched to the right donor.</p>
-        <p class="meta"><a href="https://x.com/razoralign/status/2130464216171884903">cellink update on X</a></p>
-      </article>
-      <article>
-        <h3>CellGemma details its training data</h3>
-        <p>A technical follow-up describes CellGemma as a Gemma 4 E4B model trained on more than 564 million single-cell profiles and fine-tuned on 10 datasets covering 15,905 perturbations. It uses roughly 20,000 gene-specific tokens and draws on drug structures and protein interaction networks to predict changes in gene expression.</p>
-        <p class="meta"><a href="https://x.com/razoralign/status/2130465577689125226">CellGemma follow-up on X</a></p>
-      </article>
-      <article>
-        <h3>A virtual-cell proposal asks which experiment should come next</h3>
-        <p>“Simulating the cell: from prediction to planning” proposes learning how cell states change from multiple types of measurements. Rather than predict the response to a single intervention, the proposed model would forecast what happens as dose, timing and order vary, then use those forecasts to suggest the next intervention or measurement.</p>
-        <p class="meta"><a href="https://x.com/razoralign/status/2130464578815635804">Virtual-cell proposal on X</a></p>
-      </article>
+
+    <section aria-labelledby="medicine">
+      <h2 id="medicine">Immunology &amp; medicine</h2>
+      <div class="columns">
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2130782754300445114">Gene therapy study focuses on SHANK3-related autism</a></h3>
+          <p>William Menegas announced a <i>Nature</i> study testing a gene-therapy approach for a form of autism associated with SHANK3.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130648721939681531">A tougher test for T-cell recognition models</a></h3>
+          <p>A baseline that relied on epitope identity did well on familiar epitopes but fell to chance on unseen ones. MIXaTCR, which uses both T-cell receptor chains, showed its clearest gains on the most demanding CROSSTCR split.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130649084046549369">TRIM finds peptides that activate a cancer-antigen-specific receptor</a></h3>
+          <p>Fifteen of 26 candidate peptides activated the T-cell receptor in a cell-based assay. The study measured a cellular response rather than relying solely on predicted binding.</p>
+        </article>
+      </div>
     </section>
+
+    <section aria-labelledby="models">
+      <h2 id="models">Molecular models &amp; structures</h2>
+      <div class="columns">
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130650710337552675">General-purpose models hold their own on MutaBench</a></h3>
+          <p>Across 206 assays and endpoints, general-purpose language models without task-specific training matched or exceeded specialist baselines in seven of eight task categories. Specialists retained an edge on protein variant effects and did better in separate folding and complex-assembly comparisons.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130650893578113437">Synteract tests protein-interaction predictions in human tissue</a></h3>
+          <p>On a stricter benchmark split, Synteract reached a precision–recall AUC of 0.228, versus 0.102 for a baseline using the same encoder. An experiment in human heart tissue enriched predicted HSP90β partners absent from existing records, supporting association in a complex but not necessarily direct binding.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130649953907392973">RNAcoder improves RNA–ligand predictions</a></h3>
+          <p>Using local nucleotide, stacking and base-pair features, RNAcoder reached an AUC of 0.912 for ligand chemical-class prediction, versus roughly 0.73–0.74 for baselines. For interface prediction, it scored 0.705 versus 0.641.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130649192700014875">Faster molecular sampling comes with more geometry warnings</a></h3>
+          <p>Across 262 protein, ligand and RNA systems, LQ-Molecule reported a more than 100-fold speedup over explicit-solvent enhanced sampling. Geometry alerts were more common than in reference molecular dynamics: 5.32% versus 3.67%.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/DdelAlamo/status/2130819290505077043">A classifier spots AlphaFold coordinates in Protein Data Bank entries</a></h3>
+          <p>Diego del Alamo reported that a classifier distinguished an AlphaFold2-modeled region from regions derived by electron microscopy in entry 11HT. It also picked out an AlphaFold3-modeled chain in 9W3D. The examples show why benchmark builders should check where individual coordinates come from.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2130651465664626880">0p searches protein structures without training</a></h3>
+          <p>Across 10,203 SCOPe40 queries, adding sequence scoring raised fold-level ROC5 from 0.144 to 0.194. The backbone-geometry method also reported better retrieval and alignment of distant folds than Foldseek at comparable latency when matched on the number of 3D superpositions.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/TuXinming/status/2130770958961229919">Claude predicts the next residue coordinate from structure text</a></h3>
+          <p>Xinming Tu reported that Fable 5.2 and Opus 5.5 beat fragment-copying baselines without tools, and that their predictions rotated approximately with the input coordinates. The task tests local continuation, not whole-protein folding.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/sokrypton/status/2130799218683990024">ColabFold CUDA follow-up reports validation and proposed fixes</a></h3>
+          <p>Sergey Ovchinnikov said collaborators validated the CUDA results and opened a pull request proposing fixes for 70 bugs.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="practice" aria-labelledby="practice">
       <h2 id="practice">Language practice</h2>
       <article lang="de">
-        <h3>Deutsch — Alice Schwarzer will "erst mal Pause" nach letzter "Emma"-Ausgabe</h3>
-        <p class="meta">Deutschlandfunk Kultur · <time datetime="2026-12-09">09.12.2026</time> · <a href="https://www.deutschlandfunkkultur.de/letzte-ausgabe-des-feministischen-magazins-emma-erscheint-104.html">Zum Artikel</a></p>
-        <p>Nach rund 50 Jahren erscheint die feministische Zeitschrift „Emma“ zum letzten Mal. Ihre Gründerin Alice Schwarzer will nach der letzten Ausgabe zunächst eine Pause machen.</p>
-        <p>Zum Abschied zieht Schwarzer Bilanz: Bei der Emanzipation sei in diesen Jahrzehnten viel erreicht worden. Ihrer Zeitschrift schreibt sie dabei eine wichtige Rolle zu. „Emma“ habe nicht nur Frauen, sondern auch Männern Mut gemacht.</p>
-        <p><strong>Warum lesen:</strong> Die Meldung verbindet das Ende einer deutschen Zeitschrift mit der Frage, welchen Beitrag sie zur Frauenbewegung geleistet hat.</p>
+        <h3>Deutsch — Die erste Ministerpräsidentenkonferenz mit Siegmund</h3>
+        <p class="meta">Tagesschau · 10.12.2026 · <a href="https://www.tagesschau.de/inland/innenpolitik/ministerpraesidentenkonferenz-siegmund-100.html">Zum Artikel</a></p>
+        <p>Zwei Tage nach seiner Wahl zum Regierungschef von Sachsen-Anhalt nimmt Ulrich Siegmund als erster AfD-Politiker an der Ministerpräsidentenkonferenz teil. In Berlin beraten die Länder zunächst untereinander und treffen anschließend Bundeskanzler Friedrich Merz. Wie schwierig der Umgang mit dem neuen Kollegen ist, zeigen die Reaktionen aus den Ländern: Markus Söder setzt auf höfliche Umgangsformen, Olaf Lies schließt eine politische Zusammenarbeit aus.</p>
+        <p>Auf der Tagesordnung stehen unter anderem die Digitalisierung der Verwaltung und die Finanzen von Bund und Ländern. Die Konferenz kann zwar keine rechtlich bindenden Beschlüsse fassen, doch die Länder können dort gemeinsame Positionen aushandeln und ihr Vorgehen im Bundesrat vorbereiten. Das erklärt auch, warum ein einzelner Regierungschef in der Runde nur begrenzt Einfluss hat.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel erklärt am konkreten Beispiel, wie sich die Länder untereinander abstimmen und warum ihre Konferenz auch ohne bindende Beschlüsse politisch wichtig ist.</p>
       </article>
       <article lang="fr">
-        <h3>Français — «Nous avons toujours été des nomades», souligne l'artiste anglo-nigérian Yinka Shonibare</h3>
-        <p class="meta">RFI · <time datetime="2026-12-09">9 décembre 2026</time> · <a href="https://www.rfi.fr/fr/podcasts/invit%C3%A9-culture/20261208-nous-avons-toujours-%C3%A9t%C3%A9-des-nomades-souligne-l-artiste-anglo-nig%C3%A9rian-yinka-shonibare">Lire l’entretien</a></p>
-        <p>Le musée du quai Branly a acquis <em>Refugee Astronaut XII</em>, une sculpture de Yinka Shonibare. L’astronaute porte sur son dos des objets aussi ordinaires que des casseroles et des assiettes : il emporte de quoi recommencer sa vie ailleurs. Dans l’entretien, l’artiste explique comment cette figure de science-fiction lui permet de parler du déracinement et d’imaginer ce qui se passerait si le réchauffement obligeait les humains à quitter la Terre.</p>
-        <p>La combinaison raconte une autre histoire de déplacements. Shonibare se souvient avoir cru que les tissus qu’il utilise étaient d’origine africaine, avant de découvrir les racines indonésiennes du batik et le rôle du commerce avec l’Occident dans sa diffusion. Il voit dans cette trajectoire un exemple d’hybridité culturelle. L’entretien aborde aussi la résidence qu’il a créée à Lagos pour permettre à des artistes africains et à des créateurs venus d’autres régions du monde de travailler et d’échanger.</p>
-        <p><strong>Pourquoi lire :</strong> Pour comprendre comment le tissu d’une combinaison spatiale peut raconter à la fois l’histoire du commerce colonial et celle des migrations.</p>
+        <h3>Français — Moins de journalistes tués dans le monde en 2026, les violences contre les médias enflent en France</h3>
+        <p class="meta">France 24 · 9 décembre 2026 · <a href="https://www.france24.com/fr/europe/20261209-moins-de-journalistes-tu%C3%A9s-en-2026-france-%C3%A9pingl%C3%A9e-pour-violences-contre-presse-rsf-rapport">Lire l’article</a></p>
+        <p>Reporters sans frontières a recensé 35 journalistes tués dans le cadre de leur travail en 2026, le chiffre le plus bas depuis vingt ans. L’organisation attribue en partie cette baisse au recul du nombre de décès dans la bande de Gaza. Son rapport annuel montre toutefois que le bilan des morts ne suffit pas à mesurer les risques du métier : il recense aussi les détentions, les disparitions et les prises d’otages.</p>
+        <p>En France, le rapport s’attarde sur la couverture des manifestations. Entre le 29 septembre et le 21 novembre, 83 journalistes et autres professionnels des médias ont subi des violences, reçu des menaces ou vu leur travail entravé. RSF attribue 56 de ces cas aux forces de l’ordre et relève notamment des blessures et des confiscations de matériel.</p>
+        <p><strong>Pourquoi lire :</strong> L’article montre pourquoi un bilan mondial moins meurtrier ne signifie pas que les journalistes peuvent travailler plus librement sur le terrain.</p>
         <p><strong>Vocabulaire utile</strong></p>
         <ul>
-          <li><strong>batik</strong> — technique de teinture qui protège certaines zones du tissu avec de la cire pour former des motifs, et nom du tissu ainsi décoré.</li>
-          <li><strong>hybridité culturelle</strong> — mélange d’influences issues de cultures différentes dans une pratique ou une création.</li>
-          <li><strong>résidence artistique</strong> — séjour de travail durant lequel une structure accueille des artistes pour leur permettre de créer ou de mener des recherches.</li>
+          <li><strong>couverture d’une manifestation</strong> — travail de collecte et de diffusion d’informations sur un rassemblement.</li>
+          <li><strong>entrave au travail journalistique</strong> — acte qui empêche ou gêne la collecte ou la diffusion d’informations.</li>
+          <li><strong>forces de l’ordre</strong> — services chargés de la sécurité publique et du maintien de l’ordre, notamment la police et la gendarmerie.</li>
         </ul>
       </article>
       <article lang="ja">
-        <h3>日本語 — 『マインクラフト』冬アプデ「ディープ・フリーズ」12月9日配信決定。つららにクレバス、「氷の洞窟」は頭上も足元も油断禁物</h3>
-        <p class="meta">AUTOMATON · <time datetime="2026-12-05">2026年12月5日</time> · <a href="https://automaton-media.com/articles/newsjp/20261205-482946/">記事を読む</a></p>
-        <p>『マインクラフト』のJava版とBedrock版に、冬のアップデート「ディープ・フリーズ」が日本時間12月9日に配信される予定だ。目玉は寒冷地の地下にできる「氷の洞窟」。天井のつららは明るさによって落下することがあり、足元には薄い氷に隠れたクレバスもある。</p>
-        <p>洞窟には、体当たりや氷玉でプレイヤーを凍らせる新たな敵「フロストバイト」が現れる。倒したときに手に入ることがある氷玉は、凍結のポーションの材料になる。氷塊や雪、方解石を使った建築用ブロックも加わり、洞窟を探検するだけでなく、冬らしい建物づくりも楽しめそうだ。</p>
-        <p><strong>読む理由：</strong> 氷や雪が見た目を変えるだけでなく、洞窟の歩き方や建築の選択肢までどう変えるのかが分かる。</p>
-        <p><strong>語彙メモ</strong></p>
-        <ul>
-          <li><strong>バイオーム</strong> — 気候や地形などの特徴で分けられた、ゲーム内の環境の区分。</li>
-          <li><strong>クレバス</strong> — 氷河などの氷にできる深い裂け目。</li>
-          <li><strong>方解石（ほうかいせき）</strong> — 炭酸カルシウムを主成分とする鉱物で、作中では建材にもなる。</li>
-        </ul>
+        <h3>日本語 — 「スクイーズ」加熱によるやけど 消費者庁が注意呼びかけ</h3>
+        <p class="meta">NHKニュース · 2026年12月10日 · <a href="https://news.web.nhk/newsweb/na/nd-20261210de89506">記事を読む</a></p>
+        <p>握ると柔らかい感触が楽しめる「スクイーズ」は、海外でも人気のおもちゃです。一方、子どもが本来とは違う使い方をして、やけどなどの事故が起きています。</p>
+        <p>NHKが取り上げたのは、スクイーズを加熱してやけどをしたケースです。こうした事故を受け、消費者庁は12月10日に注意を呼びかけました。</p>
+        <p><strong>読む理由：</strong> 身近なおもちゃにどんな危険があるのかを知りながら、製品の安全に関するニュースの表現を学べます。</p>
       </article>
       <article lang="zh-Hans">
-        <h3>中文 — 解读｜中国《刑事诉讼法》修订涉“指定居所监视居住”，哪些争议仍未解决？</h3>
-        <p class="meta">端传媒 · <time datetime="2026-12-09">2026-12-09</time> · <a href="https://theinitium.com/20261209-mainland-residential-surveillance-at-a-designated-location-zh-hans/">原文</a></p>
-        <p>中国《刑事诉讼法》修正草案的公开征求意见已于12月5日结束。草案拟删除一项现行规定：没有固定住处，也可以成为在指定居所执行监视居住的理由。如果草案通过，这项措施将只适用于涉嫌危害国家安全犯罪和恐怖活动犯罪的案件。</p>
-        <p>受访法学者肯定了适用范围的收窄，但谁来审批、如何执行、由谁监督，仍有争议。指定居所监视居住在法律上属于非羁押措施，最长可持续六个月；有法学者指出，在实际执行中，它可能比关在看守所更严厉。全文仅限会员阅读。</p>
-        <p><strong>为什么读：</strong> 读懂草案收紧了哪些条件，也看清为什么缩小适用范围并不能代替对执行过程的监督。</p>
+        <h3>中文 — 点击解谜游戏《老奶奶侦探社》定于27年3月4日发售</h3>
+        <p class="meta">机核 · 2026-12-08 · <a href="https://www.gcores.com/articles/223243">原文</a></p>
+        <p>法国独立游戏团队 Team Empreintes 的《老奶奶侦探社》将于 2027 年 3 月 4 日发售。这款侦探游戏没有命案：玩家扮演坐在窗边的老奶奶，给路人拍照，从街坊的日常举动里推断他们的身份、职业和彼此的关系。</p>
+        <p>错过了某个细节，可以回溯时间再看一遍，不必赶着破案。填字、找词和找不同也不只是消遣，有时还藏着调查所需的线索。报道特别提到，中文版的填字谜题针对中文做了调整，并不是照搬英文版。</p>
+        <p><strong>为什么读：</strong> 这篇短讯用几个具体玩法说明了，没有命案的侦探游戏怎样让人对一条普通街道产生好奇。</p>
         <p><strong>词汇笔记</strong></p>
         <ul>
-          <li><strong>指定居所监视居住 (zhǐdìng jūsuǒ jiānshì jūzhù)</strong> — 由办案机关指定地点，在该处执行监视居住。</li>
-          <li><strong>非羁押 (fēi jīyā)</strong> — 不将当事人关押在看守所等场所，但仍可依法限制其行动。</li>
-          <li><strong>征求意见 (zhēngqiú yìjiàn)</strong> — 在草案定稿前收集公众或相关人士的意见。</li>
+          <li><strong>点击解谜 (diǎnjī jiěmí)</strong> — 通过点击场景里的物品或人物来寻找线索、解开谜题的玩法。</li>
+          <li><strong>时间回溯 (shíjiān huísù)</strong> — 让游戏回到较早的时刻，以便重新观察已经发生的事。</li>
+          <li><strong>本地化 (běndìhuà)</strong> — 按目标语言和文化习惯调整内容，例如为中文版重新设计填字谜题。</li>
         </ul>
       </article>
     </section>
   </main>
   <footer>
-    <p>Source note: The X AI research feed was unavailable for this edition.</p>
+    <p>Source note: The X AI Research feed was unavailable for this edition.</p>
   </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-09-1";
+  const key = 'newspaper:read:' + "2026-12-10-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

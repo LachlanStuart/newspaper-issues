@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #24231f; }
+    body { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { border-block: 4px double #5d594f; padding: 1rem 0; text-align: center; }
+    h1 { margin: 0; font-size: clamp(3rem, 10vw, 5rem); line-height: 1.1; }
+    header p { margin: .45rem 0 0; }
+    h2 { margin: 2rem 0 1rem; border-bottom: 1px solid #a9a293; padding-bottom: .3rem; font-size: 1.6rem; }
+    article + article { border-top: 1px solid #d6d1c5; margin-top: 1.15rem; padding-top: 1rem; }
+    h3 { margin: 0 0 .25rem; font-size: 1.22rem; line-height: 1.4; }
+    p { margin: .35rem 0 .7rem; }
+    a { color: #175564; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    .meta, footer { color: #59564e; font-size: .9rem; }
+    .language { border-top: 4px double #5d594f; margin-top: 2.5rem; }
+    .language ul { margin-top: .2rem; padding-inline-start: 1.5rem; }
+    footer { border-top: 1px solid #d6d1c5; margin-top: 1.75rem; padding-top: .6rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p><time datetime="2026-12-11">Friday, December 11, 2026</time></p>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI &amp; medicine</h2>
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2131078995714187568">Prompt wording changes pneumonia results on pediatric X-rays</a></h3>
+        <p>OpenMed’s 2B vision chat model missed 89 of 120 pneumonia cases in a benchmark of 240 pediatric chest X-rays. Rewording the prompt raised balanced accuracy from 61.3% to 71.7%; a dedicated decision model reached 97.1% on the same images. The study covered children aged 1–5 at one center in Guangzhou and was not intended for clinical use. <a href="https://x.com/OpenMed_AI/status/2131078996766974365">Follow-up</a></p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2131131854740697464">Medical vision models make mostly false “yes” errors on SLAKE</a></h3>
+        <p>OpenMed’s MedVL answered 295 of 355 English yes/no questions correctly across 96 medical images, compared with 271 for zero-shot Qwen4. False “yes” answers accounted for 47 of MedVL’s 60 errors and 78 of Qwen4’s 84. OpenMed reports finding no matches between the test images and the 248,000 images used as the source for MedVL’s fine-tuning data. <a href="https://x.com/OpenMed_AI/status/2131131855256637775">Evaluation details</a></p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/giffmana/status/2131110251529228725">Can a video model recover the actions it sees?</a></h3>
+        <p>Lucas Beyer highlights a mimic-video experiment that turns action-conditioned generation around: if a FLUX model can generate a video from a sequence of actions, can it infer that sequence from the video?</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/wightmanr/status/2131067100634698159">CLAP2 tops the MAEB audio embedding leaderboard</a></h3>
+        <p>The CLAP2 team reports that its model placed first on the official MAEB leaderboard, ahead of larger Qwen-based embedding models.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="genomics">
+      <h2 id="genomics">Genomics &amp; cell imaging</h2>
+      <article>
+        <h3><a href="https://x.com/anshulkundaje/status/2131146535216025648">Genomics models can give the wrong DNA motif credit</a></h3>
+        <p>A study shared by Anshul Kundaje describes “phantom motif importance”: a multitask model can assign importance to a motif because it occurs alongside a causal feature, not because the motif itself drives the measured signal. That distinction matters when researchers use model attributions to decide what to test.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2131122283288953002">Calibre estimates regulatory links from paired single-cell data</a></h3>
+        <p>Calibre pairs chromatin accessibility with RNA measurements to nominate regulatory links by cell type, condition, or stage along a cell-state trajectory. It uses residual resampling to calibrate thresholds and help control false discoveries even when the fitted model is imperfect.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2131122055991222338">HOCT reconnects broken cell tracks in 3D microscopy</a></h3>
+        <p>Missed detections in time-lapse imaging can break tracks and distort reconstructed cell lineages. HOCT uses a transformer to score possible joins based on the fragments’ 3D geometry, accounting for cell divisions and enforcing lineage constraints.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2131122631302860956">TerraBase links 1.1 billion protein representatives to their genomic neighborhoods</a></h3>
+        <p>The resource connects protein representatives to their coding DNA and surrounding sequences, letting researchers study protein families alongside genomic context that protein-only collections leave out.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="molecular">
+      <h2 id="molecular">Molecular modeling &amp; discovery</h2>
+      <article>
+        <h3><a href="https://x.com/sokrypton/status/2131037474205978719">DeepMind introduces AlphaFold Kinome</a></h3>
+        <p>The project builds on AlphaFold 3 and focuses on kinases, proteins central to cellular signaling. DeepMind presents it as a step from predicting individual structures toward mapping how proteins communicate.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/ChoYehlin/status/2131058070113636487">Benchling and collaborators share a wet-lab antibody design benchmark</a></h3>
+        <p>The collaborators describe it as the largest benchmark of its kind to date. It compares computational designs using laboratory measurements rather than relying solely on model scores.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/gdefabritiis/status/2130980380907815001">Agent-built molecular dynamics engine reports a same-GPU speedup</a></h3>
+        <p>The authors report that AI agents built the ACEMD engine in about 49 hours, with force, temperature, and energy checks the agents could not modify. On protein systems in solvent, it ran 3.8–4.4× as fast as OpenMM and 1.22–1.32× as fast as OpenMM with cuPotential on the same GPU. Sergey Ovchinnikov noted that different simulation cutoffs may explain part of the speedup.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/kavi_deniz/status/2116219815241368039">Mol-1 reports modeling 60,000-token assemblies on one GPU</a></h3>
+        <p>Mol-1 reportedly handles inputs of up to 60,000 tokens on a single H20 GPU. Eight of ten benchmark assemblies reached a TM-score of at least 0.90.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2131018954001002975">RiBoltz2 models ribosome-associated proteins on a single GPU</a></h3>
+        <p>The model predicts how proteins dock against local ribosomal structures. The reported median DockQ was 0.60, with 77% of predictions above 0.23. One top <i>E. coli</i> candidate, YigA, co-sedimented with ribosomes, supporting an association but not directly validating the predicted interface.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2130650051810820379">ESMPrime improves some predictions for proteins with few known relatives</a></h3>
+        <p>ESMPrime combines designed and natural protein sequences in training. In a benchmark of 640 difficult ESMFold predictions, 85 improved materially and 21 worsened materially. Gains were concentrated among proteins with few known homologs.</p>
+      </article>
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2131122898119389272">AURORA searches for purchasable compounds between two active ligands</a></h3>
+        <p>The method traces structural paths from two known active ligands while preserving their shared core, records the edits along the way, and searches for compounds that can be acquired for follow-up testing.</p>
+      </article>
+    </section>
+
+    <section class="language" aria-labelledby="language">
+      <h2 id="language">Language practice</h2>
+      <article lang="fr">
+        <h3>Français — C’est quoi ce laser vert tiré entre Meudon et Paris qui va illuminer le ciel ce dimanche ?</h3>
+        <p class="meta">Numerama · <time datetime="2026-12-09">9 décembre 2026</time> · <a href="https://www.numerama.com/sciences/2396295-cest-quoi-ce-laser-vert-tire-entre-meudon-et-paris-qui-va-illuminer-le-ciel-ce-dimanche.html">Lire l’article</a></p>
+        <p>Le dimanche 13 décembre, entre 18 h et 19 h, un laser vert doit relier les deux sites de l’Observatoire de Paris. Parti de Meudon, le faisceau sera renvoyé par un miroir installé sur la coupole parisienne, à environ 8,5 kilomètres de là. Le public pourra suivre la démonstration depuis la terrasse du château de Meudon, où l’équipe répondra aux questions.</p>
+        <p>L’expérience a déjà eu lieu en octobre : la lumière a mis 56,19 microsecondes à parcourir les quelque 17 kilomètres de l’aller-retour. L’article revient sur cette mesure et sur l’hommage qu’elle rend à Ole Rømer, qui a montré en 1676 que la lumière ne se propage pas instantanément.</p>
+        <p><strong>Pourquoi lire :</strong> Le reportage explique comment deux observatoires transforment un trait vert dans le ciel en mesure de la vitesse de la lumière.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>Faisceau laser</strong> — ensemble de rayons lumineux concentrés dans une direction précise.</li>
+          <li><strong>Temps de parcours</strong> — durée écoulée entre l’émission du signal lumineux et son retour.</li>
+          <li><strong>Microseconde</strong> — un millionième de seconde.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 「円山応挙 リアルの先へ 空間革命」：傑作120点超が国内外から一堂に─江戸東京博物館で特別展</h3>
+        <p class="meta">nippon.com · <time datetime="2026-12-10">2026-12-10</time> · <a href="https://www.nippon.com/ja/articles/-/58128">記事を読む</a></p>
+        <p>江戸時代の京都で活躍した円山応挙の大規模な回顧展が、東京都江戸東京博物館で2027年1月24日まで開かれている。展示は120点を超え、レンズ越しに見る初期の「眼鏡絵」から、大英博物館所蔵の「氷図屏風」まで、応挙が絵に奥行きを生み出す工夫をたどる。</p>
+        <p>見どころは、兵庫県の大乗寺で客を迎えた部屋を、ふすま絵や壁画の配置ごと再現した展示だ。記事では、松の幹や枝の角度が立体感を生む「松に孔雀図襖」などを写真で紹介しており、一枚ずつ鑑賞するのとは違う、部屋全体で絵を味わう展示の狙いが伝わる。</p>
+        <p><strong>読む理由：</strong> 作品写真を見ながら、応挙が絵の中の奥行きと、絵が置かれる部屋の広がりをどう生かしたかを考えられる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>眼鏡絵（めがねえ）</strong> — レンズの付いた器具でのぞき、奥行きを感じられるように描いた絵。</li>
+          <li><strong>障壁画（しょうへきが）</strong> — 建物の壁やふすまなど、室内を仕切る面に描かれた絵。</li>
+          <li><strong>客殿（きゃくでん）</strong> — 寺院などで客を迎えるための建物や部屋。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 乌敏岛“私家椅”换公共长椅：安全有了 “甘榜”随性少了？</h3>
+        <p class="meta">联合早报 · <time datetime="2026-12-11">2026-12-11</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261211-10131041">https://www.zaobao.com.sg/news/singapore/story20261211-10131041</a></p>
+        <p>新加坡乌敏岛码头附近，岛民原本在海边摆了十多张椅子，让等客的德士司机、居民和游客歇脚看海。如今，这些塑料椅和藤椅已被两张固定在地面的木长椅取代。国家公园局解释，旧椅缺乏妥善维护，较轻的椅子还可能在涨潮时被冲走，危及船只，也可能影响海洋生物。</p>
+        <p>受访者对新长椅看法不一：有人觉得有靠背，坐着舒服；也有岛民怀念旧椅能随手挪到树荫下的方便。一名船夫理解当局的安全考量，却希望公园局作决定前多和居民沟通。报道借几张椅子追问：公共空间变得更容易管理以后，还能不能保留岛民原来的用法？</p>
+        <p><strong>为什么读：</strong> 从海边几张椅子的去留，读懂新加坡人说的“甘榜精神”如何体现在日常生活里。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>甘榜精神 (gānbǎng jīngshén)</strong> — 指村落里邻里互助、共享资源的情谊；“甘榜”源自马来语，意为村落。</li>
+          <li><strong>德士 (déshì)</strong> — 新加坡华语对出租车的称呼。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p lang="de">Deutsch — heute keine Lektüre.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-11-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

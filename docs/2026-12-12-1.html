@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #242720; }
+    body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.08rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-block: 3px double #6f786d; padding: .8rem 0 1rem; }
+    h1 { font-size: clamp(3rem, 11vw, 5rem); line-height: 1.1; margin: 0 0 .3rem; }
+    h2 { font-size: 1.65rem; line-height: 1.2; margin: 2rem 0 .8rem; padding-bottom: .35rem; border-bottom: 1px solid #969e90; }
+    h3 { font-size: 1.2rem; line-height: 1.4; margin: 0 0 .3rem; }
+    article { margin: 1rem 0; padding-bottom: .9rem; border-bottom: 1px solid #d8d9cf; }
+    article:last-child { border-bottom: 0; }
+    p { margin: .35rem 0 .65rem; }
+    a { color: #175b58; text-underline-offset: .15em; }
+    .meta { color: #4f584e; font: .9rem/1.5 system-ui, sans-serif; }
+    .practice { margin-top: 2.5rem; border-top: 3px double #6f786d; }
+    li { margin-bottom: .3rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <time class="meta" datetime="2026-12-12">Saturday, December 12, 2026</time>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research &amp; tools</h2>
+      <article>
+        <h3>LOrE trains models to pursue different lines of reasoning in parallel</h3>
+        <p>LOrE uses supervised training and multi-turn reinforcement learning to teach a coordinator to delegate distinct approaches instead of repeatedly refining the same idea. The authors report that their 9B- and 27B-parameter models improved on research-level math and computer science problems, with gains continuing beyond one million generated tokens.</p>
+        <p class="meta"><a href="https://x.com/TheAITimeline/status/2131456482918945174">Research post</a> · <a href="https://t.co/rUiHO85M0W">Paper</a></p>
+      </article>
+      <article>
+        <h3>Inkling 2 Mini Base offers a checkpoint for studying looped Transformers</h3>
+        <p>Sebastian Raschka notes that the 26.4B-parameter mixture-of-experts model repeats its middle 12 layers three times with shared weights, for 48 layer applications per token. It routes each token to 8 of 128 experts and combines local and global attention. Because the checkpoint predates fine-tuning and reinforcement learning, researchers can use it to study what looping contributes during pretraining.</p>
+        <p class="meta"><a href="https://x.com/rasbt/status/2131546655342362767">Sebastian Raschka’s post</a></p>
+      </article>
+      <article>
+        <h3>timm adds two native PyTorch attention backends for NaFlexViT</h3>
+        <p>Ross Wightman says FlexAttention is the better fit when masks mix bidirectional and causal attention, while VarLen usually performs better when padding dominates. He plans to use the update in OpenCLIP and optical character recognition experiments.</p>
+        <p class="meta"><a href="https://x.com/wightmanr/status/2131433410392621063">Ross Wightman’s post</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="imaging">
+      <h2 id="imaging">Medical imaging</h2>
+      <article>
+        <h3>Pediatric pneumonia model’s AUROC falls from 0.997 to 0.713 on external X-rays</h3>
+        <p>OpenMed reports an AUROC of 0.997 on 240 held-out pediatric chest X-rays from the training hospital, compared with 0.713 on 314 NIH X-rays with RSNA-STR radiologist labels. Three passes on the external set returned identical scores.</p>
+        <p class="meta"><a href="https://x.com/OpenMed_AI/status/2131380989960065225">OpenMed’s post</a> · <a href="https://t.co/lOfcz1guty">Evaluation</a></p>
+      </article>
+      <article>
+        <h3>An MRI model’s edema scores carry a signal its yes/no answers obscure</h3>
+        <p>After fixing a generation bug, OpenMed’s 2B model answered “yes” on 172 of 200 MRI crops without edema and 186 of 200 with it. Its underlying yes-versus-no score nevertheless ranked an edema crop above a clean crop 81% of the time. The 8-bit version answered yes on 183 clean and 187 edema crops; the 4-bit version did so on 83 and 166, respectively.</p>
+        <p class="meta"><a href="https://x.com/OpenMed_AI/status/2131494229537075385">OpenMed’s post</a> · <a href="https://t.co/EdtPhSMpLp">BraTS dataset</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="genomics">
+      <h2 id="genomics">Single-cell biology &amp; genomics</h2>
+      <article>
+        <h3>PerturbNMF links NFIB knockdown to an extracellular-matrix gene program</h3>
+        <p>The method extracts gene programs from Perturb-seq data and estimates their activity in individual cells. Knocking down NFIB reduced activity of an extracellular-matrix program, making NFIB a candidate regulator without establishing direct regulation.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2131545398607335501">Research post</a></p>
+      </article>
+      <article>
+        <h3>TrajRisk flags a possible recovery transition after liver injury</h3>
+        <p>TrajRisk uses single-cell gene expression to build graphs of how cells change under treatment. In acetaminophen-induced liver injury, it identified a candidate recovery transition between 24 and 48 hours.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2131545037406445579">Research post</a></p>
+      </article>
+      <article>
+        <h3>scHetGTL transfers cell labels from RNA to chromatin accessibility data</h3>
+        <p>The method links single-cell RNA references to chromatin accessibility profiles. In the reported benchmarks, it performed best at distinguishing cell types that were absent from the reference.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2131544675614113951">Research post</a></p>
+      </article>
+      <article>
+        <h3>HMM-Flagger looks for missing and duplicated regions in genome assemblies</h3>
+        <p>A Human Pangenome update highlights the tool, which helps researchers distinguish assembly artifacts from genuine copy-number and structural variation.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2131543631161069858">Human Pangenome update</a></p>
+      </article>
+      <article>
+        <h3>Research pointer: ancestry bias in variant-effect predictors</h3>
+        <p class="meta"><a href="https://t.co/3hlIxcT1vV">Resource on ancestry bias in genomic prediction</a> · <a href="https://x.com/gen0m1cs/status/2131396823067815937">Source post</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="molecular">
+      <h2 id="molecular">Molecular modeling &amp; drug discovery</h2>
+      <article>
+        <h3>Negative sampling can inflate protein modification prediction scores</h3>
+        <p>Restricting negative examples to well-annotated proteins in both training and testing raised mean AUROC by 0.044 for an ESM-2-based predictor of post-translational modifications. With the same restricted training but an unrestricted test, mean AUROC fell by 0.101. The study also found that the protein embeddings encode how thoroughly proteins are annotated.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131383385574789221">Research post</a></p>
+      </article>
+      <article>
+        <h3>DrugLens improves rankings for compounds with sharp potency differences</h3>
+        <p>Activity cliffs occur when a small chemical change produces a large shift in potency. Across 21 assays, DrugLens reported an increase from 0.657 to 0.809 on the task of identifying the more active compound in a pair. It also reported a 17% improvement in Spearman correlation on the MERCK/Hermite benchmarks.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131382655098966513">Research post</a></p>
+      </article>
+      <article>
+        <h3>ViSTA reports binding enrichment on previously unseen peptide–HLA targets</h3>
+        <p>ViSTA reported roughly 13,000 binding hits in a screen across 100 peptide–HLA targets. Median enrichment over random selection was 115-fold for seen targets and 69-fold for unseen targets. The results measure binding, not clinical efficacy.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131383569042080173">Research post</a></p>
+      </article>
+      <article>
+        <h3>Masking identifiers improves a model’s protein-interaction predictions</h3>
+        <p>SEAMS retains the provenance of interaction evidence in compact summaries. On SKEMPI, masking identifiers raised Claude Sonnet’s reported correlation from 0.251 to 0.541. The approach uses a fixed reference structure, so it cannot capture conformational or solvent rearrangements.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131383672066715873">Research post</a></p>
+      </article>
+      <article>
+        <h3>Cyclic-peptide benchmark separates ring closure from docking accuracy</h3>
+        <p>A hybrid AlphaFold 3 approach kept the peptide ring closed in all 40 cp40 complexes. Even so, the best docking result put only 8 of 40 poses within 2.5 Å of the experimental pose.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131382915926032872">Research post</a></p>
+      </article>
+      <article>
+        <h3>Disordered p53 and PUMA segments differ in how readily binders can be found</h3>
+        <p>One binder to a PUMA peptide had a reported affinity of about 60 nM. Disordered regions flanking the target complicated the interpretation of structural confidence scores.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131382238084534527">Research post</a></p>
+      </article>
+      <article>
+        <h3>Nucleo compares RNA structure predictions on 60 post-cutoff examples</h3>
+        <p>On 60 RNA-containing structures released after the training cutoff, Nucleo reported a mean TM-score of 0.59, compared with 0.49 for Protenix and 0.40 for AlphaFold 3. It also reported first-place results across the blind CASP17 RNA-related categories.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131019175967760446">Research post</a></p>
+      </article>
+      <article>
+        <h3>NanoFold sets up a sealed benchmark for protein folding models</h3>
+        <p>NanoFold fixes the data splits at 10,000 training, 1,000 validation, and 1,000 test examples. A sealed evaluation and matched compute budgets help separate the effects of modeling choices from those of training scale and test-set exposure.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2131019409791852785">Research post</a></p>
+      </article>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="de">
+        <h3>Deutsch — Es gibt ein Leben nach GTA 6: In der neuen GameStar geht's um die Spielehits des kommenden Jahres</h3>
+        <p class="meta">GameStar · <time datetime="2026-12-11">11.12.2026</time> · <a href="https://www.gamestar.de/artikel/es-gibt-ein-leben-nach-gta-6-in-der-neuen-gamestar-gehts-um-die-spielehits-des-kommenden-jahres,3464900.html">Zum Artikel</a></p>
+        <p>In der Januar-Ausgabe blickt GameStar auf 27 Spiele, die nach aktuellem Stand 2027 erscheinen sollen. Petra Schmitz stellt die Titelgeschichte vor und nennt neben GTA 6 auch Metro 2039 und The Expanse: Osiris Reborn. Ihr persönlicher Favorit ist Tomb Raider: Legacy of Atlantis, zu dem es bei den Game Awards bereits Neuigkeiten gab, die im Heft noch fehlen.</p>
+        <p>Schmitz erzählt außerdem, wie ein freier Autor kurz vor dem Druck bemerkte, dass im Layout zu Dawn of War 4 das falsche Bild eines Necron-Helden stand. Seine Nachricht kam um Mitternacht – und noch rechtzeitig für die Korrektur.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel verbindet einen Ausblick aufs Spielejahr 2027 mit einem Einblick in die Arbeit einer Printredaktion.</p>
+      </article>
+      <article lang="fr">
+        <h3>Français — Fusion TF1-M6 : pourquoi les deux groupes audiovisuels y croient de nouveau</h3>
+        <p class="meta">Le Monde · <time datetime="2026-12-11">11 décembre 2026</time> · <a href="https://www.lemonde.fr/economie/article/2026/12/11/fusion-tf1-m6-pourquoi-les-deux-groupes-audiovisuels-y-croient-de-nouveau_6820615_3234.html">Lire l’article</a></p>
+        <p>TF1 et M6 ont annoncé le 9 décembre l’ouverture de négociations exclusives, quatre ans après avoir renoncé à un premier rapprochement. En 2022, les deux groupes avaient abandonné leur projet face à l’opposition de l’Autorité de la concurrence, qui craignait que le nouvel ensemble ne pèse trop lourd sur le marché de la publicité télévisée.</p>
+        <p>Cette fois, tout dépend de ce que l’Autorité considérera comme le marché pertinent. Si elle tient compte de l’ensemble de la vidéo numérique, et non plus de la seule télévision linéaire, le poids relatif des deux groupes pourrait apparaître moins important. Le Monde présente cette évolution comme une hypothèse, non comme un feu vert. La suite de l’article est réservée aux abonnés.</p>
+        <p><strong>Pourquoi lire :</strong> Le cas TF1-M6 montre pourquoi la façon de définir un marché peut changer l’évaluation d’une fusion.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>marché pertinent</strong> — périmètre des produits ou services que l’autorité retient pour évaluer la concurrence.</li>
+          <li><strong>télévision linéaire</strong> — télévision diffusée selon une grille horaire, par opposition à la vidéo à la demande.</li>
+          <li><strong>négociations exclusives</strong> — discussions pendant lesquelles les parties s’engagent à ne pas négocier la même opération avec un autre partenaire.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 「Hollow Knight: Silksong」，大型拡張「Sea of Sorrow」の無料配信をスタート。島々を巡って宝を探し，波の下に広がる洞窟へ</h3>
+        <p class="meta">4Gamer · <time datetime="2026-12-12">2026年12月12日</time> · <a href="https://www.4gamer.net/games/450/G045027/20261212004/">記事を読む</a></p>
+        <p>ゲーム開発スタジオのTeam Cherryは、探索型2Dアクションゲーム「Hollow Knight: Silksong」の追加コンテンツ「Sea of Sorrow」の配信を始めた。本編を持っていれば、最新版にアップデートするだけで追加料金なしで遊べる。</p>
+        <p>今回の舞台は、主人公ホーネットが乗り出すファールームの海だ。島から島へと渡って宝を探すだけでなく、海底に広がる洞窟にも足を踏み入れる。記事には、新しい舞台の雰囲気が分かるスクリーンショットや配信開始に合わせて公開された映像も掲載されている。</p>
+        <p><strong>読む理由：</strong> 本編にどんな探索先が加わったのかを、画像と映像で手早く確かめられる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>大型拡張（おおがたかくちょう）</strong> — 既存のゲームに、新しい舞台や物語などをまとまった規模で追加するコンテンツ。</li>
+          <li><strong>探索型2Dアクション（たんさくがたツーディーアクション）</strong> — 平面的な画面でキャラクターを操作し、道や隠し場所を見つけながら進むゲームの形式。</li>
+          <li><strong>配信（はいしん）</strong> — ゲームや追加コンテンツなどをインターネット経由で利用できるようにすること。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 中国“入世”25年——利弊之辩与全球贸易秩序之变</h3>
+        <p class="meta">德国之声 · <time datetime="2026-12-10">2026年12月10日</time> · <a href="https://www.dw.com/zh/%E4%B8%AD%E5%9B%BD%E5%85%A5%E4%B8%9625%E5%B9%B4%E5%88%A9%E5%BC%8A%E4%B9%8B%E8%BE%A9%E4%B8%8E%E5%85%A8%E7%90%83%E8%B4%B8%E6%98%93%E7%A7%A9%E5%BA%8F%E4%B9%8B%E5%8F%98/a-80192771">原文链接</a></p>
+        <p>中国加入世界贸易组织时，西方国家既想进入中国市场，也期待贸易开放能推动政治改革。25年后，政治改革并未如西方所愿，中国却已占全球制造业增加值的约三成，并在电池、电动汽车等领域从低成本生产基地变成了重要的竞争对手。</p>
+        <p>文章把贸易扩张的收益和制造业就业流失的争议放在一起看。一些经济学家把美国制造业岗位减少归因于中国进口商品带来的竞争，另一些专家则指出，美国同期从其他国家的进口也在增加，入世并不是一个明显的转折点。如今，有学者认为德国正面临新一轮来自中国的产业竞争，这也让当年的争论有了新的背景。</p>
+        <p><strong>为什么读：</strong> 文章把美国当年的就业争议和德国今天面临的产业竞争放在一起，帮助读者理解为什么各方对中国入世的评价不同。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>制造业增加值 (zhìzàoyè zēngjiāzhí)</strong> — 制造业总产出扣除原材料、能源和外购服务等中间投入后，新创造的价值。</li>
+          <li><strong>中国冲击波 (Zhōngguó chōngjībō)</strong> — 指中国出口快速增长给贸易伙伴的产业和就业带来的竞争压力。</li>
+          <li><strong>贸易保护主义 (màoyì bǎohù zhǔyì)</strong> — 通过关税、进口配额等手段限制外国产品竞争，以保护本国产业的政策取向。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-12-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

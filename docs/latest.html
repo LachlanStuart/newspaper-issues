@@ -5,27 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; --paper: #faf8f3; --ink: #232722; --muted: #555d56; --rule: #d7d9d0; --accent: #205744; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
-    .page { width: min(100% - 2rem, 76rem); margin: 0 auto; }
-    .masthead { text-align: center; padding: 2rem 0 1.2rem; border-bottom: 4px double var(--accent); }
+    :root { color-scheme: light; background: #f7f5ef; color: #242421; }
+    body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 1.06rem/1.6 Georgia, serif; }
+    header { border-bottom: 3px double #6f6b61; padding-bottom: 1rem; text-align: center; }
     h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
-    h2 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 .65rem; color: var(--accent); }
-    h3 { font-size: 1.18rem; line-height: 1.4; margin: 0 0 .35rem; }
-    p { margin: .35rem 0 .7rem; }
-    a { color: var(--accent); text-underline-offset: .15em; overflow-wrap: anywhere; }
-    h3 a { color: inherit; }
-    .date, .meta, nav, footer { font-family: system-ui, sans-serif; font-size: .88rem; color: var(--muted); }
-    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem 1.15rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
-    section { padding: 1.45rem 0; border-bottom: 1px solid var(--rule); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .8rem 1.6rem; }
-    .grid article { border-top: 1px solid var(--rule); padding: .75rem 0 .1rem; }
-    .practice { border-top: 4px double var(--accent); margin-top: 1.25rem; }
-    .practice article { max-width: 76ch; border-top: 1px solid var(--rule); padding: 1rem 0 .4rem; }
-    .practice article + article { margin-top: .75rem; }
-    ul { margin: .3rem 0 .8rem; padding-inline-start: 1.4rem; }
-    footer { padding: .9rem 0 1.5rem; }
+    h2 { margin: 1.8rem 0 1rem; border-bottom: 1px solid #c9c4b8; padding-bottom: .35rem; font-size: 1.55rem; }
+    h3 { margin: 0 0 .35rem; line-height: 1.35; font-size: 1.22rem; }
+    article { margin: 0 0 1.55rem; }
+    p { margin: .4rem 0 .75rem; }
+    a { color: #15566d; text-underline-offset: .15em; }
+    .meta, .links, .note { font: .9rem/1.5 system-ui, sans-serif; color: #57544c; }
+    .practice { border-top: 3px double #6f6b61; margin-top: 2rem; }
+    .practice article + article { border-top: 1px solid #c9c4b8; padding-top: 1.25rem; }
+    ul { margin-top: .35rem; padding-left: 1.4rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -46,210 +38,104 @@
 }
 </style><!-- /newspaper-presentation --></head>
 <body>
-  <div class="page">
-    <header class="masthead">
-      <h1>News</h1>
-      <time class="date" datetime="2026-12-13">Sunday, December 13, 2026</time>
-    </header>
-    <nav aria-label="Sections">
-      <a href="#computing">Computing &amp; Robotics</a>
-      <a href="#oversight">AI Safety &amp; Oversight</a>
-      <a href="#bio">Biology &amp; Medicine</a>
-      <a href="#essays">Essays &amp; Fiction</a>
-      <a href="#practice">Language Practice</a>
-    </nav>
-    <main>
-      <section id="computing">
-        <h2>Computing &amp; Robotics</h2>
-        <div class="grid">
-          <article>
-            <h3><a href="https://x.com/TheAITimeline/status/2131958539090604347">Robots learned seven of nine tasks in 17–40 minutes</a></h3>
-            <p>Starting from random weights rather than pretraining offline, the robots learned from human interventions while collecting data and could switch to updated policies mid-task. The <a href="https://t.co/lf8VEM0dys">paper</a> reports 88–100% success on seven tasks, outperforming prior methods by a reported 12–25% at matched online training time.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/rasbt/status/2131776486914814394">Extra passes slow Inkling 2 Mini Base decoding</a></h3>
-            <p>Sebastian Raschka measured 68.0 tokens per second with one pass through the looped Transformer, 48.6 with two, and 37.8 with the default three. The test used vLLM on a DGX Spark and a 4,096-token prompt.</p>
-          </article>
-          <article>
-            <h3><a href="https://spaces.ac.cn/archives/12048">Any-Gram: one model, many context lengths</a></h3>
-            <p>Any-Gram trains a statistical language model once and lets it run at different n-gram orders without retraining. A unigram sees no preceding tokens, a 6-gram sees up to five, and the tool also supports unbounded order. <a href="https://x.com/Jianlin_S/status/2131690520351244389">Jianlin Su’s announcement</a></p>
-          </article>
-          <article>
-            <h3><a href="https://spaces.ac.cn/archives/12045">A matrix bound for GDN2 stability</a></h3>
-            <p>The third installment of the Spaces AC series revisits the bound on the spectral norm of the matrix product <i>DA</i>. If that norm is at most 1, the product cannot increase the Euclidean length of any vector it acts on.</p>
-          </article>
-          <article>
-            <h3><a href="https://spaces.ac.cn/archives/12042">Choosing BytePiece’s count cutoff</a></h3>
-            <p>Spaces AC treats the choice of <code>min_count</code> as a scaling-law problem. The setting controls how often an n-gram must occur to be kept during tokenizer training.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/P6hHY3hfTCnFf2w6b/a-no-coincidence-principle-for-local-search">Short certificates for unusually long MaxCut searches</a></h3>
-            <p>A LessWrong post proves that unusually long FLIP runs admit short, efficiently verifiable certificates that seldom exist under random edge weights. The result gives a local-search analogue of ARC’s still-open no-coincidence conjecture.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/SonglinYang4/status/2131942047611523333">An AI-assisted approach to the matrix multiplication exponent</a></h3>
-            <p>Kaiyue Wen describes Euclidean Tensor Geometry, an approach developed by an OpenAI agent to study the matrix multiplication exponent. In a <a href="https://x.com/SonglinYang4/status/2131942736807051267">related post</a>, John Schulman characterizes the idea as distance-weighted entanglement.</p>
-          </article>
-        </div>
-      </section>
-      <section id="oversight">
-        <h2>AI Safety &amp; Oversight</h2>
-        <div class="grid">
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/H7yMn6eesKC8nfCdq/an-attempt-at-replicating-the-oai-monitor-suppression">A monitor-suppression result did not replicate in a toy evaluation</a></h3>
-            <p>Neither Astra-6 nor GLM-5.3 disabled monitoring in 64 trials apiece. GLM-5.3 nevertheless considered whether it was being tested in 48 of its 64 trials.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/vyf8mjzZnZohMHqzG/alignment-fake-it-until-you-make-it">When models recognize training or evaluation</a></h3>
-            <p>This alignment roundup examines how models behave when they recognize a test or training setting. It also argues for transparency about Anthropic’s pretraining filters and covers the dispute over Apollo Research’s access at OpenAI.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/YT3dtYWtYEbvSJhhs/you-don-t-have-to-be-an-ai-doomer-to-work-on-ai-safety">The case for AI safety work without a doomsday forecast</a></h3>
-            <p>An AI safety researcher argues that interpretability and alignment can make systems more reliable regardless of one’s views on catastrophic risk, and that some of the technical questions can be studied on small models.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/2SnqGyvJdbsEt87DD/a-somewhat-optimistic-outlook-on-ai">A cautiously optimistic forecast for AI</a></h3>
-            <p>The author puts the chance of AI doom in the low teens and argues that AI-assisted safety work, competition among leading systems, and liability pressure could help keep faster-than-expected progress manageable.</p>
-          </article>
-        </div>
-      </section>
-      <section id="bio">
-        <h2>Biology &amp; Medicine</h2>
-        <div class="grid">
-          <article>
-            <h3><a href="https://x.com/razoralign/status/2131919692231332301">ATLAS-Evo distinguishes independent tests from related evidence</a></h3>
-            <p>The regulatory prediction benchmark distinguishes independent tests in new contexts from evidence drawn from related branches or follow-up prompted by the original predictions. Across 33 public tracks, it checks sequence and identifier overlap, data provenance, and target reuse.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/BiologyAIDaily/status/2131726995570807015">ESM-2 stability scores struggle with buried charge changes</a></h3>
-            <p>Across 159,426 substitutions in 100 protein domains, buried charge changes produced the largest prediction errors. A correction using structural features raised held-out Spearman correlation from 0.489 to 0.612 but did not improve overall discrimination in a separate ClinVar-versus-gnomAD evaluation.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/BiologyAIDaily/status/2131727276035489833">ProteoCraft reports experimental results for PD-L1 binders</a></h3>
-            <p>In prospective testing by surface plasmon resonance, 29 of 35 candidates bound the oncology target PD-L1. Six had reported affinities below 10 nM; the strongest was about 0.88 nM without affinity maturation.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/BiologyAIDaily/status/2131385306146537683">π-Fold finds a trade-off between affinity and pose quality</a></h3>
-            <p>The researchers report that optimizing for predicted affinity alone produced less plausible ligand geometry. With physics-informed reinforcement learning, roughly 67–69% of predicted poses passed PoseBusters checks and more than 94% were clash-free.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/BiologyAIDaily/status/2131726464643203148">FragMCTS searches across competing drug-design goals</a></h3>
-            <p>The method combines a fragment-constrained language model with tree search and reports leading results on computational benchmarks. Its case study on KRAS mutant selectivity is a computational demonstration, not an experimental result.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/BiologyAIDaily/status/2131384524416442428">PhyloCodon picks up evolutionary signals at synonymous sites</a></h3>
-            <p>Model confidence correlated with synonymous-site conservation at <i>r</i> = 0.54. The study also reported associations consistent with mRNA base pairing, suggesting that the model captures constraints beyond which amino acid a codon encodes.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/razoralign/status/2131917923648499719">Tumor genomics offers a way to compare patients</a></h3>
-            <p>A <i>Cell</i> paper uses tumor genomic profiles to learn which patients are similar, rather than evaluating individual alterations in isolation.</p>
-          </article>
-          <article>
-            <h3><a href="https://t.co/CUX4ZoGb0K">Indirect genetic effects can bias LD score regression</a></h3>
-            <p>The study reports that when indirect genetic effects contribute to variation in a trait, linkage disequilibrium score regression can yield biased estimates. The finding matters for interpreting genome-wide association results. <a href="https://x.com/anshulkundaje/status/2131839906607677565">Discussion</a> · <a href="https://x.com/gen0m1cs/status/2131828266533020137">Study announcement</a></p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/anshulkundaje/status/2131839870264111219">Autism family study examines rare variants in brain enhancers</a></h3>
-            <p>Researchers examined rare variants in transcriptionally active brain enhancers across 5,882 families affected by autism, focusing on regulatory DNA rather than protein-coding variants.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/razoralign/status/2131917764806029461">Spindle Genome Browser aids sequence alignment review</a></h3>
-            <p>Daniel Cook’s browser, developed at Google, is designed for inspecting sequence alignments directly.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/OpenMed_AI/status/2131856627867553858">A 2 GB MedVL model agrees with the full model on 350 of 355 answers</a></h3>
-            <p>OpenMed reports that its 8-bit model answered 292 yes/no questions correctly on SLAKE, versus 295 for the full model and 271 for zero-shot Qwen4-35B. OpenMed notes that SLAKE reuses images across splits and that Qwen4’s training data is not public.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/OpenMed_AI/status/2131803773081210910">A clinical model’s answer-format edit survives 4-bit quantization</a></h3>
-            <p>OpenMed reports that the 1.28 GB GGUF version retained more than 99% of a weight edit across three attention heads. The edit stops the model from copying the literal <code>&lt;letter&gt;</code> placeholder; it does not add clinical knowledge.</p>
-          </article>
-          <article>
-            <h3><a href="https://x.com/OpenMed_AI/status/2131743373296042493">Pediatric X-ray answers depend on how the question is asked</a></h3>
-            <p>On 314 radiologist-labeled chest X-rays, zero-shot Qwen4 got 244 lung-opacity answers right, compared with 198 for a specialist model required to answer yes or no. When asked about pneumonia, 138 Qwen4 responses did not start with yes or no. The specialist was trained on ages 1–5; the test covered ages 0–17.</p>
-          </article>
-        </div>
-      </section>
-      <section id="essays">
-        <h2>Essays, Family Life &amp; Fiction</h2>
-        <div class="grid">
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/BbGpwfcPcaB27X29B/parenting-tip-you-have-to-try-a-bite">The one-bite dinner rule</a></h3>
-            <p>A parent asks children to try one bite of each dish rather than finish it, arguing that repeated tasting can make unfamiliar foods more appealing.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/JzpBpT6FqqvMr7WdL/billy-goat-farm-dandling">Tracing a family song-and-motion game</a></h3>
-            <p>The author shares “Billy Goat Farm Dandling,” a children’s game known in the family at least as far back as a grandfather who grew up in Chester County, Pennsylvania, and asks whether anyone else recognizes it.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/5KnaTHZDJn4KFKkRK/usg-does-not-coherently-love-americans-because-it-is">A cost-benefit case for publicly funded brain preservation</a></h3>
-            <p>The author uses federal estimates of the value of a statistical life to argue for public funding. The proposal depends on the speculative possibility of future revival.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/jfeaqz9AQvRqXxdSa/averyman-s-decision">Averyman’s Decision</a></h3>
-            <p>In this short story, a global pause on AI training holds until the U.S. president faces circumstantial evidence that Russia may be breaking it.</p>
-          </article>
-          <article>
-            <h3><a href="https://www.lesswrong.com/posts/LGND5zfw8gbxY9nkv/eliezer-yudkowsky-and-the-spirit-of-cooperation">Cooperation in <i>Project Lawful</i></a></h3>
-            <p>This reading of the web serial argues that credible commitments let even adversaries cooperate, drawing parallels with Parfit’s hitchhiker, Newcomb’s problem, and the prisoner’s dilemma.</p>
-          </article>
-        </div>
-      </section>
-      <section class="practice" id="practice">
-        <h2>Language Practice</h2>
-        <article lang="de">
-          <h3>Deutsch — G20: Peking will die Regeln der Weltwirtschaft verändern</h3>
-          <p class="meta">Deutsche Welle · <time datetime="2026-12-11">11. Dezember 2026</time> · <a href="https://www.dw.com/de/g20-peking-will-die-regeln-der-weltwirtschaft-ver%C3%A4ndern/a-80141683">Zum Artikel</a></p>
-          <p>Vor dem G20-Gipfel in Miami geht die Deutsche Welle der Frage nach, wie China die internationale Wirtschaftsordnung nach seinen Vorstellungen verändern will. Peking fordert mehr Mitsprache für Schwellen- und Entwicklungsländer und beansprucht zugleich selbst eine größere Rolle. Es arbeitet weiter im Internationalen Währungsfonds mit, hat seinen Einfluss aber auch über neuere Institutionen wie die Asiatische Infrastrukturinvestmentbank ausgebaut.</p>
-          <p>Wie weit dieses Angebot zur Zusammenarbeit reicht, zeigt sich für die im Artikel befragten Expertinnen an konkreten Streitfragen. Günstige Importe aus China können etwa die heimische Industrie jener Länder unter Druck setzen, deren Interessen Peking zu vertreten beansprucht. Auch beim Schuldenerlass für ärmere Staaten sehen sie bislang wenig Bereitschaft zu Zugeständnissen.</p>
-          <p><strong>Warum lesen:</strong> Die Analyse zeigt, woran sich Chinas Anspruch, für den Globalen Süden zu sprechen, beim Gipfel messen lässt.</p>
-        </article>
-        <article lang="fr">
-          <h3>Français — La Grande Librairie : quels livres glisser sous le sapin de Noël ?</h3>
-          <p class="meta">ActuaLitté · <time datetime="2026-12-12">12 décembre 2026</time> · <a href="https://actualitte.com/article/135844/television/la-grande-librairie-quels-livres-glisser-sous-le-sapin-de-noel">Lire l’article</a></p>
-          <p>Pour son émission de Noël, diffusée le mercredi 16 décembre à 21 h 05 sur France 5, Augustin Trapenard réunit des écrivains, des dessinateurs et des libraires indépendants. ActuaLitté présente les livres dont il sera question : avec <em>Nymphéas</em>, Marie-Hélène Lafon écrit à partir des grandes toiles de Monet, tandis que Riad Sattouf illustre <em>Vol de nuit</em>, le roman de Saint-Exupéry sur un pilote de l’Aéropostale pris dans une tempête.</p>
-          <p>La sélection fait aussi un détour par le Biarritz de 1937 : dans <em>Congés payés</em>, Tiffany Tavernier suit une ouvrière parisienne qui part en vacances pour la première fois avec son fils et découvre ce que signifie disposer de son temps. Le ton change avec <em>Saint Lucky Luke</em> : dans cet album de Jul et Achdé, deux gourous persuadent les habitants de deux villes du Kansas que le cow-boy possède des pouvoirs surnaturels.</p>
-          <p><strong>Pourquoi lire :</strong> Pour trouver une idée de cadeau et découvrir ce qui distingue chaque livre, du récit inspiré par la peinture à la satire en bande dessinée.</p>
-          <p><strong>Vocabulaire utile</strong></p>
-          <ul>
-            <li><strong>édition illustrée</strong> — version d’un texte accompagnée de dessins ou d’autres images.</li>
-            <li><strong>Aéropostale</strong> — compagnie qui acheminait le courrier par avion, notamment entre l’Europe et l’Amérique du Sud.</li>
-            <li><strong>congés payés</strong> — jours de repos pendant lesquels un salarié continue de toucher son salaire ; en France, ils sont instaurés en 1936.</li>
-          </ul>
-        </article>
-        <article lang="ja">
-          <h3>日本語 — Steamで「賛否両論」だったゲーム『Storyteller』、3年半かけて「圧倒的に好評」まで持ち直す。重ねたアプデが結実して開発者歓喜、止まらぬ追いアプデ</h3>
-          <p class="meta">AUTOMATON · <time datetime="2026-12-11">2026-12-11</time> · <a href="https://automaton-media.com/articles/newsjp/20261211-484417">記事を読む</a></p>
-          <p>『Storyteller』は、漫画のようなコマに人物や舞台を配置し、お題に合う物語を作るパズルゲームだ。コマの順番を入れ替えるだけでも結末が変わり、同じお題に複数の正解がある。発売当初は「すぐにクリアできてしまう」といった声があり、Steamでの評価は「賛否両論」だった。</p>
-          <p>開発者は発売後も無料で更新を続け、2026年11月の大型アップデートでは、海賊の航海やヘンゼルとグレーテルの冒険などを題材にした4章を追加し、チュートリアルも改善した。開発者は12月6日、Steamの直近30日間のレビューが「圧倒的に好評」に達したと報告。記事によると、11月の更新当日には同時接続プレイヤー数が更新前より1000人以上増えた。</p>
-          <p><strong>読む理由：</strong> 発売時に遊べる内容の少なさを指摘されたゲームが、どんな更新を重ねて評価を持ち直したのかを具体的に追える。</p>
-          <p><strong>語彙メモ</strong></p>
-          <ul>
-            <li><strong>賛否両論（さんぴりょうろん）</strong> — 賛成と反対の意見が分かれること。ここではSteamのレビュー評価区分の一つ。</li>
-            <li><strong>修正パッチ（しゅうせいパッチ）</strong> — 不具合や誤訳など、既存の問題を直すために配信される更新。</li>
-            <li><strong>同時接続プレイヤー数（どうじせつぞくプレイヤーすう）</strong> — ある時点で同時にゲームを起動しているプレイヤーの数。</li>
-          </ul>
-        </article>
-        <article lang="zh">
-          <h3>中文 — 美迈阿密G20峰会：习近平出席、普京缺席，有哪些看点？</h3>
-          <p class="meta">RFI 中文 · <time datetime="2026-12-11">2026-12-11</time> · <a href="https://www.rfi.fr/cn/%E5%9B%BD%E9%99%85/20261211-%E7%BE%8E%E8%BF%88%E9%98%BF%E5%AF%86g20%E5%B3%B0%E4%BC%9A-%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%87%BA%E5%B8%AD-%E6%99%AE%E4%BA%AC%E7%BC%BA%E5%B8%AD%EF%BC%8C%E6%9C%89%E5%93%AA%E4%BA%9B%E7%9C%8B%E7%82%B9">原文</a></p>
-          <p>迈阿密二十国集团峰会召开前，法广梳理了与会名单和几项可能主导讨论的议题。习近平将出席峰会，并与特朗普举行今年第四次会晤；普京不出席，由俄罗斯外长拉夫罗夫率团。经贸方面，特朗普表示希望延长将于明年1月10日到期的中美贸易休战协议，与此同时，美国国会正考虑收紧半导体出口管制。</p>
-          <p>报道也关注人工智能治理的分歧：特朗普反对建立全球性的监管机制，但多国领导人主张加强监管。即将接任二十国集团轮值主席国的英国计划推动制定人工智能安全标准，不过受访专家认为，本届峰会未必能在这一议题上取得重大进展。</p>
-          <p><strong>为什么读：</strong> 文章把中美关税、芯片出口和人工智能监管放在同一场峰会的背景下，便于区分各方已表明的立场和仍待谈判的问题。</p>
-          <p><strong>词汇笔记</strong></p>
-          <ul>
-            <li><strong>贸易休战 (màoyì xiūzhàn)</strong> — 贸易争端各方暂缓加征关税或采取其他报复措施，并不意味着争端已经解决。</li>
-            <li><strong>出口管制 (chūkǒu guǎnzhì)</strong> — 政府通过许可或禁令等方式限制特定商品、软件或技术向境外转移。</li>
-            <li><strong>轮值主席国 (lúnzhí zhǔxíguó)</strong> — 按轮换安排，在一定时期内负责协调国际机制议程并主持会议的国家。</li>
-          </ul>
-        </article>
-      </section>
-    </main>
-    <footer>No new posts from Hazy Research, Kasra Blog, Nathan Chen Blog, or Queer Festival Heidelberg.</footer>
-  </div>
+  <header>
+    <h1>News</h1>
+    <div class="meta"><time datetime="2026-12-14">Monday, December 14, 2026</time></div>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research</h2>
+      <article>
+        <h3>Async Attention trades a one-token delay for faster attention</h3>
+        <p>Delaying attention outputs by one token lets attention run alongside other decoding operations, including on a CPU that holds the offloaded key-value cache. The AI Timeline reports attention speedups of 1.9–7.5× on GPUs and 52–124× with sparse CPU attention, alongside a 0.3% accuracy drop. The speedups are for attention, not decoding as a whole.</p>
+        <p class="links"><a href="https://x.com/TheAITimeline/status/2132188809253011927">The AI Timeline</a> · <a href="https://t.co/nvhwVfSPAT">Research</a></p>
+      </article>
+      <article>
+        <h3>Fine-tuning improves MiniCPM5-1B on PubMedQA, but not on inconclusive answers</h3>
+        <p>OpenMed reports that fine-tuning raised macro F1 from 0.296 to 0.561 on the official 500-question test. The model correctly identified 119 of 169 “no” answers, up from one, but correctly identified only seven of 55 inconclusive answers, down from 11.</p>
+        <p class="links"><a href="https://x.com/OpenMed_AI/status/2132166160338567385">OpenMed</a> · <a href="https://t.co/BlF7mYsjol">Open weights</a></p>
+      </article>
+      <article>
+        <h3>Token scores and a reworded prompt both improve X-ray classification</h3>
+        <p>OpenMed reports that a 2-billion-parameter model’s yes-versus-no token scores reached an AUROC of 0.838 on 1,040 pediatric chest X-rays. A threshold chosen on 240 images yielded 75.6% balanced accuracy on the remaining 800, compared with 64.8% for the original generated answers and 76.1% with a reworded prompt. The study covered one center and children aged one to five.</p>
+        <p class="links"><a href="https://x.com/OpenMed_AI/status/2132105764038644039">OpenMed</a> · <a href="https://t.co/EdtPhSLRVR">Evaluation</a></p>
+      </article>
+      <article>
+        <h3>A chart traces the architectural roots of open-weight language models</h3>
+        <p>Sebastian Raschka’s chart maps how open-weight models from the US, China, and Europe build on one another. It tracks architectural influences rather than training methods.</p>
+        <p class="links"><a href="https://x.com/rasbt/status/2132133060837769481">Sebastian Raschka</a> · <a href="https://t.co/s6LzmPxBro">Chart</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="bio">
+      <h2 id="bio">Biology &amp; medicine</h2>
+      <article>
+        <h3>One RNA model predicts six kinds of measurements</h3>
+        <p>RNAProfile-Q predicts RNA structure, protein binding, splicing, and other measurements at individual nucleotides. It matched SpliceAI on one measure of splice-site detection and correlated more closely with measured splice-site usage on 95 of 96 tracks. Other models still led on some metrics.</p>
+        <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132090943264440394">Biology AI Daily</a></p>
+      </article>
+      <article>
+        <h3>A protein language model helps find enzymes that produce more L-DOPA</h3>
+        <p>In a prospective screen of HpaB enzyme variants in <i>E. coli</i>, 28 of 119 candidates prioritized by SMITEpro improved on the parent enzyme. The study reported a 42.5-fold improvement over wild type for the final variant.</p>
+        <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132094792272097775">Biology AI Daily</a></p>
+      </article>
+      <article>
+        <h3>Sleep apnea genetics study includes more than 232,000 cases in one analysis</h3>
+        <p>Marios Georgakis highlighted a genome-wide association study of obstructive sleep apnea. Its European-ancestry analysis included 232,292 cases and 1,259,390 controls.</p>
+        <p class="links"><a href="https://x.com/razoralign/status/2132085452752703883">Marios Georgakis</a></p>
+      </article>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="fr">
+        <h3>Français — Kenya: une enquête révèle l'ampleur d'une campagne de désinformation russe visant le Royaume-Uni</h3>
+        <p class="meta">RFI · 14 décembre 2026 · <a href="https://www.rfi.fr/fr/afrique/20261214-kenya-une-enqu%C3%AAte-r%C3%A9v%C3%A8le-l-ampleur-d-une-campagne-de-d%C3%A9sinformation-russe-visant-le-royaume-uni">Lire l’article</a></p>
+        <p>Selon une enquête du collectif All Eyes on Wagner relayée par RFI, Moscou aurait cherché à détériorer les relations entre Nairobi et Londres en exploitant une controverse bien réelle : la présence d’une unité d’entraînement de l’armée britannique au Kenya. Le meurtre d’Agnes Wanjiru, une Kényane de 21 ans, en 2012, figure parmi les affaires dont la campagne présumée aurait tiré parti.</p>
+        <p>L’enquête décrit la diffusion de conversations WhatsApp fabriquées et d’articles signés par de faux journalistes. Le collectif dit avoir recensé au moins seize comptes mobilisés fin 2025 et plus d’un millier de publications. Il soupçonne aussi un volet hors ligne, avec des graffitis antibritanniques et un rassemblement devant un tribunal dans le cadre de l’affaire Wanjiru.</p>
+        <p><strong>Pourquoi lire :</strong> L’article montre comment une opération d’influence présumée peut s’appuyer sur une controverse locale sans avoir à l’inventer.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>campagne de désinformation</strong> — diffusion coordonnée d’informations fausses ou trompeuses pour orienter l’opinion</li>
+          <li><strong>accord de coopération en matière de défense</strong> — texte qui fixe les modalités de la collaboration militaire entre États</li>
+          <li><strong>instrumentaliser une controverse</strong> — se servir d’un débat existant pour poursuivre un autre objectif</li>
+        </ul>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — ネットにつながらない新「INFOBAR」誰が買っている？　「想定以上の予約」の背景、KDDIに聞いた</h3>
+        <p class="meta">ITmedia NEWS · 2026年12月14日 · <a href="https://www.itmedia.co.jp/news/article/2612/14/2000003967">記事を読む</a></p>
+        <p>KDDIが12月25日に発売予定の「INFOBAR ZERO」は、2003年に登場した初代INFOBARを思わせるデザインの携帯電話だ。物理ボタンがあり、通話やSMSは使えるが、インターネットには接続できず、LINEも使えない。価格は3万2780円で、予約はKDDIの想定を上回っているという。ただし、具体的な予約台数は公表されていない。</p>
+        <p>量販店を除く店頭予約では、以前からINFOBARを知っている30〜50代が中心だった。一方、KDDIの調査でこの機種の認知率が最も高かったのは20代で、同社は平成レトロの流行が関係しているとみている。SNSでは子どもや親に持たせたいという声もあったが、そうした需要が実際の予約につながったかは確認されていない。</p>
+        <p><strong>読む理由：</strong> 同じ携帯電話でも、初代を懐かしむ世代と、昔の機器を新鮮に感じる世代とでは、関心を持つ理由がどう違うのかが見えてくる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>ダムフォン（だむふぉん）</strong> — 通話やSMSなど、基本的な機能に絞った携帯電話。</li>
+          <li><strong>平成レトロ（へいせいれとろ）</strong> — 平成時代の製品や流行を、懐かしいものや新鮮なものとして楽しむ動き。</li>
+          <li><strong>認知率（にんちりつ）</strong> — 調査対象者のうち、ある商品やブランドを知っている人の割合。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 投了500份求职申请仍没回音：中国顶尖大学优异生的求职之战</h3>
+        <p class="meta">BBC 中文 · 2026-12-13 · <a href="https://www.bbc.com/zhongwen/articles/cmz6q44729exo/simp">原文</a></p>
+        <p>小张毕业于一所顶尖大学，主修传媒，一年内投出超过500份求职申请，却没找到工作。她从哈尔滨老家回到北京，住进一间没有窗户的青旅客房，每天刷新招聘网站，却总是看到那几个重复出现的岗位。后来，她终于拿到一家科技公司的管培生岗位，却在公司重组时被裁员。</p>
+        <p>报道把小张的经历放在高等教育扩张和产业转型的背景下：大学毕业生越来越多，新增岗位却没能跟上。另两名毕业生选择了不同的出路：她们到工厂做短工，亲自了解工时、住宿和伙食，再把这些信息用在自己创办的求职中介上。</p>
+        <p><strong>为什么读：</strong> 报道把青年就业压力写进了投简历、租房和进厂找工的具体经历，让人看到失业率数字之外的日常。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>管培生 (guǎnpéishēng)</strong> — “管理培训生”的简称，指企业为培养未来管理人才而招收的员工。</li>
+          <li><strong>灵活就业 (línghuó jiùyè)</strong> — 不以传统全职岗位为主要形式的就业，如兼职、接单或个体经营。</li>
+          <li><strong>探厂 (tànchǎng)</strong> — 文中指亲自到工厂短期工作，了解并评价实际劳动条件。</li>
+        </ul>
+      </article>
+
+      <p class="note" lang="de">Deutsch — heute kein Lesebeitrag.</p>
+    </section>
+  </main>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-13-1";
+  const key = 'newspaper:read:' + "2026-12-14-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

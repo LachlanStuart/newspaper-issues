@@ -5,19 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f7f5ef; color: #242421; }
-    body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 1.06rem/1.6 Georgia, serif; }
-    header { border-bottom: 3px double #6f6b61; padding-bottom: 1rem; text-align: center; }
-    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
-    h2 { margin: 1.8rem 0 1rem; border-bottom: 1px solid #c9c4b8; padding-bottom: .35rem; font-size: 1.55rem; }
-    h3 { margin: 0 0 .35rem; line-height: 1.35; font-size: 1.22rem; }
-    article { margin: 0 0 1.55rem; }
-    p { margin: .4rem 0 .75rem; }
-    a { color: #15566d; text-underline-offset: .15em; }
-    .meta, .links, .note { font: .9rem/1.5 system-ui, sans-serif; color: #57544c; }
-    .practice { border-top: 3px double #6f6b61; margin-top: 2rem; }
-    .practice article + article { border-top: 1px solid #c9c4b8; padding-top: 1.25rem; }
-    ul { margin-top: .35rem; padding-left: 1.4rem; }
+    :root { color-scheme: light; --paper: #fcfaf5; --ink: #242521; --muted: #585b54; --rule: #d7d4ca; --accent: #205956; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    .page { width: min(100% - 2rem, 76rem); margin: 0 auto; padding: 2rem 0 3rem; }
+    .masthead { text-align: center; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 1.2rem 0; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.05; }
+    h2 { margin: 0 0 .4rem; font-size: 1.55rem; line-height: 1.25; }
+    h3 { margin: 0 0 .4rem; font-size: 1.2rem; line-height: 1.35; }
+    p { margin: .45rem 0; }
+    a { color: var(--accent); text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .meta, footer { font: .9rem/1.55 system-ui, sans-serif; color: var(--muted); }
+    .edition { margin-top: .5rem; }
+    .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.6rem; }
+    article { padding: .9rem 0; border-top: 1px solid var(--rule); }
+    .practice { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 3px double var(--ink); }
+    .practice article { max-width: 52rem; }
+    ul { margin: .3rem 0 .6rem; padding-inline-start: 1.5rem; }
+    footer { border-top: 1px solid var(--rule); margin-top: 1.3rem; padding-top: .7rem; }
+    @media (max-width: 44rem) { .news-grid { grid-template-columns: 1fr; gap: 1.2rem; } }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -38,104 +45,156 @@
 }
 </style><!-- /newspaper-presentation --></head>
 <body>
-  <header>
-    <h1>News</h1>
-    <div class="meta"><time datetime="2026-12-14">Monday, December 14, 2026</time></div>
-  </header>
-  <main>
-    <section aria-labelledby="ai">
-      <h2 id="ai">AI research</h2>
-      <article>
-        <h3>Async Attention trades a one-token delay for faster attention</h3>
-        <p>Delaying attention outputs by one token lets attention run alongside other decoding operations, including on a CPU that holds the offloaded key-value cache. The AI Timeline reports attention speedups of 1.9–7.5× on GPUs and 52–124× with sparse CPU attention, alongside a 0.3% accuracy drop. The speedups are for attention, not decoding as a whole.</p>
-        <p class="links"><a href="https://x.com/TheAITimeline/status/2132188809253011927">The AI Timeline</a> · <a href="https://t.co/nvhwVfSPAT">Research</a></p>
-      </article>
-      <article>
-        <h3>Fine-tuning improves MiniCPM5-1B on PubMedQA, but not on inconclusive answers</h3>
-        <p>OpenMed reports that fine-tuning raised macro F1 from 0.296 to 0.561 on the official 500-question test. The model correctly identified 119 of 169 “no” answers, up from one, but correctly identified only seven of 55 inconclusive answers, down from 11.</p>
-        <p class="links"><a href="https://x.com/OpenMed_AI/status/2132166160338567385">OpenMed</a> · <a href="https://t.co/BlF7mYsjol">Open weights</a></p>
-      </article>
-      <article>
-        <h3>Token scores and a reworded prompt both improve X-ray classification</h3>
-        <p>OpenMed reports that a 2-billion-parameter model’s yes-versus-no token scores reached an AUROC of 0.838 on 1,040 pediatric chest X-rays. A threshold chosen on 240 images yielded 75.6% balanced accuracy on the remaining 800, compared with 64.8% for the original generated answers and 76.1% with a reworded prompt. The study covered one center and children aged one to five.</p>
-        <p class="links"><a href="https://x.com/OpenMed_AI/status/2132105764038644039">OpenMed</a> · <a href="https://t.co/EdtPhSLRVR">Evaluation</a></p>
-      </article>
-      <article>
-        <h3>A chart traces the architectural roots of open-weight language models</h3>
-        <p>Sebastian Raschka’s chart maps how open-weight models from the US, China, and Europe build on one another. It tracks architectural influences rather than training methods.</p>
-        <p class="links"><a href="https://x.com/rasbt/status/2132133060837769481">Sebastian Raschka</a> · <a href="https://t.co/s6LzmPxBro">Chart</a></p>
-      </article>
-    </section>
+  <div class="page">
+    <header class="masthead">
+      <h1>News</h1>
+      <p class="meta edition"><time datetime="2026-12-15">Tuesday, December 15, 2026</time></p>
+    </header>
 
-    <section aria-labelledby="bio">
-      <h2 id="bio">Biology &amp; medicine</h2>
-      <article>
-        <h3>One RNA model predicts six kinds of measurements</h3>
-        <p>RNAProfile-Q predicts RNA structure, protein binding, splicing, and other measurements at individual nucleotides. It matched SpliceAI on one measure of splice-site detection and correlated more closely with measured splice-site usage on 95 of 96 tracks. Other models still led on some metrics.</p>
-        <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132090943264440394">Biology AI Daily</a></p>
-      </article>
-      <article>
-        <h3>A protein language model helps find enzymes that produce more L-DOPA</h3>
-        <p>In a prospective screen of HpaB enzyme variants in <i>E. coli</i>, 28 of 119 candidates prioritized by SMITEpro improved on the parent enzyme. The study reported a 42.5-fold improvement over wild type for the final variant.</p>
-        <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132094792272097775">Biology AI Daily</a></p>
-      </article>
-      <article>
-        <h3>Sleep apnea genetics study includes more than 232,000 cases in one analysis</h3>
-        <p>Marios Georgakis highlighted a genome-wide association study of obstructive sleep apnea. Its European-ancestry analysis included 232,292 cases and 1,259,390 controls.</p>
-        <p class="links"><a href="https://x.com/razoralign/status/2132085452752703883">Marios Georgakis</a></p>
-      </article>
-    </section>
+    <main>
+      <div class="news-grid">
+        <section aria-labelledby="ai">
+          <h2 id="ai">AI &amp; Robotics</h2>
 
-    <section class="practice" aria-labelledby="practice">
-      <h2 id="practice">Language practice</h2>
-      <article lang="fr">
-        <h3>Français — Kenya: une enquête révèle l'ampleur d'une campagne de désinformation russe visant le Royaume-Uni</h3>
-        <p class="meta">RFI · 14 décembre 2026 · <a href="https://www.rfi.fr/fr/afrique/20261214-kenya-une-enqu%C3%AAte-r%C3%A9v%C3%A8le-l-ampleur-d-une-campagne-de-d%C3%A9sinformation-russe-visant-le-royaume-uni">Lire l’article</a></p>
-        <p>Selon une enquête du collectif All Eyes on Wagner relayée par RFI, Moscou aurait cherché à détériorer les relations entre Nairobi et Londres en exploitant une controverse bien réelle : la présence d’une unité d’entraînement de l’armée britannique au Kenya. Le meurtre d’Agnes Wanjiru, une Kényane de 21 ans, en 2012, figure parmi les affaires dont la campagne présumée aurait tiré parti.</p>
-        <p>L’enquête décrit la diffusion de conversations WhatsApp fabriquées et d’articles signés par de faux journalistes. Le collectif dit avoir recensé au moins seize comptes mobilisés fin 2025 et plus d’un millier de publications. Il soupçonne aussi un volet hors ligne, avec des graffitis antibritanniques et un rassemblement devant un tribunal dans le cadre de l’affaire Wanjiru.</p>
-        <p><strong>Pourquoi lire :</strong> L’article montre comment une opération d’influence présumée peut s’appuyer sur une controverse locale sans avoir à l’inventer.</p>
-        <p><strong>Vocabulaire utile</strong></p>
-        <ul>
-          <li><strong>campagne de désinformation</strong> — diffusion coordonnée d’informations fausses ou trompeuses pour orienter l’opinion</li>
-          <li><strong>accord de coopération en matière de défense</strong> — texte qui fixe les modalités de la collaboration militaire entre États</li>
-          <li><strong>instrumentaliser une controverse</strong> — se servir d’un débat existant pour poursuivre un autre objectif</li>
-        </ul>
-      </article>
+          <article>
+            <h3>Universal Attention cuts KV cache size 25-fold at 16K context</h3>
+            <p>Universal Attention learns which tokens to evict from the key-value cache while retaining standard softmax attention and rotary position embeddings. In a one-billion-parameter Transformer, the study reports more than tenfold cache compression alongside better downstream performance. Compression reached 25-fold at 16K context.</p>
+            <p class="meta"><a href="https://x.com/TheAITimeline/status/2132661168997290031">The AI Timeline</a> · <a href="https://t.co/QX8cIzPXri">Paper</a></p>
+          </article>
 
-      <article lang="ja">
-        <h3>日本語 — ネットにつながらない新「INFOBAR」誰が買っている？　「想定以上の予約」の背景、KDDIに聞いた</h3>
-        <p class="meta">ITmedia NEWS · 2026年12月14日 · <a href="https://www.itmedia.co.jp/news/article/2612/14/2000003967">記事を読む</a></p>
-        <p>KDDIが12月25日に発売予定の「INFOBAR ZERO」は、2003年に登場した初代INFOBARを思わせるデザインの携帯電話だ。物理ボタンがあり、通話やSMSは使えるが、インターネットには接続できず、LINEも使えない。価格は3万2780円で、予約はKDDIの想定を上回っているという。ただし、具体的な予約台数は公表されていない。</p>
-        <p>量販店を除く店頭予約では、以前からINFOBARを知っている30〜50代が中心だった。一方、KDDIの調査でこの機種の認知率が最も高かったのは20代で、同社は平成レトロの流行が関係しているとみている。SNSでは子どもや親に持たせたいという声もあったが、そうした需要が実際の予約につながったかは確認されていない。</p>
-        <p><strong>読む理由：</strong> 同じ携帯電話でも、初代を懐かしむ世代と、昔の機器を新鮮に感じる世代とでは、関心を持つ理由がどう違うのかが見えてくる。</p>
-        <p><strong>語彙メモ</strong></p>
-        <ul>
-          <li><strong>ダムフォン（だむふぉん）</strong> — 通話やSMSなど、基本的な機能に絞った携帯電話。</li>
-          <li><strong>平成レトロ（へいせいれとろ）</strong> — 平成時代の製品や流行を、懐かしいものや新鮮なものとして楽しむ動き。</li>
-          <li><strong>認知率（にんちりつ）</strong> — 調査対象者のうち、ある商品やブランドを知っている人の割合。</li>
-        </ul>
-      </article>
+          <article>
+            <h3>A fast-weight memory retrieves information from over a million tokens</h3>
+            <p>Fast Weight External Memory stores older context in a small neural network whose weights update without test-time backpropagation. In the reported experiments, the system retrieved information from over a million tokens while GPU memory use stayed constant as context grew.</p>
+            <p class="meta"><a href="https://x.com/TheAITimeline/status/2132525021918900664">The AI Timeline</a> · <a href="https://t.co/fwUw91cncl">Research link</a></p>
+          </article>
 
-      <article lang="zh-Hans">
-        <h3>中文 — 投了500份求职申请仍没回音：中国顶尖大学优异生的求职之战</h3>
-        <p class="meta">BBC 中文 · 2026-12-13 · <a href="https://www.bbc.com/zhongwen/articles/cmz6q44729exo/simp">原文</a></p>
-        <p>小张毕业于一所顶尖大学，主修传媒，一年内投出超过500份求职申请，却没找到工作。她从哈尔滨老家回到北京，住进一间没有窗户的青旅客房，每天刷新招聘网站，却总是看到那几个重复出现的岗位。后来，她终于拿到一家科技公司的管培生岗位，却在公司重组时被裁员。</p>
-        <p>报道把小张的经历放在高等教育扩张和产业转型的背景下：大学毕业生越来越多，新增岗位却没能跟上。另两名毕业生选择了不同的出路：她们到工厂做短工，亲自了解工时、住宿和伙食，再把这些信息用在自己创办的求职中介上。</p>
-        <p><strong>为什么读：</strong> 报道把青年就业压力写进了投简历、租房和进厂找工的具体经历，让人看到失业率数字之外的日常。</p>
-        <p><strong>词汇笔记</strong></p>
-        <ul>
-          <li><strong>管培生 (guǎnpéishēng)</strong> — “管理培训生”的简称，指企业为培养未来管理人才而招收的员工。</li>
-          <li><strong>灵活就业 (línghuó jiùyè)</strong> — 不以传统全职岗位为主要形式的就业，如兼职、接单或个体经营。</li>
-          <li><strong>探厂 (tànchǎng)</strong> — 文中指亲自到工厂短期工作，了解并评价实际劳动条件。</li>
-        </ul>
-      </article>
+          <article>
+            <h3>Robot policy takes hundreds of frames as input</h3>
+            <p>Chelsea Finn reports that a vision-language-action model can take hundreds of frames directly, offering an alternative to compressing a robot policy’s visual history.</p>
+            <p class="meta"><a href="https://x.com/StanfordAILab/status/2132601585939390536">Stanford AI Lab</a></p>
+          </article>
 
-      <p class="note" lang="de">Deutsch — heute kein Lesebeitrag.</p>
-    </section>
-  </main>
+          <article>
+            <h3>DeepSeek Flash scores 307–309 out of 355 on medical-image questions</h3>
+            <p>OpenMed tested DeepSeek V4.1 Flash on yes-or-no questions about CT, MRI and X-ray images from SLAKE, with thinking disabled and one-word answers requested. It scored 307–309 across three runs, against 295 for MedVL 2B and 271 for Qwen4-35B. The gap with MedVL was not statistically significant (<i>p</i> = 0.065).</p>
+            <p>On VQA-RAD, DeepSeek scored 180 of 251 and answered “yes” 177 times, compared with 118 in the answer key. MedVL scored 191, but its training data included all of that benchmark’s test images.</p>
+            <p class="meta"><a href="https://x.com/OpenMed_AI/status/2132528548535582846">OpenMed</a> · <a href="https://t.co/09nmw4TOUZ">Evaluation</a></p>
+          </article>
+
+          <article>
+            <h3>OpenMed gets clinical assertion labels right on 40 of 47 examples</h3>
+            <p>OpenMed 4.1 tested whether its software could tell when a symptom was present, denied or part of a family history. It matched the intended labels on 40 of 47 examples shared across Python, Swift and Kotlin. One miss: in “denies fever and cough,” it failed to mark “cough” as denied.</p>
+            <p class="meta"><a href="https://x.com/OpenMed_AI/status/2132581403875299533">OpenMed</a> · <a href="https://t.co/SwRAB7OVnF">Examples</a></p>
+          </article>
+        </section>
+
+        <section aria-labelledby="biology">
+          <h2 id="biology">Biology &amp; Research</h2>
+
+          <article>
+            <h3>AlphaFold Kinome improves kinase rankings in human and yeast tests</h3>
+            <p>The correct kinase ranked 12th at the median across 617 held-out human phosphorylation sites, versus 33rd for the comparator. On 284 validated fission-yeast sites, the zero-shot median rank was fourth versus 17th. When inhibition of the yeast kinase Ark1 caused 16 sites to lose phosphorylation, the model ranked Ark1 in the top five for 13 of them.</p>
+            <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2132091411818278958">Biology AI Daily</a></p>
+          </article>
+
+          <article>
+            <h3>Nucleo places first and second in two CASP17 RNA cofolding tracks</h3>
+            <p>According to the preprint announcement, Nucleo placed first in the expert-assisted track and second in the automated track.</p>
+            <p class="meta"><a href="https://x.com/rishabh16_/status/2132569042242433123">Preprint announcement</a></p>
+          </article>
+
+          <article>
+            <h3>GRIT-seq pairs genotype and gene expression in the same cell</h3>
+            <p>The Yin Shen Lab announced Genotype-Resolved Individual-cell Transcriptomics, a single-cell assay designed to link a cell’s genetic variants to its gene-expression profile.</p>
+            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132670974441168945">GRIT-seq announcement</a></p>
+          </article>
+
+          <article>
+            <h3>ESM Atlas covers more than 6.8 billion proteins</h3>
+            <p>Biohub announced an open database of protein structures and functional annotations. The entries are computational predictions, not experimentally verified structures or functions.</p>
+            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132656679284314621">ESM Atlas announcement</a></p>
+          </article>
+
+          <article>
+            <h3>Devo models cell states across space and time</h3>
+            <p>Siyu He announced Devo, a model designed to follow how cell states change across locations and over time rather than predict just one response.</p>
+            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132564359637598676">Devo announcement</a></p>
+          </article>
+
+          <article>
+            <h3>All of Us study links segment-level ancestry to complex traits</h3>
+            <p>A study highlighted by <i>Cell Genomics</i> reports associations between complex traits and local African and Native American ancestry in All of Us data. Local ancestry refers to the inferred ancestry of individual genomic segments, not a person’s overall ancestry.</p>
+            <p class="meta"><a href="https://x.com/razoralign/status/2132438015746388292">Study highlight</a></p>
+          </article>
+
+          <article>
+            <h3>scprism brings two gene-expression methods to Python and GPUs</h3>
+            <p>Adam He announced a GPU-accelerated Python package that combines BayesPrism and InstaPrism, two Bayesian methods for separating the components of mixed gene-expression signals.</p>
+            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132657353887805543">scprism announcement</a></p>
+          </article>
+
+          <article>
+            <h3>Repeated control values flagged in a <i>Nature</i> paper</h3>
+            <p>Lior Pachter says a <i>Nature</i> paper coauthored by David Baker plots the same five control values at eight time points, from 15 minutes to 48 hours. Separately, Metascience Observatory reports that Baker announced an investigation into findings flagged by BlacklightSci. Why the values repeat remains an open question; the posts do not establish misconduct.</p>
+            <p class="meta"><a href="https://x.com/razoralign/status/2132438079390826832">Control-values post</a> · <a href="https://x.com/anshulkundaje/status/2132584535686861262">Investigation update</a></p>
+          </article>
+        </section>
+      </div>
+
+      <section class="practice" aria-labelledby="practice">
+        <h2 id="practice">Language Practice</h2>
+
+        <article lang="fr">
+          <h3>Français — La BCE choisit des oiseaux et des cours d'eau pour orner les futurs billets en euros</h3>
+          <p class="meta">France 24 · <time datetime="2026-12-14">14 décembre 2026</time> · <a href="https://www.france24.com/fr/info-en-continu/20261214-la-bce-choisit-des-oiseaux-et-des-cours-d-eau-pour-orner-les-futurs-billets-en-euros">Lire l’article</a></p>
+          <p>Les ponts et fenêtres imaginaires des billets en euros vont céder la place à des oiseaux et à des paysages aquatiques. Le billet de 10 euros, par exemple, montrera un martin-pêcheur au recto et la Commission européenne au verso. La Banque centrale européenne a retenu le projet d’un atelier allemand après une consultation à laquelle ont participé quelque dix millions d’Européens. Le projet concurrent mettait à l’honneur des figures des arts et des sciences, dont Marie Curie et Beethoven.</p>
+          <p>Christine Lagarde espère une mise en circulation vers 2030, mais le calendrier reste incertain : les commerçants devront notamment adapter leurs équipements. La refonte doit aussi rendre les billets plus difficiles à contrefaire et réduire leur empreinte écologique. En parallèle, la BCE travaille à un euro numérique conçu pour compléter les espèces, et non pour les remplacer.</p>
+          <p><strong>Pourquoi lire :</strong> Le choix des illustrations donne un aperçu concret de la façon dont la BCE renouvelle les espèces à l’heure des paiements numériques.</p>
+          <p><strong>Vocabulaire utile</strong></p>
+          <ul>
+            <li><strong>coupure</strong> — billet de banque d’une valeur donnée, par exemple 20 euros.</li>
+            <li><strong>monnaie fiduciaire</strong> — monnaie sous forme de billets et de pièces, par opposition à l’argent inscrit sur un compte.</li>
+            <li><strong>mise en circulation</strong> — introduction de nouveaux billets ou de nouvelles pièces dans les échanges courants.</li>
+          </ul>
+        </article>
+
+        <article lang="ja">
+          <h3>日本語 — イタリア産生ハム 2027年にも輸入再開へ 農林水産省</h3>
+          <p class="meta">NHKニュース · <time datetime="2026-12-15">2026年12月15日</time> · <a href="https://news.web.nhk/newsweb/na/nd-20261215de91595">記事を読む</a></p>
+          <p>豚の伝染病「アフリカ豚熱」が発生したため、日本はイタリア産の生ハムの輸入を停止していた。農林水産省はイタリア政府と協議し、輸入を再開するための条件で合意したと発表した。</p>
+          <p>条件の一つは、生ハムを400日以上熟成させることだ。今回の発表はすでに輸入が再開されたという知らせではなく、早ければ2027年にも再開される見通しを伝えるものだ。</p>
+          <p><strong>読む理由：</strong> 身近な食品を例に、家畜の伝染病が貿易にどう影響し、どんな条件で輸入が再開されるのかが分かる。</p>
+          <p><strong>語彙メモ</strong></p>
+          <ul>
+            <li><strong>アフリカ豚熱（アフリカぶたねつ）</strong> — 豚やイノシシに感染するウイルス性の病気。</li>
+            <li><strong>熟成（じゅくせい）</strong> — 食品を一定期間置き、風味や食感を変化させること。</li>
+            <li><strong>輸入再開（ゆにゅうさいかい）</strong> — 停止していた海外からの商品の受け入れを再び始めること。</li>
+          </ul>
+        </article>
+
+        <article lang="zh-Hans">
+          <h3>中文 — 一放就卷，一管就死：中国AI微短剧新规背后的文化治理矛盾</h3>
+          <p class="meta">端传媒 · <time datetime="2026-12-15">2026-12-15</time> · <a href="https://theinitium.com/20261215-mainland-cultural-governance-contradictions-behind-chinas-new-rules-on-ai-generated-micro-dramas-zh-hans/">原文</a></p>
+          <p>中国大陆的AI微短剧迅速走红，题材却越来越相似。12月初，国家广播电视总局推进微短剧专项治理。据文章介绍，大量作品被下架，新上线的剧集锐减，重生、甜宠、穿越等热门题材也受到限制。</p>
+          <p>这篇评论关注的是监管的两难：放任市场竞争，平台容易被粗制滥造的作品挤满；集中收紧审核，又可能让制作团队一下子失去赖以维生的题材和发行机会。作者追问的是，为什么质量问题总要等到集中整治时才解决，而整治的代价又由谁承担？</p>
+          <p><strong>为什么读：</strong> 从手机上随手刷到的短剧入手，看懂平台竞争、内容审核和创作者生计之间的牵连。</p>
+          <p><strong>词汇笔记</strong></p>
+          <ul>
+            <li><strong>微短剧 (wēiduǎnjù)</strong> — 单集时长较短、通常在网络平台连续播出的剧集。</li>
+            <li><strong>同质化 (tóngzhìhuà)</strong> — 不同作品在题材、情节或风格上越来越相似。</li>
+            <li><strong>专项治理 (zhuānxiàng zhìlǐ)</strong> — 主管部门针对某一类问题开展的集中整治。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p lang="de">Deutsch — heute keine Lektüre.</p>
+    </footer>
+  </div>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-14-1";
+  const key = 'newspaper:read:' + "2026-12-15-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

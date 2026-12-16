@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; --paper: #fcfaf5; --ink: #242521; --muted: #585b54; --rule: #d7d4ca; --accent: #205956; }
+    :root { color-scheme: light; --paper: #faf8f3; --ink: #24231f; --muted: #56544c; --rule: #cec9bd; --link: #28564e; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
-    .page { width: min(100% - 2rem, 76rem); margin: 0 auto; padding: 2rem 0 3rem; }
-    .masthead { text-align: center; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 1.2rem 0; }
-    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.05; }
-    h2 { margin: 0 0 .4rem; font-size: 1.55rem; line-height: 1.25; }
-    h3 { margin: 0 0 .4rem; font-size: 1.2rem; line-height: 1.35; }
-    p { margin: .45rem 0; }
-    a { color: var(--accent); text-underline-offset: .15em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .meta, footer { font: .9rem/1.55 system-ui, sans-serif; color: var(--muted); }
-    .edition { margin-top: .5rem; }
-    .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.6rem; }
-    article { padding: .9rem 0; border-top: 1px solid var(--rule); }
-    .practice { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 3px double var(--ink); }
-    .practice article { max-width: 52rem; }
-    ul { margin: .3rem 0 .6rem; padding-inline-start: 1.5rem; }
-    footer { border-top: 1px solid var(--rule); margin-top: 1.3rem; padding-top: .7rem; }
-    @media (max-width: 44rem) { .news-grid { grid-template-columns: 1fr; gap: 1.2rem; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.06rem/1.6 Georgia, "Noto Serif", serif; }
+    .page { max-width: 70rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+    header { text-align: center; padding-bottom: 1rem; border-bottom: 4px double var(--rule); }
+    h1 { margin: 0; font-size: clamp(3.5rem, 9vw, 6rem); line-height: 1.05; }
+    h2 { margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); font-size: 1.65rem; }
+    h3 { margin: 0 0 .4rem; font-size: 1.23rem; line-height: 1.3; }
+    p { margin: 0 0 .6rem; }
+    a { color: var(--link); text-underline-offset: .15em; }
+    section { margin-top: 2rem; }
+    article { break-inside: avoid; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem 2rem; }
+    .links, .meta, .note { color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; }
+    .links a + a { margin-left: .75rem; }
+    .practice { border-top: 4px double var(--rule); padding-top: 1.5rem; }
+    .practice article { max-width: 48rem; margin: 0 auto; padding: 1.25rem 0; }
+    .practice article + article { border-top: 1px solid var(--rule); }
+    .practice ul { margin: .25rem 0 0; padding-inline-start: 1.5rem; }
+    footer { border-top: 1px solid var(--rule); padding-top: .8rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -46,155 +46,204 @@
 </style><!-- /newspaper-presentation --></head>
 <body>
   <div class="page">
-    <header class="masthead">
+    <header>
       <h1>News</h1>
-      <p class="meta edition"><time datetime="2026-12-15">Tuesday, December 15, 2026</time></p>
+      <time class="meta" datetime="2026-12-16">Wednesday, 16 December 2026</time>
     </header>
 
     <main>
-      <div class="news-grid">
-        <section aria-labelledby="ai">
-          <h2 id="ai">AI &amp; Robotics</h2>
-
+      <section aria-labelledby="ai">
+        <h2 id="ai">AI &amp; computing</h2>
+        <div class="grid">
           <article>
-            <h3>Universal Attention cuts KV cache size 25-fold at 16K context</h3>
-            <p>Universal Attention learns which tokens to evict from the key-value cache while retaining standard softmax attention and rotary position embeddings. In a one-billion-parameter Transformer, the study reports more than tenfold cache compression alongside better downstream performance. Compression reached 25-fold at 16K context.</p>
-            <p class="meta"><a href="https://x.com/TheAITimeline/status/2132661168997290031">The AI Timeline</a> · <a href="https://t.co/QX8cIzPXri">Paper</a></p>
+            <h3>LoopMax reports 9.9× faster decoding across three models</h3>
+            <p>LoopMax uses shallow loops to draft tokens in parallel, then checks several draft blocks together with the full model. Across three looped Transformers, the paper reports a 9.9× average decoding speedup, nearly twice DFlash’s speed, with more than 16 tokens accepted per verification pass.</p>
+            <p class="links"><a href="https://x.com/TheAITimeline/status/2132797064560136298">Source post</a><a href="https://t.co/MSC40VCQRU">Paper</a></p>
           </article>
-
           <article>
-            <h3>A fast-weight memory retrieves information from over a million tokens</h3>
-            <p>Fast Weight External Memory stores older context in a small neural network whose weights update without test-time backpropagation. In the reported experiments, the system retrieved information from over a million tokens while GPU memory use stayed constant as context grew.</p>
-            <p class="meta"><a href="https://x.com/TheAITimeline/status/2132525021918900664">The AI Timeline</a> · <a href="https://t.co/fwUw91cncl">Research link</a></p>
+            <h3>A smaller Phonon speech model beats its predecessor on hard sentences</h3>
+            <p>Gradium released three small English text-to-speech models with native Apple Silicon support through MLX-Audio. Prince Canuma reports that the 13-million-parameter model cut word error rate from 2.08% to 1.83% compared with the earlier 31-million-parameter model and was preferred in 89 of 152 blind comparisons. The codec decoder shrank from 10.3 million to 2.7 million parameters. The weights use a noncommercial CC BY-NC 4.0 license.</p>
+            <p class="links"><a href="https://x.com/Prince_Canuma/status/2132957733393469842">Source post</a><a href="https://t.co/51lHqpdzgL">MLX-Audio</a></p>
           </article>
+        </div>
+      </section>
 
+      <section aria-labelledby="clinical">
+        <h2 id="clinical">Clinical AI &amp; data integrity</h2>
+        <div class="grid">
           <article>
-            <h3>Robot policy takes hundreds of frames as input</h3>
-            <p>Chelsea Finn reports that a vision-language-action model can take hundreds of frames directly, offering an alternative to compressing a robot policy’s visual history.</p>
-            <p class="meta"><a href="https://x.com/StanfordAILab/status/2132601585939390536">Stanford AI Lab</a></p>
+            <h3>Compact ICU mortality model outperforms SAPS-I in a held-out test</h3>
+            <p>OpenMed reports that its 136 KB model, built from 100 decision trees, scored 0.852 AUROC versus 0.659 for SAPS-I using the first 48 hours of ICU vitals and labs. Among 8,000 held-out stays, the model’s 800 highest-risk predictions captured 451 of 1,153 deaths, against 249 for SAPS-I. OpenMed says the model is for research, not patient care.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2132890936405327944">Source post</a><a href="https://t.co/KKX0ixT0Vn">Release</a></p>
           </article>
-
           <article>
-            <h3>DeepSeek Flash scores 307–309 out of 355 on medical-image questions</h3>
-            <p>OpenMed tested DeepSeek V4.1 Flash on yes-or-no questions about CT, MRI and X-ray images from SLAKE, with thinking disabled and one-word answers requested. It scored 307–309 across three runs, against 295 for MedVL 2B and 271 for Qwen4-35B. The gap with MedVL was not statistically significant (<i>p</i> = 0.065).</p>
-            <p>On VQA-RAD, DeepSeek scored 180 of 251 and answered “yes” 177 times, compared with 118 in the answer key. MedVL scored 191, but its training data included all of that benchmark’s test images.</p>
-            <p class="meta"><a href="https://x.com/OpenMed_AI/status/2132528548535582846">OpenMed</a> · <a href="https://t.co/09nmw4TOUZ">Evaluation</a></p>
+            <h3>DeepSeek gains nine correct answers on SLAKE with reasoning enabled</h3>
+            <p>With images, prompts, and scoring held fixed, OpenMed reports a rise from 308 to 317 correct answers out of 355. On VQA-RAD, the reasoning-enabled model got 207 of 251 answers right and said “yes” 118 times, down from 177 and matching the answer-key total. OpenMed ran the reasoning setting once per dataset, and its own 2-billion-parameter comparison model had seen every VQA-RAD test image in training.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2132943792613544113">Source post</a><a href="https://t.co/41itK8vIZ6">Evaluation details</a></p>
           </article>
-
           <article>
-            <h3>OpenMed gets clinical assertion labels right on 40 of 47 examples</h3>
-            <p>OpenMed 4.1 tested whether its software could tell when a symptom was present, denied or part of a family history. It matched the intended labels on 40 of 47 examples shared across Python, Swift and Kotlin. One miss: in “denies fever and cough,” it failed to mark “cough” as denied.</p>
-            <p class="meta"><a href="https://x.com/OpenMed_AI/status/2132581403875299533">OpenMed</a> · <a href="https://t.co/SwRAB7OVnF">Examples</a></p>
+            <h3>Clinical redaction audit detects a one-character change</h3>
+            <p>OpenMed 4.1 authenticates de-identification audit reports with HMAC-SHA256. In OpenMed’s test, the original report verified offline with the shared key; moving the recorded start of one identifier by a single character made verification fail.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2132830536079176130">Source post</a></p>
           </article>
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="biology">
-          <h2 id="biology">Biology &amp; Research</h2>
-
+      <section aria-labelledby="cells">
+        <h2 id="cells">Cells, tissues &amp; gene regulation</h2>
+        <div class="grid">
           <article>
-            <h3>AlphaFold Kinome improves kinase rankings in human and yeast tests</h3>
-            <p>The correct kinase ranked 12th at the median across 617 held-out human phosphorylation sites, versus 33rd for the comparator. On 284 validated fission-yeast sites, the zero-shot median rank was fourth versus 17th. When inhibition of the yeast kinase Ark1 caused 16 sites to lose phosphorylation, the model ranked Ark1 in the top five for 13 of them.</p>
-            <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2132091411818278958">Biology AI Daily</a></p>
+            <h3>LUNA infers where separated cells sat in a tissue</h3>
+            <p>LUNA learns patterns of tissue organization from spatial transcriptomics datasets, then uses gene expression profiles to infer where dissociated cells were located and reconstruct the tissue’s layout.</p>
+            <p class="links"><a href="https://x.com/naturemethods/status/2132832265541714376">Source post</a><a href="https://t.co/UY0wLyMnnA">Paper</a></p>
           </article>
-
           <article>
-            <h3>Nucleo places first and second in two CASP17 RNA cofolding tracks</h3>
-            <p>According to the preprint announcement, Nucleo placed first in the expert-assisted track and second in the automated track.</p>
-            <p class="meta"><a href="https://x.com/rishabh16_/status/2132569042242433123">Preprint announcement</a></p>
+            <h3>CentiGraph learns spatial protein patterns from 204 million cells</h3>
+            <p>The model combines protein measurements, image features, and spatial coordinates. Its pretraining data covered 199 protein markers, and one evaluation asked whether neighboring cells could help predict a protein measurement hidden from the model.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132934372009615536">Source post</a></p>
           </article>
-
           <article>
-            <h3>GRIT-seq pairs genotype and gene expression in the same cell</h3>
-            <p>The Yin Shen Lab announced Genotype-Resolved Individual-cell Transcriptomics, a single-cell assay designed to link a cell’s genetic variants to its gene-expression profile.</p>
-            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132670974441168945">GRIT-seq announcement</a></p>
+            <h3>GoTHaM pairs genomic variants with RNA profiles in the same cell</h3>
+            <p>The preprint describes a method that calls variants directly from genomic DNA and links them to RNA profiles from the same cells. This lets researchers genotype noncoding or weakly transcribed regions without relying on RNA reads to cover them.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132930432937431339">Source post</a></p>
           </article>
-
           <article>
-            <h3>ESM Atlas covers more than 6.8 billion proteins</h3>
-            <p>Biohub announced an open database of protein structures and functional annotations. The entries are computational predictions, not experimentally verified structures or functions.</p>
-            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132656679284314621">ESM Atlas announcement</a></p>
+            <h3>LeafCutter2 tracks splicing events that lead to transcript loss</h3>
+            <p>The authors report that much of the splicing variation they examined changes how much RNA survives rather than producing different proteins. LeafCutter2 measures these events from standard RNA-seq data.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132930408002285605">Source post</a></p>
           </article>
-
           <article>
-            <h3>Devo models cell states across space and time</h3>
-            <p>Siyu He announced Devo, a model designed to follow how cell states change across locations and over time rather than predict just one response.</p>
-            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132564359637598676">Devo announcement</a></p>
+            <h3>Spatial RNA analysis links potential signals to cellular responses</h3>
+            <p>The method connects candidate ligand–receptor interactions between cells with inferred regulatory networks inside the receiving cells. The resulting paths are hypotheses about signaling and downstream regulation, not direct observations.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132934093918941676">Source post</a></p>
           </article>
-
           <article>
-            <h3>All of Us study links segment-level ancestry to complex traits</h3>
-            <p>A study highlighted by <i>Cell Genomics</i> reports associations between complex traits and local African and Native American ancestry in All of Us data. Local ancestry refers to the inferred ancestry of individual genomic segments, not a person’s overall ancestry.</p>
-            <p class="meta"><a href="https://x.com/razoralign/status/2132438015746388292">Study highlight</a></p>
+            <h3>IsoFuse recalibrates comparisons across pairs of cell types</h3>
+            <p>Accounting for estimated cell-type abundance can change which pairs rank highest for communication overall. IsoFuse makes that adjustment while preserving the order and ties of candidate interactions within each pair.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132933825122664614">Source post</a></p>
           </article>
-
           <article>
-            <h3>scprism brings two gene-expression methods to Python and GPUs</h3>
-            <p>Adam He announced a GPU-accelerated Python package that combines BayesPrism and InstaPrism, two Bayesian methods for separating the components of mixed gene-expression signals.</p>
-            <p class="meta"><a href="https://x.com/anshulkundaje/status/2132657353887805543">scprism announcement</a></p>
+            <h3>ChromBPNet helps interpret candidate regulatory variants</h3>
+            <p>A <cite>Cell Genomics</cite> study uses sequence-model predictions to interpret variants alongside genetic associations with two measured traits: chromatin accessibility and gene expression.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2132932723354604005">Source post</a></p>
           </article>
-
           <article>
-            <h3>Repeated control values flagged in a <i>Nature</i> paper</h3>
-            <p>Lior Pachter says a <i>Nature</i> paper coauthored by David Baker plots the same five control values at eight time points, from 15 minutes to 48 hours. Separately, Metascience Observatory reports that Baker announced an investigation into findings flagged by BlacklightSci. Why the values repeat remains an open question; the posts do not establish misconduct.</p>
-            <p class="meta"><a href="https://x.com/razoralign/status/2132438079390826832">Control-values post</a> · <a href="https://x.com/anshulkundaje/status/2132584535686861262">Investigation update</a></p>
+            <h3>Cell-surface assay maps protein neighborhoods</h3>
+            <p>The assay identifies proteins near one another on the cell surface. Two proteins can share a membrane neighborhood without binding directly, so proximity alone does not establish a physical interaction.</p>
+            <p class="links"><a href="https://x.com/naturemethods/status/2132837524011716805">Source post</a></p>
           </article>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="molecules">
+        <h2 id="molecules">Molecular design &amp; discovery</h2>
+        <div class="grid">
+          <article>
+            <h3>Antibody benchmark finds a gap between retrospective and blinded results</h3>
+            <p>In BaGround’s blinded IL-7Rα binding test, every structure-prediction model tested beat every language model on area under the precision–recall curve, but neither class ranked binding affinity well. Independent retests also found that only 46 of 123 published VHH antibodies bound the target.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132839992225570897">Source post</a></p>
+          </article>
+          <article>
+            <h3>Designed binders curb seeded tau aggregation in cultured cells</h3>
+            <p>Some binders also broke apart preformed tau fibrils in vitro. The findings do not establish that the binders can reach the brain or work in animals.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132841245110349971">Source post</a></p>
+          </article>
+          <article>
+            <h3>Gemini enzyme-design campaign tests more than 800 designs in the lab</h3>
+            <p>The campaign covered three problems: a model esterase, breakdown of the plasticizer DEHP, and bacterial Rubisco. The count measures the scale of the testing, not how often designs worked or how much they improved activity.</p>
+            <p class="links"><a href="https://x.com/anshulkundaje/status/2132955855020798293">Source post</a></p>
+          </article>
+          <article>
+            <h3>DrugZip combines 25 bioactivity spaces in one compound representation</h3>
+            <p>Trained on 1.23 million compounds, DrugZip’s 128-dimensional representation preserved 58.5% of top-ten neighbors in the reported comparison, versus 19.1% for the comparator. It improved drug-synergy prediction for held-out tissues, but gains were inconsistent under other evaluation settings.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132839475642568962">Source post</a></p>
+          </article>
+          <article>
+            <h3>SynGuide raises the share of designs passing two computational checks</h3>
+            <p>Across three targets, the share of generated molecules meeting both docking and synthesis-route criteria rose from 18–21% to 46–52%. Passing those checks does not demonstrate that a molecule can be made as planned or that it binds in an assay.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132839605451751635">Source post</a></p>
+          </article>
+          <article>
+            <h3>Chemical probing guides AI-assisted RNA structure prediction</h3>
+            <p>A language model guides simulations that use experimental chemical-probing data to propose RNA structures. The study reports a 3.18 Å structural deviation on one highlighted held-out RNA; that example alone does not establish accuracy across RNA families.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132840284459299183">Source post</a></p>
+          </article>
+          <article>
+            <h3>FoldXPro narrows the mutation-energy gap between modeled and X-ray structures</h3>
+            <p>The study found that predicted structures underrepresented local geometry variation. After refinement, the root-mean-square error for predicted mutation-energy changes was 1.30–1.32 kcal/mol using modeled structures, compared with 1.25 kcal/mol using repaired X-ray structures.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2132840196735697151">Source post</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="repro">
+        <h2 id="repro">Research reproducibility</h2>
+        <div class="grid">
+          <article>
+            <h3>RNA-seq pilot reproduces 61% of assessed claims</h3>
+            <p>Ruslan Rust reported the result from a pilot reanalysis using public RNA-seq data. The percentage describes the claims assessed in the pilot, not a field-wide reproducibility rate.</p>
+            <p class="links"><a href="https://x.com/cutleraging/status/2132892305833210191">Source post</a></p>
+          </article>
+          <article>
+            <h3>AI-built single-cell tools prompt a call for independent reanalysis</h3>
+            <p>After a claim that Neon produced open-source replacements for much of the single-cell software stack overnight, Anshul Kundaje proposed checking results with different tools and human review. He raised a harder question: which result should researchers trust when the analyses disagree?</p>
+            <p class="links"><a href="https://x.com/anshulkundaje/status/2132976990982664478">Source post</a></p>
+          </article>
+        </div>
+      </section>
 
       <section class="practice" aria-labelledby="practice">
-        <h2 id="practice">Language Practice</h2>
+        <h2 id="practice">Language practice</h2>
 
         <article lang="fr">
-          <h3>Français — La BCE choisit des oiseaux et des cours d'eau pour orner les futurs billets en euros</h3>
-          <p class="meta">France 24 · <time datetime="2026-12-14">14 décembre 2026</time> · <a href="https://www.france24.com/fr/info-en-continu/20261214-la-bce-choisit-des-oiseaux-et-des-cours-d-eau-pour-orner-les-futurs-billets-en-euros">Lire l’article</a></p>
-          <p>Les ponts et fenêtres imaginaires des billets en euros vont céder la place à des oiseaux et à des paysages aquatiques. Le billet de 10 euros, par exemple, montrera un martin-pêcheur au recto et la Commission européenne au verso. La Banque centrale européenne a retenu le projet d’un atelier allemand après une consultation à laquelle ont participé quelque dix millions d’Européens. Le projet concurrent mettait à l’honneur des figures des arts et des sciences, dont Marie Curie et Beethoven.</p>
-          <p>Christine Lagarde espère une mise en circulation vers 2030, mais le calendrier reste incertain : les commerçants devront notamment adapter leurs équipements. La refonte doit aussi rendre les billets plus difficiles à contrefaire et réduire leur empreinte écologique. En parallèle, la BCE travaille à un euro numérique conçu pour compléter les espèces, et non pour les remplacer.</p>
-          <p><strong>Pourquoi lire :</strong> Le choix des illustrations donne un aperçu concret de la façon dont la BCE renouvelle les espèces à l’heure des paiements numériques.</p>
+          <h3>Français — On a vu Avengers Doomsday : le meilleur Marvel depuis Endgame est quand même un désastre (critique sans spoilers)</h3>
+          <p class="meta">Numerama · <time datetime="2026-12-16">16 décembre 2026</time> · <a href="https://www.numerama.com/pop-culture/2402539-on-a-vu-avengers-doomsday-le-meilleur-marvel-depuis-endgame-est-quand-meme-un-desastre-critique-sans-spoilers.html">Lire l’article</a></p>
+          <p>Pour relancer son univers après <em>Endgame</em>, Marvel rappelle les frères Russo à la réalisation et confie le rôle du Dr Doom à Robert Downey Jr. Maxime Claudel voit dans ces retrouvailles, comme dans l’arrivée des X-Men, un pari sur la nostalgie : à force de multiplier les visages familiers, le film ne laisse guère à ses personnages le temps d’exister.</p>
+          <p>La critique reconnaît au film un rythme haletant et salue le potentiel du Dr Doom, dont certaines scènes empruntent au cinéma d’horreur. Mais le montage, jugé trop haché, rend les combats difficiles à suivre. Et malgré la simplicité de l’intrigue, il faut, selon Claudel, connaître bien plus que <em>Endgame</em> et la série <em>Loki</em> pour ne pas se perdre dans le multivers.</p>
+          <p><strong>Pourquoi lire :</strong> Cette critique sans révélations sur l’intrigue explique pourquoi le retour de figures cultes ne suffit pas, selon son auteur, à redonner un élan à Marvel.</p>
           <p><strong>Vocabulaire utile</strong></p>
           <ul>
-            <li><strong>coupure</strong> — billet de banque d’une valeur donnée, par exemple 20 euros.</li>
-            <li><strong>monnaie fiduciaire</strong> — monnaie sous forme de billets et de pièces, par opposition à l’argent inscrit sur un compte.</li>
-            <li><strong>mise en circulation</strong> — introduction de nouveaux billets ou de nouvelles pièces dans les échanges courants.</li>
+            <li><strong>fan service</strong> — clin d’œil ou retour d’un personnage destiné avant tout à faire plaisir aux fans.</li>
+            <li><strong>arc narratif</strong> — évolution d’un personnage ou d’une intrigue sur plusieurs épisodes ou films.</li>
+            <li><strong>montage haché</strong> — succession de plans très courts qui peut rendre l’action difficile à suivre.</li>
           </ul>
         </article>
 
         <article lang="ja">
-          <h3>日本語 — イタリア産生ハム 2027年にも輸入再開へ 農林水産省</h3>
-          <p class="meta">NHKニュース · <time datetime="2026-12-15">2026年12月15日</time> · <a href="https://news.web.nhk/newsweb/na/nd-20261215de91595">記事を読む</a></p>
-          <p>豚の伝染病「アフリカ豚熱」が発生したため、日本はイタリア産の生ハムの輸入を停止していた。農林水産省はイタリア政府と協議し、輸入を再開するための条件で合意したと発表した。</p>
-          <p>条件の一つは、生ハムを400日以上熟成させることだ。今回の発表はすでに輸入が再開されたという知らせではなく、早ければ2027年にも再開される見通しを伝えるものだ。</p>
-          <p><strong>読む理由：</strong> 身近な食品を例に、家畜の伝染病が貿易にどう影響し、どんな条件で輸入が再開されるのかが分かる。</p>
+          <h3>日本語 — 冬を彩る「椿」: 江戸の園芸ブームが生んだ華やかな大輪が欧州をも魅了</h3>
+          <p class="meta">nippon.com · <time datetime="2026-12-14">2026年12月14日</time> · <a href="https://www.nippon.com/ja/articles/-/58030">記事を読む</a></p>
+          <p>茶席を飾り、種からは油も取れるツバキは、日本の暮らしに深く根づいてきた。江戸幕府の二代将軍・徳川秀忠が好んだこともあり、大名たちは珍しいツバキを献上した。江戸初期には品種がすでに100を超えたとされ、園芸の流行はやがて庶民にも広がった。</p>
+          <p>花びらの多い園芸品種は18世紀に中国経由で欧州へ渡り、貴族の間で「冬のバラ」としてもてはやされた。記事は、ミュシャが描いた『椿姫』のポスターや、ドイツのドレスデンで冬になると可動式の温室に守られる樹齢250年以上の古木も紹介する。</p>
+          <p><strong>読む理由：</strong> 茶席で葉やつぼみまで味わう日本の美意識と、大輪が欧州で愛された歴史を、一つの花を通してたどれる。</p>
           <p><strong>語彙メモ</strong></p>
           <ul>
-            <li><strong>アフリカ豚熱（アフリカぶたねつ）</strong> — 豚やイノシシに感染するウイルス性の病気。</li>
-            <li><strong>熟成（じゅくせい）</strong> — 食品を一定期間置き、風味や食感を変化させること。</li>
-            <li><strong>輸入再開（ゆにゅうさいかい）</strong> — 停止していた海外からの商品の受け入れを再び始めること。</li>
+            <li><strong>一重咲き（ひとえざき）</strong> — 花びらが一列に並ぶ咲き方。</li>
+            <li><strong>千重咲き（せんえざき）</strong> — 多数の花びらが幾重にも重なる咲き方。</li>
+            <li><strong>作出（さくしゅつ）</strong> — 交配や選抜などによって新しい品種を生み出すこと。</li>
           </ul>
         </article>
 
         <article lang="zh-Hans">
-          <h3>中文 — 一放就卷，一管就死：中国AI微短剧新规背后的文化治理矛盾</h3>
-          <p class="meta">端传媒 · <time datetime="2026-12-15">2026-12-15</time> · <a href="https://theinitium.com/20261215-mainland-cultural-governance-contradictions-behind-chinas-new-rules-on-ai-generated-micro-dramas-zh-hans/">原文</a></p>
-          <p>中国大陆的AI微短剧迅速走红，题材却越来越相似。12月初，国家广播电视总局推进微短剧专项治理。据文章介绍，大量作品被下架，新上线的剧集锐减，重生、甜宠、穿越等热门题材也受到限制。</p>
-          <p>这篇评论关注的是监管的两难：放任市场竞争，平台容易被粗制滥造的作品挤满；集中收紧审核，又可能让制作团队一下子失去赖以维生的题材和发行机会。作者追问的是，为什么质量问题总要等到集中整治时才解决，而整治的代价又由谁承担？</p>
-          <p><strong>为什么读：</strong> 从手机上随手刷到的短剧入手，看懂平台竞争、内容审核和创作者生计之间的牵连。</p>
+          <h3>中文 — 《九段坂怪奇丛书》正式公布Steam页面</h3>
+          <p class="meta">机核 · <time datetime="2026-12-14">2026-12-14</time> · <a href="https://www.gcores.com/articles/223478">原文</a></p>
+          <p>日式怪奇视觉小说《九段坂怪奇丛书》公开了 Steam 商店页面。开发团队表示，这部作品的故事独立成篇，只有一条剧情线；游戏文本支持日语、英语、简体中文和繁体中文。</p>
+          <p>故事从水乃渡的一则目击传闻说起：有人在海边看见一个似人又似鱼的白色身影。大学生九段坂山彦和阿莉耶赶去调查，却发现约他们见面的人失踪了。当地恰好有个老传说，说海里出现异形是灾祸将至的征兆。</p>
+          <p><strong>为什么读：</strong> 这篇短讯用一则海边传闻和一桩失踪案，快速交代了游戏的悬疑看点。</p>
           <p><strong>词汇笔记</strong></p>
           <ul>
-            <li><strong>微短剧 (wēiduǎnjù)</strong> — 单集时长较短、通常在网络平台连续播出的剧集。</li>
-            <li><strong>同质化 (tóngzhìhuà)</strong> — 不同作品在题材、情节或风格上越来越相似。</li>
-            <li><strong>专项治理 (zhuānxiàng zhìlǐ)</strong> — 主管部门针对某一类问题开展的集中整治。</li>
+            <li><strong>视觉小说 (shìjué xiǎoshuō)</strong> — 以文字叙事为主、配合人物立绘和场景图推进故事的游戏类型。</li>
           </ul>
         </article>
       </section>
     </main>
 
     <footer>
-      <p lang="de">Deutsch — heute keine Lektüre.</p>
+      <p class="note" lang="de">Deutsch — heute keine Lektüre.</p>
     </footer>
   </div>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-15-1";
+  const key = 'newspaper:read:' + "2026-12-16-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

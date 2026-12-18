@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f8f6f0; color: #242521; }
+    body { max-width: 72rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; padding: 1rem 0 1.25rem; border-bottom: 4px double #53554e; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
+    header p { margin: .5rem 0 0; }
+    h2 { margin: 1.8rem 0 .4rem; border-bottom: 1px solid #8e9086; padding-bottom: .35rem; font-size: 1.55rem; }
+    h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 .35rem; }
+    p { margin: 0 0 .6rem; }
+    a { color: #175651; text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2rem; }
+    article { padding: .85rem 0; border-bottom: 1px solid #d9d7ce; }
+    .meta { font: .9rem/1.5 system-ui, sans-serif; color: #52544b; }
+    #language-practice { margin-top: 2.5rem; border-top: 4px double #53554e; }
+    #language-practice article { max-width: 52rem; padding: 1.15rem 0; }
+    ul { margin: .25rem 0 .6rem; padding-inline-start: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p><time datetime="2026-12-18">Friday, December 18, 2026</time></p>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI &amp; computing</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/TheAITimeline/status/2133737548153536933">A learned model teams up with classical solvers</a></h3>
+          <p>Operator Language Model combines a learned representation of physical equations with numerical solvers. It handles 30 families of partial differential equations using inputs such as text, sparse measurements, or example solutions. The AI Timeline reports errors as low as 10⁻¹¹ and runtimes of seconds rather than the minutes taken by the frontier LLM agents in the comparison.</p>
+          <p class="meta"><a href="https://t.co/fsbJT1YLp6">Research link</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/rasbt/status/2133619835279925577">DeepSeek and Kimi swap places when the coding setup changes</a></h3>
+          <p>Kimi K3.1 Pro leads the overall Artificial Analysis index, but Sebastian Raschka reports that DeepSeek V4.1 Flash leads on the subset of coding benchmarks run with each model’s native harness. He revisited the comparison after readers flagged how the benchmark compressed model context.</p>
+          <p class="meta"><a href="https://t.co/CKSgIJGF2u">Methodology write-up</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/StanfordAILab/status/2133649376837030148">RoboVerify gives robot agents geometric self-checks</a></h3>
+          <p>Stanford AI Lab reports that open-source models using RoboVerify’s geometric checks can outperform closed frontier models such as GPT-6 Astra on the RoboDojo benchmark.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/StanfordAILab/status/2133674628853961169">Safety Handshakes pairs model reasoning with safety guarantees</a></h3>
+          <p>Stanford AI Lab presents research on how autonomous systems can use foundation models to reason while maintaining safety guarantees. The applications include robotic arms, drones, and airplanes.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2133615712208035862">An 8-bit medical vision model matches the full model on SLAKE</a></h3>
+          <p>OpenMed’s 8-bit MLX conversion and the full 2-billion-parameter model each answered 295 of 355 held-out yes/no questions correctly and agreed on 351 answers. The 1.72 GB 4-bit version scored 292. On VQA-RAD, the 8-bit model scored 192 of 251 with greedy decoding, versus 191 for the full model. OpenMed specifies research use only, not diagnosis.</p>
+          <p class="meta"><a href="https://t.co/Edv7O3gss3">Model</a> · <a href="https://x.com/OpenMed_AI/status/2133615713193709978">VQA-RAD results</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/yifanzhang_/status/2133719338029085140">Video model generates 90-second clips directly at 2K</a></h3>
+          <p>Yifan Zhang reports that the model uses sparse attention and supports NVFP4 natively.</p>
+          <p class="meta"><a href="https://t.co/ZHbW6CPMQQ">Linked resource</a></p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2133669039943917804">How data duplication changes with scale</a></h3>
+          <p>Rylan Schaeffer announced that <em>Scale-Dependent Data Duplication</em>, a study of how data duplication relates to scale, was accepted at ICLR 2027.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2133663328249774374">Training looped models with context that has converged</a></h3>
+          <p>The ICLR acceptance announcement for <em>Rethinking at Fixed Points</em> highlights a training setup that gives looped models context that has already converged.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/GoodfireAI/status/2133613434520609133">Stanford releases its mechanistic interpretability course materials</a></h3>
+          <p>Goodfire shared the release of all materials from Stanford’s spring 2026 course.</p>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="science">
+      <h2 id="science">Research &amp; drug discovery</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133658661256089943">Claude Conjectures publishes about 270 AI-generated hypotheses</a></h3>
+          <p>The catalog was drawn from tens of thousands of candidates. Its release prompted debate about who validates the hypotheses, who gets credit, and how to handle conflicts if the company that generated them also funds follow-up work. <a href="https://x.com/TuXinming/status/2133619155001835947">Xinming Tu</a> pointed to the wet-lab work still left to academic researchers; <a href="https://x.com/SynBio1/status/2133635526716739777">Jake Wintermute</a> raised questions about researcher autonomy and credit.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/GabriCorso/status/2133616783278112910">UK program targets a 100-day path to trial readiness</a></h3>
+          <p>Mission One aims to demonstrate by 2030 that a drug candidate can be discovered and made ready for clinical trials in 100 days. The timeline is a target, not a result. A <a href="https://x.com/GabriCorso/status/2133616786054717697">follow-up post</a> highlights £34.5 million for open datasets and tools.</p>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="biology">
+      <h2 id="biology">Genomics, neuroscience &amp; proteins</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133659834037964890">CellProphet forecasts gene expression as cells differentiate</a></h3>
+          <p>The transformer learns from single-cell RNA measurements ordered by estimated developmental progress. It infers changes in gene regulation and predicts how perturbations might affect gene expression and cell fate. Its predicted regulatory links are not evidence of causation.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133659207765520466">scGRIP infers regulatory networks for individual cells</a></h3>
+          <p>The model combines gene expression and chromatin accessibility with a graph of known or proposed regulatory relationships. It uses Shapley attribution to show which inputs contributed to its predictions.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133658840713580863">GeneFacet compares genes in the context of a question</a></h3>
+          <p>Using gene annotations and expression data, GeneFacet adapts precomputed gene representations to a specific function, tissue, or cell type. Genes that look similar in one context need not look similar in another.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133532632818569299">HEIMDALL makes single-cell tokenization modular</a></h3>
+          <p>The framework lets researchers swap and compare ways of turning single-cell measurements into model inputs, making it easier to separate the effects of that choice from those of the model architecture.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2133709832637018214">FOS binding sites linked to the evolution of activity-responsive genes</a></h3>
+          <p>A study shared by Chris Stringer links changes in FOS binding sites to the evolution of human gene expression programs that respond to activity, including in the brain.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2133658514858098925">RIKEN reports proteins made from hidden reading frames</a></h3>
+          <p>The human-genome study identifies previously unrecognized proteins that conventional gene annotations miss and examines how their translation is controlled.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2133623723907580083">Mouse brain atlas maps connections neuron by neuron</a></h3>
+          <p>A study in <em>Nature</em> charts connections at the level of individual neurons, providing a reference for how they contribute to larger circuits.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/DdelAlamo/status/2133641910313209968">Antibody binding-site rigidity correlates with binding speed</a></h3>
+          <p>Diego del Alamo highlights a reported correlation between binding-site rigidity and how quickly an antibody binds its antigen. He notes that changes in binding speed account for only a minority of affinity improvements during maturation in vivo.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2133362332403380627">NecTo separates local and surrounding effects of mutations</a></h3>
+          <p>The model distinguishes contributions at a mutation site from those in the surrounding molecular environment. It reports weighted Spearman correlations of 0.667 for folding effects and 0.431 for binding effects. On the binding benchmark, focusing on interactions across the two partners raised the correlation from 0.333 to 0.431.</p>
+        </article>
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2133361842458423759">EPIC predicts where antibodies and antigens make contact</a></h3>
+          <p>EPIC uses sequence and predicted geometry to identify contacts and the residues on both sides of the interface. It reports a contact AUROC of 0.9531 on SAbDab2, but trails structure-informed models at identifying epitopes, and average precision drops at low sequence identity.</p>
+        </article>
+      </div>
+    </section>
+    <section id="language-practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="de">
+        <h3>Deutsch — EU verhängt Milliardenstrafe gegen Tiktok</h3>
+        <p class="meta">Deutsche Welle · 17. Dezember 2026 · <a href="https://www.dw.com/de/eu-verh%C3%A4ngt-milliardenstrafe-gegen-tiktok/a-80255042">Zum Artikel</a></p>
+        <p>Die EU-Kommission hat Tiktok mit einer Geldbuße von 1,91 Milliarden Euro belegt. Aus Sicht der Behörde erhöhen endloses Scrollen, automatisch startende Videos und stark personalisierte Empfehlungen das Suchtrisiko. Tiktok soll das endlose Scrollen abschalten, wirksame Pausen einführen und Minderjährigen nachts den Zugang zur App verwehren.</p>
+        <p>Bis Mai muss das Unternehmen einen Plan für die Änderungen vorlegen. Verstreicht die Frist, drohen tägliche Zwangsgelder. Tiktok weist die Vorwürfe zurück und kündigt eine Klage an. Die DW ordnet auch ein, warum die EU-Kommission aus ähnlichen Gründen gegen Instagram und Facebook ermittelt.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel zeigt, wie das EU-Digitalgesetz die Nutzung von Apps verändern könnte, die für viele zum Alltag gehören.</p>
+      </article>
+      <article lang="fr">
+        <h3>Français — Livres numériques : Freida McFadden règne aussi sur le marché germanophone</h3>
+        <p class="meta">ActuaLitté · 17 décembre 2026 · <a href="https://actualitte.com/article/135977/economie/livres-numeriques-freida-mcfadden-regne-aussi-sur-le-marche-germanophone">Lire l’article</a></p>
+        <p>Freida McFadden arrive en tête du classement annuel de Tolino pour la deuxième année de suite, cette fois avec la traduction allemande de <em>The Wife Upstairs</em>. L’autrice américaine place quatre romans dans les vingt premiers. Entre ses deux titres les mieux classés, on trouve <em>Alles wird Asche</em>, de l’Allemande Nele Neuhaus. Au total, le polar et le thriller occupent quatorze des vingt places.</p>
+        <p>Quelques titres échappent à cette domination du suspense : la Suédoise Lisa Ridzén se classe sixième avec un roman sur la perte d’autonomie d’un homme vieillissant, tandis qu’Elle Kennedy place deux romances dans le palmarès. L’article rappelle toutefois que ce classement ne concerne que l’écosystème Tolino : il ne couvre ni l’ensemble des ventes numériques dans les pays germanophones ni les ventes de livres imprimés. Tolino ne publie pas non plus le nombre d’exemplaires correspondant à chaque rang.</p>
+        <p><strong>Pourquoi lire :</strong> Le palmarès donne un aperçu des goûts du lectorat numérique germanophone tout en montrant ce qu’un classement de plateforme ne permet pas de conclure.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>polar</strong> — terme courant pour désigner un roman ou un film centré sur un crime, souvent sur l’enquête qui s’ensuit.</li>
+          <li><strong>palmarès</strong> — liste ordonnée des titres qui ont obtenu les meilleurs résultats selon un critère donné.</li>
+          <li><strong>écosystème de lecture numérique</strong> — ensemble des appareils, applications et services par lesquels une plateforme donne accès aux livres numériques.</li>
+        </ul>
+      </article>
+      <article lang="ja">
+        <h3>日本語 — 和風脱出ホラーゲーム『Shadow Corridor 2 雨ノ四葩』、Steam版無料アプデでまさかのマルチプレイ対応。最大4人で一緒に回廊から脱出、マルチ専用ギミックも登場</h3>
+        <p class="meta">AUTOMATON · 2026年12月18日 · <a href="https://automaton-media.com/articles/newsjp/20261218-485887/">記事を読む</a></p>
+        <p>国内の開発会社スペースおにぎりゲームは、和風ホラー『Shadow Corridor 2 雨ノ四葩』のSteam版に無料アップデートを配信した。これまでは1人用だったが、最大4人でオンライン協力プレイができるようになった。プレイヤーは、挑戦するたびに構造が変わる回廊を探索し、「徘徊者」と呼ばれる敵をかわしながら出口を目指す。</p>
+        <p>協力プレイには、勾玉を使った専用の仕掛けや専用アイテムが加わった。今回の更新では、マップを生成する時間も短縮され、装備すると特殊能力が得られる「カルタ」35枚の効果が調整された。新しいカルタや着せ替え用のアクセサリーを収録した追加コンテンツは、無料アップデートとは別に有料で配信されている。</p>
+        <p><strong>読む理由：</strong> ひとりで逃げるホラーを仲間と遊べるようにするため、どんな仕掛けが追加されたのかがわかる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>徘徊者（はいかいしゃ）</strong> — この作品で、回廊を歩き回る敵の総称。</li>
+          <li><strong>ランダム生成（ランダムせいせい）</strong> — 地図などを一定のルールと偶然性に基づいて自動で作ること。</li>
+          <li><strong>勾玉（まがたま）</strong> — 日本の古代遺跡などから出土する、曲がった形の装飾品。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 高市早苗G20与习近平罕见互动 中日关系有望解冻？</h3>
+        <p class="meta">DW 中文 · 2026年12月16日 · <a href="https://www.dw.com/zh/%E9%AB%98%E5%B8%82%E6%97%A9%E8%8B%97g20%E4%B8%8E%E4%B9%A0%E8%BF%91%E5%B9%B3%E7%BD%95%E8%A7%81%E4%BA%92%E5%8A%A8-%E4%B8%AD%E6%97%A5%E5%85%B3%E7%B3%BB%E6%9C%89%E6%9C%9B%E8%A7%A3%E5%86%BB/a-80239482">原文链接</a></p>
+        <p>迈阿密二十国集团（G20）峰会第二天，日本首相高市早苗主动走向中国国家主席习近平，两人交谈了约90秒。这是高市去年11月的“台湾有事”言论引发外交争议以来，两人交谈时间最长的一次。据日方披露，高市就甘肃地震表示慰问，询问中方是否需要日本援助；习近平致谢，并介绍了灾害应对情况。</p>
+        <p>短暂交谈并不意味着争端已有转机。报道指出，中国官媒没有报道这次互动，而高市在峰会发言中也不点名批评了关键矿产出口限制等做法。比起两人交谈了多久，更值得观察的是：双方官员会不会恢复工作层面的接触？</p>
+        <p><strong>为什么读：</strong> 文章把峰会上的简短交谈与双方的政策分歧放在一起，帮助读者区分外交礼节和关系回暖的实际信号。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>战略互惠关系 (zhànlüè hùhuì guānxì)</strong> — 指双方着眼于长期利益，在有共同利益的领域推进合作。</li>
+          <li><strong>关键矿产 (guānjiàn kuàngchǎn)</strong> — 对重要产业不可或缺、供应中断又可能造成较大影响的矿产资源。</li>
+          <li><strong>产能过剩 (chǎnnéng guòshèng)</strong> — 某个行业的生产能力超过市场需求。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-18-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

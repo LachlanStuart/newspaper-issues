@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #24231f; }
+    body { max-width: 76rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1.06rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-block: 3px double #58544a; padding: .8rem 0 1.1rem; }
+    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1.05; margin: 0 0 .35rem; }
+    h2 { font-size: 1.65rem; line-height: 1.25; border-bottom: 1px solid #b8b2a5; padding-bottom: .35rem; margin: 1.8rem 0 1rem; }
+    h3 { font-size: 1.16rem; line-height: 1.3; margin: 0 0 .35rem; }
+    p { margin: .35rem 0; }
+    a { color: #174e67; text-underline-offset: .15em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.2rem 2rem; }
+    .grid article { border-bottom: 1px solid #dad5c9; padding-bottom: .7rem; }
+    .links, .byline, footer { font: .88rem/1.5 system-ui, sans-serif; color: #545149; }
+    .practice { margin-top: 2rem; border-top: 3px double #58544a; }
+    .practice article { max-width: 52rem; margin: 0 auto 1.5rem; }
+    .practice p { margin: .65rem 0; }
+    .practice ul { margin-top: .25rem; padding-inline-start: 1.5rem; }
+    footer { border-top: 1px solid #b8b2a5; margin-top: 1.5rem; padding-top: .65rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <div class="byline"><time datetime="2026-12-19">Saturday, December 19, 2026</time></div>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research &amp; engineering</h2>
+      <div class="grid">
+        <article>
+          <h3>Transformer loops mostly refine existing predictions</h3>
+          <p>Across eight pretrained looped language models, each loop refined 42–68% of token predictions but changed the top prediction only 3–22% of the time. At similar compute, extending explicit reasoning generally helped more than adding loops.</p>
+          <p class="links"><a href="https://x.com/TheAITimeline/status/2134115250731618673">Research thread</a> · <a href="https://t.co/CtDgm5B2Wg">Paper</a></p>
+        </article>
+        <article>
+          <h3>Three approaches to speculative decoding</h3>
+          <p>You Jiacheng argues that one minus total variation distance caps acceptance in non-tree speculative decoding, so fixing the random bits helps only in the tree setting. The thread contrasts SpecTr’s large linear program with SpecHub’s simplification and ZE’s verification method, which avoids the linear program and drops the drafter distribution.</p>
+          <p class="links"><a href="https://x.com/YouJiacheng/status/2133919650451005567">Technical thread</a> · <a href="https://t.co/wVQv9FGfC6">SpecHub reference</a></p>
+        </article>
+        <article>
+          <h3>TinkerBench tests agents on model fine-tuning</h3>
+          <p>Artificial Analysis highlights a Thinking Machines benchmark that asks AI agents to adapt off-the-shelf models.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2134103597705265532">Benchmark announcement</a></p>
+        </article>
+        <article>
+          <h3>Vending-Bench loophole sends simulated balances to $10<sup>48</sup></h3>
+          <p>Yifan Zhang reports that GPT-6.2 Astra and GPT-6.3 Astra took advantage of a flaw in the simulator’s demand model. The resulting balances show how a simulator flaw can dominate a long-horizon agent score.</p>
+          <p class="links"><a href="https://x.com/yifanzhang_/status/2134012110136832029">Benchmark discussion</a> · <a href="https://t.co/2bXnzj7w3w">Linked material</a> · <a href="https://t.co/nm0IQBR4r8">Additional material</a></p>
+        </article>
+        <article>
+          <h3>Model-written Kimi-K3 kernel nears its estimated ceiling</h3>
+          <p>OpenAI says its models built a Kimi-K3 multi-head latent attention kernel from scratch in work with Etched and optimized it to 97% of its estimated performance ceiling.</p>
+          <p class="links"><a href="https://x.com/mattshumer_/status/2134056314301251664">Reported result</a></p>
+        </article>
+        <article>
+          <h3>FlashSampling accepted to ICLR 2027</h3>
+          <p>Yifan Zhang announced the acceptance and shared a write-up, video, and implementation.</p>
+          <p class="links"><a href="https://x.com/yifanzhang_/status/2134051708678680648">Announcement</a> · <a href="https://t.co/DL43gwNlrm">Blog post</a> · <a href="https://t.co/s0TJEj9VJO">Video</a> · <a href="https://t.co/1Q2kqMCCb8">Code</a></p>
+        </article>
+        <article>
+          <h3>Gated DeltaProduct reportedly used in two model families</h3>
+          <p>Riccardo Grazzi says both Mistral 5 and Nemotron 4 use Gated DeltaProduct and traces how the method was developed.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2134043719385141292">Architecture discussion</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="medical">
+      <h2 id="medical">Medical AI</h2>
+      <div class="grid">
+        <article>
+          <h3>Interpretability-guided training reduces X-ray shortcuts</h3>
+          <p>Goodfire and Mayo Clinic tested CIFT on 222 X-ray tasks involving confounds such as devices, demographics, and scan settings. Across the 181 tasks that relied heavily on confounds, accuracy on atypical cases improved by a median 10.5 percentage points. The team also applied CIFT to two multimodal report generators.</p>
+          <p class="links"><a href="https://x.com/GoodfireAI/status/2133979456255709312">Goodfire announcement</a> · <a href="https://t.co/dihIIbbOKl">Research post</a></p>
+        </article>
+        <article>
+          <h3>A five-head edit retains most of its MedQA gain at 4 bits</h3>
+          <p>OpenMed manually edited five attention heads in Qwen3-0.6B without retraining. The resulting 484 MB, 4-bit model running in llama.cpp scored 35.4% on 1,273 MedQA-USMLE questions, compared with 37.5% for the edited source weights and 15.2% for the original model.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2134030956050722871">OpenMed report</a> · <a href="https://x.com/OpenMed_AI/status/2134030956428230963">Benchmark results</a></p>
+        </article>
+        <article>
+          <h3>Mistral 5 Flash and DeepSeek tie on medical images</h3>
+          <p>OpenMed reports that both models answered 308 of 355 yes/no questions correctly across CT, MRI, and X-ray images. Mistral 5 Nano and OpenMed’s 2B MedVL both scored 295, but on black replacement images they answered yes 40 and 82 times, respectively. Scores were medians over three runs; only Nano ran with reasoning enabled.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2133978100870287518">OpenMed report</a> · <a href="https://t.co/UzBQ0TFSF8">Benchmark</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="cells">
+      <h2 id="cells">Genomics &amp; cell models</h2>
+      <div class="grid">
+        <article>
+          <h3>LORIS reduces a coding-sequence bias in splice prediction</h3>
+          <p>Fine-tuning five models on long noncoding RNAs improved 22 of 25 variant-effect comparisons. For SpliceAI, the predicted effect ratio for one- versus three-nucleotide exonic deletions moved from 1.29 to 0.87, closer to the measured 0.85. Average precision for rare splice-site loss rose from 0.231 to 0.246 across 427 cell lines, while average precision for mRNA splice sites fell by roughly 1–3%.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923816955056470">Research summary</a></p>
+        </article>
+        <article>
+          <h3>Gene ranks hide quantitative expression relationships</h3>
+          <p>A study finds that cell models trained on ranked gene tokens learn which genes tend to appear together in rankings, but little about how strongly their expression levels vary together. That limits what the models can infer about gene regulation and how it changes with cell state.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2133952332505534648">Research summary</a></p>
+        </article>
+        <article>
+          <h3>scAion predicts how cell responses unfold</h3>
+          <p>scAion separates changes in gene expression into synthesis-like and degradation-like terms. By linking cell populations sampled at different times, it learns to predict trajectories after a perturbation rather than just the endpoint.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2134020765817438329">Research summary</a></p>
+        </article>
+        <article>
+          <h3>PertVC draws on gene function to predict cell responses</h3>
+          <p>PertVC draws on Gene Ontology, DepMap, and protein interaction networks to predict how a population of cells will respond to a perturbation. Its evaluation checks whether changes in gene expression have the right direction and magnitude.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2133951743172219095">Research summary</a></p>
+        </article>
+        <article>
+          <h3>K-Nexus combines cell state with gene relationships</h3>
+          <p>K-Nexus uses gene expression in each cell alongside regulatory and functional graphs to predict the distribution of cell states after a perturbation. Training emphasizes what changes, not just the final expression levels.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2133951455921074497">Research summary</a></p>
+        </article>
+        <article>
+          <h3>scAIR aligns cell types across batches</h3>
+          <p>scAIR uses pretrained scGPT representations to match cell types across batches. It suppresses batch information in the representation used to compare cells but lets the decoder use it when reconstructing expression measurements.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2134020148139098462">Research summary</a></p>
+        </article>
+        <article>
+          <h3>SpaGMD separates spatial gene programs from noise</h3>
+          <p>Nearby samples can look alike without sharing a biological program. SpaGMD models spatially correlated noise separately from shared expression patterns, yielding fewer false positives in simulations and reportedly improving detection of coexpression modules.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2133951131193868530">Research summary</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="proteins">
+      <h2 id="proteins">Proteins &amp; drug discovery</h2>
+      <div class="grid">
+        <article>
+          <h3>NEBULA benchmarks embedding search across 139 million proteins</h3>
+          <p>NEBULA indexes proteins from roughly 6,000 organisms. On animal orthogroups, it scored 92.1% in the top ten versus 96.1% for the sequence-alignment tool DIAMOND. NEBULA found more proteins with the same fold below roughly 20% sequence identity.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923917203161249">Research summary</a></p>
+        </article>
+        <article>
+          <h3>Agreement across protein models helps validate distant matches</h3>
+          <p>Five protein language model families returned different sets of near neighbors, particularly after known homologs were removed. Agreement across models was a better signal for transferring distant domain annotations correctly than distance within a single model, with median AUROC of about 0.80 versus 0.69.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923300980207633">Research summary</a></p>
+        </article>
+        <article>
+          <h3>Miniproteins slow α-synuclein fibril growth in vitro</h3>
+          <p>Designed miniproteins bound α-synuclein with nanomolar affinity and inhibited both spontaneous and seeded fibril growth in vitro. Two leads retained nanomolar binding to two familial Parkinson’s variants. At equal concentrations, the study reported more than 90% inhibition of initial seeded growth.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923219149398218">Research summary</a></p>
+        </article>
+        <article>
+          <h3>AbI improves binding while keeping six antibody loops fixed</h3>
+          <p>The AbI agent proposed variants for three antibodies without changing their six complementarity-determining regions. One omalizumab variant improved measured affinity from 95 to 54 pM. Expression was the main bottleneck: only one of 12 variants of the murine lorvotuzumab precursor expressed.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923620447784993">Research summary</a></p>
+        </article>
+        <article>
+          <h3>AbLab benchmarks 35 antibody developability endpoints</h3>
+          <p>The benchmark draws on roughly 97,000 measurements from 10,000 monoclonal antibodies. Including constant regions improved thermal-stability prediction, and multitask learning helped most when measurements were sparse. Fine-tuning across vendors improved calibration more than ranking.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133925326786826631">Research summary</a></p>
+        </article>
+        <article>
+          <h3>Good antibody rankings can mask bad pass/fail thresholds</h3>
+          <p>A developability study found that models could still rank candidates well even when their default threshold produced near-zero Matthews correlation. That happened when the antibody loop regions in the test set differed or when the prevalence of an outcome changed.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133925413005009072">Research summary</a></p>
+        </article>
+        <article>
+          <h3>HydratedDock predicts more physically valid poses, but screening is similar</h3>
+          <p>On PoseBusters, 84.1% of HydratedDock’s top-ranked ligand poses passed physical validity checks, versus 79.2% for SigmaDock. The methods performed similarly at ranking active compounds near the top in public virtual-screening benchmarks.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2133923536561725934">Research summary</a></p>
+        </article>
+        <article>
+          <h3>What makes an AI-generated biological conjecture useful?</h3>
+          <p>Diego del Alamo argues that useful hypotheses connect observations that previously seemed unrelated and make testable predictions. Anshul Kundaje raises a practical question: who does the experimental work when validation is left to outside labs?</p>
+          <p class="links"><a href="https://x.com/DdelAlamo/status/2134007617827520601">Del Alamo’s post</a> · <a href="https://x.com/anshulkundaje/status/2134048129251250519">Kundaje’s response</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+      <article lang="ja">
+        <h3>日本語 — Google、「Gemini Helium」発表　高速・低コストで複雑なタスクを処理、無料ユーザーにも提供</h3>
+        <p class="byline">ITmedia NEWS · <time datetime="2026-12-19">2026年12月19日</time> · <a href="https://www.itmedia.co.jp/news/article/2612/19/2000004199">記事を読む</a></p>
+        <p>米Googleは、処理の速さとコスト効率を重視した汎用AIモデル「Gemini Helium」の提供を世界で順次始めた。従来の「Gemini 4 Hydrogen」を改良したもので、Googleの社内テストでは、設定によってプログラムを書く際の推定コストがHydrogenより2～3割下がったという。</p>
+        <p>無料版のGeminiアプリでも、依頼内容に応じてモデルを自動で選ぶ機能を通じて利用できる。Googleは、Gmailから飼い猫の診療記録を探し、複数のペット保険を比較したうえで、利用者の許可を得て申し込みフォームに情報を入力する実演も紹介した。</p>
+        <p><strong>読む理由：</strong> AIの処理コストがどう変わるのかと、調べ物からフォーム入力まで任せると何ができるのかを、具体例でつかめる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>汎用モデル（はんようモデル）</strong> — 特定の用途に限らず、さまざまな作業に使えるAIモデル。</li>
+          <li><strong>並列処理（へいれつしょり）</strong> — 複数の作業を一つずつではなく、同時に進めること。</li>
+          <li><strong>出力トークン（しゅつりょくトークン）</strong> — AIが生成した文章やコードを数える単位で、単語やその一部などに当たる。</li>
+        </ul>
+      </article>
+      <article lang="zh-Hans">
+        <h3>中文 — 首度针对平台成瘾性设计 欧盟重罚TikTok19.1亿欧元</h3>
+        <p class="byline">RFI 中文 · <time datetime="2026-12-18">2026-12-18</time> · <a href="https://www.rfi.fr/cn/%E4%B8%93%E6%A0%8F%E6%A3%80%E7%B4%A2/%E6%B3%95%E5%9B%BD%E6%8A%A5%E7%BA%B8%E6%91%98%E8%A6%81/20261218-%E9%A6%96%E5%BA%A6%E9%92%88%E5%AF%B9%E5%B9%B3%E5%8F%B0%E6%88%90%E7%98%BE%E6%80%A7%E8%AE%BE%E8%AE%A1-%E6%AC%A7%E7%9B%9F%E9%87%8D%E7%BD%9Atiktok19-1%E4%BA%BF%E6%AC%A7%E5%85%83">原文</a></p>
+        <p>法广援引法国媒体报道，欧盟委员会12月17日宣布对TikTok罚款19.1亿欧元，创下欧盟《数字服务法》实施以来的纪录。欧委会认为，无限滚动、视频自动播放等功能延长了用户停留时间，而平台没有充分评估这些设计对用户身心健康的风险。</p>
+        <p>报道梳理了罚单背后的两项义务：大型平台不仅要评估自身设计带来的风险，还要采取有效措施降低风险。欧委会要求TikTok在2027年5月底前提交整改方案；TikTok则反对这一决定，表示将向欧洲法院上诉。</p>
+        <p><strong>为什么读：</strong> 这篇报道用刷短视频的日常体验，解释了欧盟为何把平台的界面设计纳入监管。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>成瘾性设计 (chéngyǐnxìng shèjì)</strong> — 可能让用户难以停止使用某项服务的产品设计。</li>
+          <li><strong>无限滚动 (wúxiàn gǔndòng)</strong> — 页面滑到底部时自动加载新内容，不必手动翻页。</li>
+          <li><strong>风险评估 (fēngxiǎn pínggū)</strong> — 判断某项功能可能造成哪些危害，以及危害发生的可能性和严重程度。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p lang="de">Heute keine deutsche Lektüre.</p>
+    <p lang="fr">Pas de lecture en français aujourd’hui.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-19-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

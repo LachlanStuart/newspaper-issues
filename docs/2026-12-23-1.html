@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #faf8f3; color: #24231f; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    .page { max-width: 52rem; margin: auto; padding: 1.5rem 1.25rem 3rem; }
+    header { padding-bottom: 1rem; text-align: center; border-bottom: 4px double #716c60; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
+    header p { margin: .5rem 0 0; }
+    nav { margin-top: .75rem; }
+    nav a { display: inline-block; margin: .15rem .5rem; }
+    section { margin-top: 2rem; }
+    h2 { margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid #b9b2a4; font-size: 1.65rem; }
+    article + article { border-top: 1px solid #ddd7ca; margin-top: 1rem; padding-top: 1rem; }
+    h3 { margin: 0 0 .35rem; font-size: 1.2rem; line-height: 1.35; }
+    p { margin: .45rem 0; }
+    a { color: #23536a; text-underline-offset: .15em; }
+    .meta, nav { font: .9rem/1.5 system-ui, sans-serif; color: #565249; }
+    #language { border-top: 4px double #716c60; padding-top: 1.5rem; }
+    ul { margin-top: .3rem; padding-inline-start: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <div class="page">
+    <header>
+      <h1>News</h1>
+      <p class="meta"><time datetime="2026-12-23">Wednesday, December 23, 2026</time></p>
+      <nav aria-label="Sections">
+        <a href="#ai">AI research</a>
+        <a href="#genomics">Genomics</a>
+        <a href="#molecular">Molecular modeling</a>
+        <a href="#language">Language practice</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="ai" aria-labelledby="ai-heading">
+        <h2 id="ai-heading">AI research</h2>
+
+        <article>
+          <h3><a href="https://x.com/ID_AA_Carmack/status/2135405209598005745">GMAtari scores agents by reward per simulated minute</a></h3>
+          <p>John Carmack’s benchmark keeps the Atari environment separate from the training loop and counts rewards throughout training, including partial episodes. It combines scores across 32 games with a geometric mean instead of normalizing against human play. Carmack notes that the metric can reward deliberate deaths when respawning pays off quickly, and that zero or negative scores complicate aggregation.</p>
+          <p class="meta"><a href="https://t.co/iyMuK5jeC2">Benchmark resource 1</a> · <a href="https://t.co/TO9f4nEfVj">Benchmark resource 2</a></p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/OpenMed_AI/status/2135480504270885010">Six medical vision models stumble on one chest X-ray</a></h3>
+          <p>OpenMed reports that none of 14 runs across six models answered all three questions correctly about a single SLAKE chest X-ray. OpenMed’s 2B model and Qwen4 both said a nodule was present and that the lung was healthy.</p>
+          <p class="meta"><a href="https://x.com/OpenMed_AI/status/2135480504757493877">Test setup</a></p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/mgostIH/status/2135413933859352740">Vals AI reports a real-time Minecraft completion</a></h3>
+          <p>Vals AI says GPT Skydive beat Minecraft in real time using only a computer-use interface.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2135589349937008835">Zero activations could cut weight loads in Amazon Ergo</a></h3>
+          <p>The vLLM project says most of Ergo’s ReLU² activations are exactly zero, so inference can skip loading the corresponding weights rather than fetch them just to multiply by zero.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/aaron_defazio/status/2135572653763334343">A 404-line tool for NanoGPT scaling experiments</a></h3>
+          <p>Zhanpeng Zhou introduced nanoLadder, a compact project for running NanoGPT experiments at a series of model scales.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/SonglinYang4/status/2135358175406952549">Can a Transformer separate state from prediction?</a></h3>
+          <p>Ryan Kim describes an ICLR 2027 paper that revisits SPS to ask whether a Transformer can separate the two roles without extra computation.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/YouJiacheng/status/2135357852646793582">Open-source sparse attention with one indexer head</a></h3>
+          <p>You Jiacheng reports that Taosong Fang has released a sparse attention implementation built around a single indexer head.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/gen0m1cs/status/2135561678880117143">Controlling false positives in regression variable selection</a></h3>
+          <p>A paper studies how model confidence bounds can control false positives when selecting variables in linear regression.</p>
+        </article>
+      </section>
+
+      <section id="genomics" aria-labelledby="genomics-heading">
+        <h2 id="genomics-heading">Genomics &amp; gene regulation</h2>
+
+        <article>
+          <h3><a href="https://x.com/pkoo562/status/2135389730737201375">EvoLoop and CAMEO publish the search history, not just the winners</a></h3>
+          <p>Peter Koo released EvoLoop, a framework for agent-driven model optimization, and CAMEO, an open database of the models those searches tried. The discussion highlighted a limit: better scores on held-out observational data need not carry over to variant-effect prediction or sequence design.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2135577299559092719">CLIPNET and ProCapNet appear back-to-back in <em>Nature Genetics</em></a></h3>
+          <p>The announcement marks the paired publication of two models of gene regulation.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2135497786707873970">PING estimates responses to untested perturbation combinations</a></h3>
+          <p>PING pools gene-expression measurements into gene programs and shrinks noisy estimates toward zero. It uses results from individual gene or drug perturbations to estimate what happens when they’re combined.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2135497291322765752">BRAID reads variants in haplotype context</a></h3>
+          <p>BRAID compares predicted proteins across transcripts while accounting for alternative splicing and variants inherited together. It can flag cases where an apparent loss of function is offset by another variant on the same haplotype.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2135497078268997920">MechaGRN predicts which way gene regulation runs</a></h3>
+          <p>The model uses a directed graph and attention to infer transcription factor–target relationships, including two-step cascades. The inferred links are predictions, not experimental confirmation.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/razoralign/status/2135496732289208724">NBSR tracks uncertainty in sequencing-based abundance estimates</a></h3>
+          <p>A feature’s share of sequencing reads can change without a matching change in its absolute abundance. NBSR estimates that shift in composition and carries its uncertainty into estimates of absolute log-fold changes.</p>
+        </article>
+      </section>
+
+      <section id="molecular" aria-labelledby="molecular-heading">
+        <h2 id="molecular-heading">Molecular modeling &amp; evaluation</h2>
+
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2135364231671202075">DrugChat’s advantage shrinks on a stricter holdout</a></h3>
+          <p>Experts rated DrugChat ahead of GPT-4 and fine-tuned Galactica on DrugBank, but 37.5–41.2% of its free-form answers were incorrect across categories. Its reported gain in area under the precision–recall curve fell from 0.190 when only assays were held out to 0.106 when both assays and compounds were held out.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2135364110921707624">MirrorBind finds stereochemical errors in predicted complexes</a></h3>
+          <p>An audit of six biomolecular models found that they inverted less active stereoisomers more often. Across 51 pairs with sharp activity differences, default Boltz-2 inverted 82% of less active stereoisomers and 16% of more active ones. A sampling change improved stereochemical validity without retraining.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2135363918537327022">Pretraining overlap complicates a protein-function benchmark</a></h3>
+          <p>At 20–40% sequence identity to training examples, ProteinBERT’s top-1 accuracy was 0.51–0.65, versus 0.67–0.79 for DIAMOND. Below 20%, ProteinBERT’s apparent edge came largely from queries for which DIAMOND returned no hit. Nearly all of those queries had close matches in a proxy for the pretraining corpus.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/BiologyAIDaily/status/2135363533848428861">Protein provenance benchmark tests unseen generators</a></h3>
+          <p>A benchmark spanning 30 generators reported about 84% detection on held-out generators, with a roughly 5% false-positive rate on natural sequences. Attribution among known generators reached about 79% balanced accuracy. The results suggest that sequence-based checks can complement provenance records, but cannot settle provenance on their own.</p>
+        </article>
+
+        <article>
+          <h3><a href="https://x.com/anshulkundaje/status/2135539988360208803">0p-Atlas puts 2.03 million protein structures in a browser</a></h3>
+          <p>The interactive resource lets readers explore all-versus-all 3D alignments and generate phylogenetic trees across 2.03 million AlphaFold structures.</p>
+        </article>
+      </section>
+
+      <section id="language" aria-labelledby="language-heading">
+        <h2 id="language-heading">Language practice</h2>
+
+        <article lang="de">
+          <h3>Deutsch — Jüdischer Gemeindetag in Berlin: Sorge vor Antisemitismus wächst</h3>
+          <p class="meta">Deutsche Welle · <time datetime="2026-12-19">19. Dezember 2026</time> · <a href="https://www.dw.com/de/j%C3%BCdischer-gemeindetag-in-berlin-sorge-vor-antisemitismus-w%C3%A4chst/a-80262390">Zum Artikel</a></p>
+          <p>Mehr als tausend Menschen kommen zum Jüdischen Gemeindetag nach Berlin. Die DW schildert, wie sich die Sorge vor Antisemitismus bis in alltägliche Entscheidungen hinein auswirkt: Eine Teilnehmerin erzählt etwa, warum sie ihre Davidsternkette unterwegs manchmal verbirgt. Auch der Bundesverband RIAS sieht 2026 keine Entspannung bei antisemitischen Vorfällen.</p>
+          <p>Die Reportage zeigt zugleich, dass das Treffen mehr ist als eine Debatte über Sicherheit. Die Teilnehmenden feiern und beten gemeinsam, sprechen über Bildungsangebote und fragen, wie jüdische Gemeinden Menschen erreichen können, die erst in den vergangenen Jahren aus Israel nach Deutschland gezogen sind.</p>
+          <p><strong>Warum lesen:</strong> Die Reportage verbindet persönliche Erfahrungen mit der Frage, wie jüdische Gemeinden in Deutschland ihren Alltag und ihre Zukunft gestalten.</p>
+        </article>
+
+        <article lang="fr">
+          <h3>Français — États-Unis : le président nommera désormais le patron du Copyright Office</h3>
+          <p class="meta">ActuaLitté · <time datetime="2026-12-21">21 décembre 2026</time> · <a href="https://actualitte.com/article/136022/droit-justice/etats-unis-le-president-nommera-desormais-le-patron-du-copyright-office">Lire l’article</a></p>
+          <p>Une loi promulguée le 12 décembre retire le Copyright Office de la tutelle de la Bibliothèque du Congrès. Le président des États-Unis nommera désormais la personne qui dirige cet organisme chargé du droit d’auteur, sous réserve de l’approbation du Sénat.</p>
+          <p>Ce changement intervient en plein débat sur l’utilisation d’œuvres protégées par les entreprises d’intelligence artificielle. L’article distingue toutefois le pouvoir de nommer la direction de celui de modifier le droit d’auteur : le Congrès reste compétent pour changer la loi, et les tribunaux l’interprètent lorsqu’ils tranchent un litige.</p>
+          <p><strong>Pourquoi lire :</strong> Pour comprendre ce que cette réforme change à la tête du Copyright Office et ce qu’elle laisse intact dans les règles du droit d’auteur.</p>
+          <p><strong>Vocabulaire utile</strong></p>
+          <ul>
+            <li><strong>promulguer une loi</strong> — attester officiellement son adoption et en ordonner l’exécution.</li>
+            <li><strong>tutelle</strong> — autorité de supervision exercée par une institution sur un organisme.</li>
+            <li><strong>juridiction saisie</strong> — tribunal ou cour à qui l’on a soumis une affaire.</li>
+          </ul>
+        </article>
+
+        <article lang="ja">
+          <h3>日本語 — ゲーム制作ツール「アクションゲームツクール G」大型アプデで、「オンラインマルチ」「物理演算」など解禁。初の“Godot採用”ツクール、進化続く</h3>
+          <p class="meta">AUTOMATON · <time datetime="2026-12-22">2026-12-22</time> · <a href="https://automaton-media.com/articles/newsjp/20261222-486453/">記事を読む</a></p>
+          <p>Gotcha Gotcha Gamesは12月22日、コードを書かずにゲームを作れる「アクションゲームツクール G」のVer.2.2を配信した。今回の更新で、最大8人がオンラインで遊べるゲームを制作できるようになった。Steamの中継サーバーを使うため、制作者が専用サーバーを用意する必要はない。ただし、この機能を使えるのはSteamで配信するゲームに限られ、細かな同期が必要な対戦格闘ゲームよりも協力プレイに向いている。</p>
+          <p>物理演算を使えば、衝撃で壊れる足場や、重さでたわむ吊り橋といった仕掛けも作れる。オンラインでも使えるので、プレイヤー同士をロープでつなぎ、互いの動きに合わせて進む二人三脚のようなゲームも制作できるという。</p>
+          <p><strong>読む理由：</strong> ロープでつながれた仲間と進む例から、通信と物理演算を組み合わせるとどんな遊びが生まれるかが分かる。</p>
+          <p><strong>語彙メモ</strong></p>
+          <ul>
+            <li><strong>中継サーバー（ちゅうけいサーバー）</strong> — プレイヤーの端末から受け取った通信データを、別の端末へ転送するサーバー。</li>
+            <li><strong>同期（どうき）</strong> — 複数の端末で、キャラクターの位置などのゲームの状態をそろえること。</li>
+            <li><strong>物理演算（ぶつりえんざん）</strong> — 重力や摩擦、衝突などの影響を計算し、ゲーム内の物体の動きに反映すること。</li>
+          </ul>
+        </article>
+
+        <article lang="zh-Hans">
+          <h3>中文 — 从构思到通车 汤东线建设背后是多方协调与权衡取舍</h3>
+          <p class="meta">联合早报 · <time datetime="2026-12-20">2026-12-20</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261220-10176134">阅读原文</a></p>
+          <p>从2001年提出兴建东区线的构想算起，新加坡汤申—东海岸线经历了25年的规划、施工和分阶段通车。《联合早报》访问了参与工程的负责人和社区代表，记录他们如何处理封路、改道和施工噪音。兴建勿洛南站时，工程一度借用淡马锡中学的部分场地，施工团队也配合校方的考试时间调整作业。</p>
+          <p>车站怎么建、何时开，也得看周边的实际需求。为了让年长者和带孩子的家庭从住家走到地铁站更方便，规划团队为美华站争取到七个出入口；滨海南站则选择先建好，等周边的发展项目落成后再启用。</p>
+          <p><strong>为什么读：</strong> 从学校考试期间的施工安排到地铁站出入口的数量，这篇报道用具体例子讲清楚了大型交通工程怎样回应社区需求。</p>
+          <p><strong>词汇笔记</strong></p>
+          <ul>
+            <li><strong>分阶段通车 (fēn jiēduàn tōngchē)</strong> — 不等整条线路全部完工，而是按进度分段开通运营。</li>
+            <li><strong>基层组织 (jīcéng zǔzhī)</strong> — 在社区层面联系居民、向有关部门反映意见的组织。</li>
+            <li><strong>征用 (zhēngyòng)</strong> — 因公共需要依法使用原由其他单位或个人使用的土地、场地等。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-23-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

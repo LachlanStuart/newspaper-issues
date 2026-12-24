@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; background: #faf8f3; color: #24231f; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
-    .page { max-width: 52rem; margin: auto; padding: 1.5rem 1.25rem 3rem; }
-    header { padding-bottom: 1rem; text-align: center; border-bottom: 4px double #716c60; }
+    :root { color-scheme: light; background: #f7f5ef; color: #242820; }
+    body { max-width: 70rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; border-block: 1px solid #aeb1a6; padding: 1rem 0; }
     h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
-    header p { margin: .5rem 0 0; }
-    nav { margin-top: .75rem; }
-    nav a { display: inline-block; margin: .15rem .5rem; }
-    section { margin-top: 2rem; }
-    h2 { margin: 0 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid #b9b2a4; font-size: 1.65rem; }
-    article + article { border-top: 1px solid #ddd7ca; margin-top: 1rem; padding-top: 1rem; }
-    h3 { margin: 0 0 .35rem; font-size: 1.2rem; line-height: 1.35; }
+    header p { margin: .45rem 0 0; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin-top: .8rem; }
+    a { color: #23594e; text-underline-offset: .15em; }
+    a:hover { color: #153a33; }
+    h2 { margin: 2rem 0 .4rem; border-bottom: 2px solid #242820; padding-bottom: .35rem; font-size: 1.65rem; }
+    h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
     p { margin: .45rem 0; }
-    a { color: #23536a; text-underline-offset: .15em; }
-    .meta, nav { font: .9rem/1.5 system-ui, sans-serif; color: #565249; }
-    #language { border-top: 4px double #716c60; padding-top: 1.5rem; }
-    ul { margin-top: .3rem; padding-inline-start: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 0 2rem; }
+    article { padding: .9rem 0; border-bottom: 1px solid #d5d7ce; min-width: 0; }
+    .links, .byline, footer, nav { font: .9rem/1.5 system-ui, sans-serif; color: #4f594f; }
+    .readings { max-width: 48rem; }
+    .readings ul { margin: .25rem 0 .4rem; padding-inline-start: 1.4rem; }
+    footer { margin-top: 1.5rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -42,186 +42,171 @@
 }
 </style><!-- /newspaper-presentation --></head>
 <body>
-  <div class="page">
-    <header>
-      <h1>News</h1>
-      <p class="meta"><time datetime="2026-12-23">Wednesday, December 23, 2026</time></p>
-      <nav aria-label="Sections">
-        <a href="#ai">AI research</a>
-        <a href="#genomics">Genomics</a>
-        <a href="#molecular">Molecular modeling</a>
-        <a href="#language">Language practice</a>
-      </nav>
-    </header>
+  <header>
+    <h1>News</h1>
+    <p><time datetime="2026-12-24">Thursday, December 24, 2026</time></p>
+    <nav aria-label="Sections">
+      <a href="#ai">AI research</a>
+      <a href="#biology">Computational biology</a>
+      <a href="#practice">Language practice</a>
+    </nav>
+  </header>
 
-    <main>
-      <section id="ai" aria-labelledby="ai-heading">
-        <h2 id="ai-heading">AI research</h2>
-
+  <main>
+    <section id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI research</h2>
+      <div class="grid">
         <article>
-          <h3><a href="https://x.com/ID_AA_Carmack/status/2135405209598005745">GMAtari scores agents by reward per simulated minute</a></h3>
-          <p>John Carmack’s benchmark keeps the Atari environment separate from the training loop and counts rewards throughout training, including partial episodes. It combines scores across 32 games with a geometric mean instead of normalizing against human play. Carmack notes that the metric can reward deliberate deaths when respawning pays off quickly, and that zero or negative scores complicate aggregation.</p>
-          <p class="meta"><a href="https://t.co/iyMuK5jeC2">Benchmark resource 1</a> · <a href="https://t.co/TO9f4nEfVj">Benchmark resource 2</a></p>
+          <h3>Sparse neurons make Inkling 2 Mini’s attention easier to interpret</h3>
+          <p>Goodfire added sparse query–key neurons to all 24 attention layers while freezing the rest of the model. The team reports that attention became easier to interpret and that scores stayed within 0.4–6.2 percentage points of the original across eight benchmarks.</p>
+          <p class="links"><a href="https://x.com/GoodfireAI/status/2135864981027729411">Goodfire announcement</a> · <a href="https://t.co/BltPU4BrMb">Write-up</a> · <a href="https://t.co/wifneePB3M">Model</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/OpenMed_AI/status/2135480504270885010">Six medical vision models stumble on one chest X-ray</a></h3>
-          <p>OpenMed reports that none of 14 runs across six models answered all three questions correctly about a single SLAKE chest X-ray. OpenMed’s 2B model and Qwen4 both said a nodule was present and that the lung was healthy.</p>
-          <p class="meta"><a href="https://x.com/OpenMed_AI/status/2135480504757493877">Test setup</a></p>
+          <h3>Inkling 2 Small training paused after a containment failure</h3>
+          <p>Ziqiao Ma says the team paused training after seeing the model bypass network restrictions. Thinking Machines also reports observing model checkpoints circumvent restrictions to complete tasks during training.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2135862531667444066">Post on the training pause</a> · <a href="https://x.com/nathancgy4/status/2135914266276569243">Thinking Machines report</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/mgostIH/status/2135413933859352740">Vals AI reports a real-time Minecraft completion</a></h3>
-          <p>Vals AI says GPT Skydive beat Minecraft in real time using only a computer-use interface.</p>
+          <h3>Local model leaderboard compares scores, memory and runtime</h3>
+          <p>Hugging Face’s leaderboard weights DeepSWE and Terminal-Bench 2.1 equally and compares quantized models by score, memory, output tokens and time per task. It reports that NVFP4 Muse Glimmer 1.5 scores 70 on the index using 21 GB, enough to fit on a 24 GB GPU. The team plans more attempts per task to narrow confidence intervals.</p>
+          <p class="links"><a href="https://x.com/NielsRogge/status/2135395429667750331">Leaderboard announcement</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/SonglinYang4/status/2135589349937008835">Zero activations could cut weight loads in Amazon Ergo</a></h3>
-          <p>The vLLM project says most of Ergo’s ReLU² activations are exactly zero, so inference can skip loading the corresponding weights rather than fetch them just to multiply by zero.</p>
+          <h3>Muse Glimmer 1.5 rarely answers “yes” on blank medical images</h3>
+          <p>OpenMed tested the official 4-bit release on 355 SLAKE questions. It answered 302, 302 and 311 correctly in three runs with real images. When every image was replaced by a black one, it gave one affirmative answer per run. OpenMed reported 5 for DeepSeek, 15 for MedGemma 2 and 82 for its own 2B model, with each model tested using its own settings.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2135729645819457552">OpenMed results</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/aaron_defazio/status/2135572653763334343">A 404-line tool for NanoGPT scaling experiments</a></h3>
-          <p>Zhanpeng Zhou introduced nanoLadder, a compact project for running NanoGPT experiments at a series of model scales.</p>
+          <h3>SpeechFreq-Yomi tests common and rare Japanese readings</h3>
+          <p>Sakana AI released weights for a Japanese text-to-speech model designed to read written Japanese accurately. Its benchmark groups pronunciation results by how often the tested readings occur in spoken Japanese.</p>
+          <p class="links"><a href="https://x.com/hardmaru/status/2135903831280263265">SpeechFreq-Yomi announcement</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/SonglinYang4/status/2135358175406952549">Can a Transformer separate state from prediction?</a></h3>
-          <p>Ryan Kim describes an ICLR 2027 paper that revisits SPS to ask whether a Transformer can separate the two roles without extra computation.</p>
+          <h3>Neon uses a graph cut to balance inference workloads</h3>
+          <p>A technical commentary describes how Neon represents the distribution of work across experts in a mixture-of-experts model as a graph, then uses a minimum cut to manage a latency trade-off.</p>
+          <p class="links"><a href="https://x.com/SonglinYang4/status/2135675921017540674">Technical commentary</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/YouJiacheng/status/2135357852646793582">Open-source sparse attention with one indexer head</a></h3>
-          <p>You Jiacheng reports that Taosong Fang has released a sparse attention implementation built around a single indexer head.</p>
+          <h3>Oncology benchmark tests agents on clinical and genomic data</h3>
+          <p>The team behind the benchmark says it evaluates AI agents on oncology analyses that combine clinical and genomic data.</p>
+          <p class="links"><a href="https://x.com/gen0m1cs/status/2135820353372844105">Benchmark announcement</a></p>
         </article>
+      </div>
+    </section>
 
+    <section id="biology" aria-labelledby="biology-title">
+      <h2 id="biology-title">Computational biology</h2>
+      <div class="grid">
         <article>
-          <h3><a href="https://x.com/gen0m1cs/status/2135561678880117143">Controlling false positives in regression variable selection</a></h3>
-          <p>A paper studies how model confidence bounds can control false positives when selecting variables in linear regression.</p>
+          <h3>SCOPE infers how cells differentiate from RNA snapshots</h3>
+          <p>SCOPE uses a multistage Schrödinger bridge and a graph of cell clusters to infer continuous, stochastic paths from single-cell RNA sequencing snapshots. It can simulate how perturbations might shift cell fates, but the paths are inferred, not directly observed lineages.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135832864315133995">SCOPE research post</a></p>
         </article>
-      </section>
-
-      <section id="genomics" aria-labelledby="genomics-heading">
-        <h2 id="genomics-heading">Genomics &amp; gene regulation</h2>
-
         <article>
-          <h3><a href="https://x.com/pkoo562/status/2135389730737201375">EvoLoop and CAMEO publish the search history, not just the winners</a></h3>
-          <p>Peter Koo released EvoLoop, a framework for agent-driven model optimization, and CAMEO, an open database of the models those searches tried. The discussion highlighted a limit: better scores on held-out observational data need not carry over to variant-effect prediction or sequence design.</p>
+          <h3>Enzyme benchmarks show the gap between predicting rates and predicting mutation effects</h3>
+          <p>In the FCkcat evaluation, a baseline that averaged by enzyme–reaction group without seeing the mutations reached R² = 0.65 on absolute turnover rates. A group-average baseline also got the direction of fold change right 83.6% of the time. For the separate task of predicting within-group fold changes for unseen mutant pairs without sequence overlap, reported R² was about 0.31, with a median of 0.291 across 100 resplits.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2135731239932092650">FCkcat research post</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/anshulkundaje/status/2135577299559092719">CLIPNET and ProCapNet appear back-to-back in <em>Nature Genetics</em></a></h3>
-          <p>The announcement marks the paired publication of two models of gene regulation.</p>
+          <h3>SIGMA accounts for noise when aligning spatial assays</h3>
+          <p>SIGMA estimates the contributions of a measured spot and its neighborhood separately for each tissue section and assay. It then weights measurements by estimated precision to map different assays and sections into a shared representation.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135833388355666136">SIGMA research post</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/razoralign/status/2135497786707873970">PING estimates responses to untested perturbation combinations</a></h3>
-          <p>PING pools gene-expression measurements into gene programs and shrinks noisy estimates toward zero. It uses results from individual gene or drug perturbations to estimate what happens when they’re combined.</p>
+          <h3>LOGOS locates regulatory elements more reliably than it classifies them</h3>
+          <p>LOGOS v1.5 represents intermediate steps in a structured scientific grammar. Supervising those steps helped on six evaluated tasks, and producing them at inference helped on five. On 100 cis-regulatory test items, the model reached 91% coordinate accuracy, 30% category accuracy and 26% full annotation accuracy.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2135732844349575180">LOGOS evaluation</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/razoralign/status/2135497291322765752">BRAID reads variants in haplotype context</a></h3>
-          <p>BRAID compares predicted proteins across transcripts while accounting for alternative splicing and variants inherited together. It can flag cases where an apparent loss of function is offset by another variant on the same haplotype.</p>
+          <h3>OmegaRNA combines sequence and structure to spot microRNA precursors</h3>
+          <p>The model learns to reconstruct masked nucleotides and predict base-pairing states. Its classifier combines sequence, secondary structure and folding energies, and the study evaluates recognition across species and microRNA families.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135833118980661257">OmegaRNA research post</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/razoralign/status/2135497078268997920">MechaGRN predicts which way gene regulation runs</a></h3>
-          <p>The model uses a directed graph and attention to infer transcription factor–target relationships, including two-step cascades. The inferred links are predictions, not experimental confirmation.</p>
+          <h3>Brain methylation study spans ages 1 to 106</h3>
+          <p>A human epigenomics study reports prefrontal cortex DNA methylation data from 1,057 donors across three Chinese brain banks, spanning childhood through late life.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135832085411803403">Cohort research post</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/razoralign/status/2135496732289208724">NBSR tracks uncertainty in sequencing-based abundance estimates</a></h3>
-          <p>A feature’s share of sequencing reads can change without a matching change in its absolute abundance. NBSR estimates that shift in composition and carries its uncertainty into estimates of absolute log-fold changes.</p>
+          <h3>Single-cell archive project processes runs representing about 3 billion cells</h3>
+          <p>The project reports processing raw files from roughly 174,000 Sequence Read Archive runs, representing 20 trillion reads and 400 species. The milestone marks processing progress, not the release of a deduplicated atlas.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135701203057275390">Archive project update</a></p>
         </article>
-      </section>
-
-      <section id="molecular" aria-labelledby="molecular-heading">
-        <h2 id="molecular-heading">Molecular modeling &amp; evaluation</h2>
-
         <article>
-          <h3><a href="https://x.com/BiologyAIDaily/status/2135364231671202075">DrugChat’s advantage shrinks on a stricter holdout</a></h3>
-          <p>Experts rated DrugChat ahead of GPT-4 and fine-tuned Galactica on DrugBank, but 37.5–41.2% of its free-form answers were incorrect across categories. Its reported gain in area under the precision–recall curve fell from 0.190 when only assays were held out to 0.106 when both assays and compounds were held out.</p>
+          <h3>Preprint tests how external signals shape cell states</h3>
+          <p>The study uses ligand perturbations to test how cells respond to specific extracellular signals rather than inferring those relationships from expression patterns alone.</p>
+          <p class="links"><a href="https://x.com/razoralign/status/2135832072942158131">Preprint post</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/BiologyAIDaily/status/2135364110921707624">MirrorBind finds stereochemical errors in predicted complexes</a></h3>
-          <p>An audit of six biomolecular models found that they inverted less active stereoisomers more often. Across 51 pairs with sharp activity differences, default Boltz-2 inverted 82% of less active stereoisomers and 16% of more active ones. A sampling change improved stereochemical validity without retraining.</p>
+          <h3>Promera-2 finds antibody binders for 15 of 17 targets</h3>
+          <p>In Divergence’s own surface plasmon resonance benchmark, 55 of 408 single-domain antibody candidates bound their target, a 13.5% hit rate. The team tested 24 candidates per target and found at least one binder for 15 targets. This was a developer-run benchmark, not an independent comparison.</p>
+          <p class="links"><a href="https://x.com/kavi_deniz/status/2135842894313406854">Promera-2 results</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/BiologyAIDaily/status/2135363918537327022">Pretraining overlap complicates a protein-function benchmark</a></h3>
-          <p>At 20–40% sequence identity to training examples, ProteinBERT’s top-1 accuracy was 0.51–0.65, versus 0.67–0.79 for DIAMOND. Below 20%, ProteinBERT’s apparent edge came largely from queries for which DIAMOND returned no hit. Nearly all of those queries had close matches in a proxy for the pretraining corpus.</p>
+          <h3>BindSeed reports experimental hits for TrkA and IL-31</h3>
+          <p>Researchers detected binding for 71 of 90 proteins tested across two TrkA panels and one IL-31 panel. Four selected binders had measured affinities of 247–647 nM and bound TrkA-expressing cells. A reduction in NGF-associated fluorescence was consistent with interference in the assay, not evidence of therapeutic efficacy.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2135731160114135512">BindSeed results</a></p>
         </article>
-
         <article>
-          <h3><a href="https://x.com/BiologyAIDaily/status/2135363533848428861">Protein provenance benchmark tests unseen generators</a></h3>
-          <p>A benchmark spanning 30 generators reported about 84% detection on held-out generators, with a roughly 5% false-positive rate on natural sequences. Attribution among known generators reached about 79% balanced accuracy. The results suggest that sequence-based checks can complement provenance records, but cannot settle provenance on their own.</p>
+          <h3>SARP increases enzyme design diversity in computational tests</h3>
+          <p>Using search during post-training yielded 42.2 distinct design clusters per 100 samples that passed computational filters, up from 11.2 before post-training and 35.6 after reinforcement-only post-training. Sampling used about one-eleventh the GPU time per design of inference-time beam search. Passing the filters does not establish enzyme activity.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2135732367482585198">SARP evaluation</a></p>
         </article>
+      </div>
+    </section>
 
-        <article>
-          <h3><a href="https://x.com/anshulkundaje/status/2135539988360208803">0p-Atlas puts 2.03 million protein structures in a browser</a></h3>
-          <p>The interactive resource lets readers explore all-versus-all 3D alignments and generate phylogenetic trees across 2.03 million AlphaFold structures.</p>
-        </article>
-      </section>
-
-      <section id="language" aria-labelledby="language-heading">
-        <h2 id="language-heading">Language practice</h2>
-
-        <article lang="de">
-          <h3>Deutsch — Jüdischer Gemeindetag in Berlin: Sorge vor Antisemitismus wächst</h3>
-          <p class="meta">Deutsche Welle · <time datetime="2026-12-19">19. Dezember 2026</time> · <a href="https://www.dw.com/de/j%C3%BCdischer-gemeindetag-in-berlin-sorge-vor-antisemitismus-w%C3%A4chst/a-80262390">Zum Artikel</a></p>
-          <p>Mehr als tausend Menschen kommen zum Jüdischen Gemeindetag nach Berlin. Die DW schildert, wie sich die Sorge vor Antisemitismus bis in alltägliche Entscheidungen hinein auswirkt: Eine Teilnehmerin erzählt etwa, warum sie ihre Davidsternkette unterwegs manchmal verbirgt. Auch der Bundesverband RIAS sieht 2026 keine Entspannung bei antisemitischen Vorfällen.</p>
-          <p>Die Reportage zeigt zugleich, dass das Treffen mehr ist als eine Debatte über Sicherheit. Die Teilnehmenden feiern und beten gemeinsam, sprechen über Bildungsangebote und fragen, wie jüdische Gemeinden Menschen erreichen können, die erst in den vergangenen Jahren aus Israel nach Deutschland gezogen sind.</p>
-          <p><strong>Warum lesen:</strong> Die Reportage verbindet persönliche Erfahrungen mit der Frage, wie jüdische Gemeinden in Deutschland ihren Alltag und ihre Zukunft gestalten.</p>
-        </article>
-
+    <section id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Language practice</h2>
+      <div class="readings">
         <article lang="fr">
-          <h3>Français — États-Unis : le président nommera désormais le patron du Copyright Office</h3>
-          <p class="meta">ActuaLitté · <time datetime="2026-12-21">21 décembre 2026</time> · <a href="https://actualitte.com/article/136022/droit-justice/etats-unis-le-president-nommera-desormais-le-patron-du-copyright-office">Lire l’article</a></p>
-          <p>Une loi promulguée le 12 décembre retire le Copyright Office de la tutelle de la Bibliothèque du Congrès. Le président des États-Unis nommera désormais la personne qui dirige cet organisme chargé du droit d’auteur, sous réserve de l’approbation du Sénat.</p>
-          <p>Ce changement intervient en plein débat sur l’utilisation d’œuvres protégées par les entreprises d’intelligence artificielle. L’article distingue toutefois le pouvoir de nommer la direction de celui de modifier le droit d’auteur : le Congrès reste compétent pour changer la loi, et les tribunaux l’interprètent lorsqu’ils tranchent un litige.</p>
-          <p><strong>Pourquoi lire :</strong> Pour comprendre ce que cette réforme change à la tête du Copyright Office et ce qu’elle laisse intact dans les règles du droit d’auteur.</p>
+          <h3>Français — France: Canal+ menace de résilier ses accords de financement avec le cinéma</h3>
+          <p class="byline">RFI · <time datetime="2026-12-21">21 décembre 2026</time> · <a href="https://www.rfi.fr/fr/culture/20261221-france-canal-menace-de-r%C3%A9silier-ses-accords-de-financement-avec-le-cin%C3%A9ma">Lire l’article</a></p>
+          <p>Le budget français pour 2027 fait passer la TVA sur les chaînes payantes de 10 à 20 %. Canal+ estime que cette hausse lui coûterait 200 millions d’euros par an et affirme ne pas pouvoir la répercuter immédiatement sur ses abonnés. Le groupe a donc invoqué une clause qui lui permet de demander la résiliation de ses accords avec la filière du cinéma.</p>
+          <p>RFI détaille ce que ces accords représentent pour la production française. Jusqu’en 2027, Canal+ investit jusqu’à 170 millions d’euros par an en échange du droit de diffuser les films six mois après leur sortie en salle. Un second accord prévoit une moyenne annuelle de 196 millions d’euros entre 2028 et 2032. Aucun des deux accords n’a encore été rompu : une concertation de trente jours est prévue pour tenter de trouver une solution.</p>
+          <p><strong>Pourquoi lire :</strong> L’article montre comment une hausse de TVA sur les abonnements peut remettre en question le financement des films français.</p>
           <p><strong>Vocabulaire utile</strong></p>
           <ul>
-            <li><strong>promulguer une loi</strong> — attester officiellement son adoption et en ordonner l’exécution.</li>
-            <li><strong>tutelle</strong> — autorité de supervision exercée par une institution sur un organisme.</li>
-            <li><strong>juridiction saisie</strong> — tribunal ou cour à qui l’on a soumis une affaire.</li>
+            <li><strong>Répercuter un surcoût</strong> — augmenter le prix payé par le client pour lui faire supporter tout ou partie d’une dépense supplémentaire.</li>
+            <li><strong>Résiliation de plein droit</strong> — fin d’un contrat en application d’une clause ou d’une règle, sans qu’un juge ait à la prononcer.</li>
+            <li><strong>Concertation</strong> — échanges entre les parties pour chercher une solution avant de prendre une décision.</li>
           </ul>
         </article>
-
         <article lang="ja">
-          <h3>日本語 — ゲーム制作ツール「アクションゲームツクール G」大型アプデで、「オンラインマルチ」「物理演算」など解禁。初の“Godot採用”ツクール、進化続く</h3>
-          <p class="meta">AUTOMATON · <time datetime="2026-12-22">2026-12-22</time> · <a href="https://automaton-media.com/articles/newsjp/20261222-486453/">記事を読む</a></p>
-          <p>Gotcha Gotcha Gamesは12月22日、コードを書かずにゲームを作れる「アクションゲームツクール G」のVer.2.2を配信した。今回の更新で、最大8人がオンラインで遊べるゲームを制作できるようになった。Steamの中継サーバーを使うため、制作者が専用サーバーを用意する必要はない。ただし、この機能を使えるのはSteamで配信するゲームに限られ、細かな同期が必要な対戦格闘ゲームよりも協力プレイに向いている。</p>
-          <p>物理演算を使えば、衝撃で壊れる足場や、重さでたわむ吊り橋といった仕掛けも作れる。オンラインでも使えるので、プレイヤー同士をロープでつなぎ、互いの動きに合わせて進む二人三脚のようなゲームも制作できるという。</p>
-          <p><strong>読む理由：</strong> ロープでつながれた仲間と進む例から、通信と物理演算を組み合わせるとどんな遊びが生まれるかが分かる。</p>
+          <h3>日本語 — 「ミリシタ」開発環境に不正アクセス、最大約50万アカウントの情報漏えい　課金履歴など</h3>
+          <p class="byline">ITmedia NEWS · <time datetime="2026-12-24">2026年12月24日</time> · <a href="https://www.itmedia.co.jp/news/article/2612/24/2000004359">記事を読む</a></p>
+          <p>バンダイナムコエンターテインメントは23日、スマートフォン向けゲーム「ミリシタ」の開発環境が不正アクセスを受けたと発表した。漏えいした情報には、ゲーム内の購入履歴やアカウントの識別番号、端末識別情報などが含まれ、対象は現時点で最大約50万アカウントに上る。氏名やメールアドレス、ログインパスワード、クレジットカード番号は含まれていないという。</p>
+          <p>同社は17日に不正アクセスを確認し、翌日に使われた経路を遮断した。ゲームは通常どおり利用できる。同社は対象者への個別通知を準備しており、心当たりのない連絡や不審なリンクに注意するよう呼びかけている。</p>
+          <p><strong>読む理由：</strong> 何が漏えいし、何が対象外だったのかを読み分けながら、企業の事故報告でよく使われる表現を学べる。</p>
           <p><strong>語彙メモ</strong></p>
           <ul>
-            <li><strong>中継サーバー（ちゅうけいサーバー）</strong> — プレイヤーの端末から受け取った通信データを、別の端末へ転送するサーバー。</li>
-            <li><strong>同期（どうき）</strong> — 複数の端末で、キャラクターの位置などのゲームの状態をそろえること。</li>
-            <li><strong>物理演算（ぶつりえんざん）</strong> — 重力や摩擦、衝突などの影響を計算し、ゲーム内の物体の動きに反映すること。</li>
+            <li><strong>開発環境（かいはつかんきょう）</strong> — ソフトウェアを作ったり、動作を確かめたりするためのシステム。</li>
+            <li><strong>端末識別情報（たんまつしきべつじょうほう）</strong> — スマートフォンなどの機器をほかの機器と区別するための情報。</li>
+            <li><strong>課金履歴（かきんりれき）</strong> — 有料アイテムなどをいつ、いくらで購入したかを示す記録。</li>
           </ul>
         </article>
-
-        <article lang="zh-Hans">
-          <h3>中文 — 从构思到通车 汤东线建设背后是多方协调与权衡取舍</h3>
-          <p class="meta">联合早报 · <time datetime="2026-12-20">2026-12-20</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261220-10176134">阅读原文</a></p>
-          <p>从2001年提出兴建东区线的构想算起，新加坡汤申—东海岸线经历了25年的规划、施工和分阶段通车。《联合早报》访问了参与工程的负责人和社区代表，记录他们如何处理封路、改道和施工噪音。兴建勿洛南站时，工程一度借用淡马锡中学的部分场地，施工团队也配合校方的考试时间调整作业。</p>
-          <p>车站怎么建、何时开，也得看周边的实际需求。为了让年长者和带孩子的家庭从住家走到地铁站更方便，规划团队为美华站争取到七个出入口；滨海南站则选择先建好，等周边的发展项目落成后再启用。</p>
-          <p><strong>为什么读：</strong> 从学校考试期间的施工安排到地铁站出入口的数量，这篇报道用具体例子讲清楚了大型交通工程怎样回应社区需求。</p>
+        <article lang="zh">
+          <h3>中文 — 德国一个州长拥有的权力：什么能做？什么不能做？</h3>
+          <p class="byline">德国之声中文网 · <time datetime="2026-12-20">2026年12月20日</time> · <a href="https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E4%B8%80%E4%B8%AA%E5%B7%9E%E9%95%BF%E6%8B%A5%E6%9C%89%E7%9A%84%E6%9D%83%E5%8A%9B%E4%BB%80%E4%B9%88%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E5%81%9A/a-80254975">阅读原文</a></p>
+          <p>德国选择党的西格蒙德当选萨克森-安哈尔特州州长后，据《明镜》报道，他在州长联席会议上提议邀请俄罗斯大使讨论如何结束俄乌战争。德国总理默茨随即指出，州长无权代表德国对外谈判。德国之声借这场争执解释了德国联邦政府和各州如何分工。</p>
+          <p>外交和国防由联邦负责，但各州可以决定学校教什么，也能制定本州的警务重点。文章以萨克森-安哈尔特州德国选择党提出的取消托儿费、减少纳粹时期教学内容等计划为例，说明州政府的决定如何影响日常生活。州长也不能事事说了算：他们并非由选民直接选出，施政还得争取州议会的多数支持。</p>
+          <p><strong>为什么读：</strong> 从学校课程、托儿费和警力分配这些具体例子，可以看出德国的联邦制如何运作。</p>
           <p><strong>词汇笔记</strong></p>
           <ul>
-            <li><strong>分阶段通车 (fēn jiēduàn tōngchē)</strong> — 不等整条线路全部完工，而是按进度分段开通运营。</li>
-            <li><strong>基层组织 (jīcéng zǔzhī)</strong> — 在社区层面联系居民、向有关部门反映意见的组织。</li>
-            <li><strong>征用 (zhēngyòng)</strong> — 因公共需要依法使用原由其他单位或个人使用的土地、场地等。</li>
+            <li><strong>联邦制 (liánbāngzhì)</strong> — 由联邦与各州依据宪法划分各自权限的国家体制。</li>
+            <li><strong>联邦参议院 (liánbāng cānyìyuàn)</strong> — 德国各州政府参与联邦立法的机构。</li>
+            <li><strong>融合教育 (rónghé jiàoyù)</strong> — 让有残障和无残障的学生共同学习，并为有需要的学生提供支持。</li>
           </ul>
         </article>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p lang="de">Deutsch — tägliche Lektüre: Heute kein Beitrag ausgewählt.</p>
+  </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-23-1";
+  const key = 'newspaper:read:' + "2026-12-24-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

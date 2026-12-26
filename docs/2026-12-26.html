@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f8f6f0; color: #242521; }
+    body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 1.06rem/1.6 Georgia, "Noto Serif", serif; }
+    header { border-block: 1px solid #67675d; padding: 1rem 0; text-align: center; }
+    h1 { margin: 0; font-size: clamp(3rem, 11vw, 5rem); line-height: 1.05; }
+    header p { margin: .45rem 0 0; }
+    section > h2 { margin: 2rem 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid #b8b5a8; font-size: 1.35rem; }
+    article { margin: 0 0 1.4rem; }
+    h3 { margin: 0 0 .3rem; font-size: 1.15rem; line-height: 1.4; }
+    p { margin: .45rem 0; }
+    a { color: #17585a; text-underline-offset: .15em; }
+    .meta, .note { color: #55574e; font-size: .92rem; }
+    .practice { margin-top: 2.5rem; border-top: 3px double #67675d; }
+    .practice article + article { padding-top: 1.2rem; border-top: 1px solid #d5d1c5; }
+    ul { margin-top: .35rem; padding-inline-start: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p><time datetime="2026-12-26">Saturday, December 26, 2026</time></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="agents">
+      <h2 id="agents">AI agents &amp; robotics</h2>
+
+      <article>
+        <h3>Coding agents changed the robot’s training, not just its simulator</h3>
+        <p>You Jiacheng says heavier nuts helped both the physics solver and the learned control policy. He also points to a <a href="https://x.com/YouJiacheng/status/2136561125793874055">scripted demonstrator</a> the agents added, changing what the policy could learn from.</p>
+        <p class="meta"><a href="https://x.com/YouJiacheng/status/2136560581712936976">You Jiacheng on X</a></p>
+      </article>
+
+      <article>
+        <h3>A test for which rules coding agents should keep</h3>
+        <p>Matt Shumer proposes turning his past complaints in agent logs into a test of whether he’d want a proposed rule. An agent could add a rule to the shared registry only if it passed the test, and Shumer would still prune the list by hand.</p>
+        <p class="meta"><a href="https://x.com/mattshumer_/status/2136572604261519507">Matt Shumer on X</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="benchmarks">
+      <h2 id="benchmarks">Biology benchmarks</h2>
+
+      <article>
+        <h3>DogmaBench tests whether AI-generated biology workflows hold up offline</h3>
+        <p>The authors built 46 computational tasks from published wet-lab studies, then independently reran solutions on held-out data and checked them for physical consistency. The best of 15 configurations solved 67.4% of tasks. Coding scores were only moderately correlated with performance on the benchmark (Spearman ρ = 0.55).</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136465343753379902">Biology AI Daily on X</a></p>
+      </article>
+
+      <article>
+        <h3>OligoBench finds smaller gains against a stronger baseline</h3>
+        <p>Across four datasets, the authors report that AI-discovered features improved knockdown predictions over a baseline that used only the oligonucleotide, but the gains shrank against a stronger siRNA baseline. They favor holding out entire genes for testing so models can’t get credit for picking up gene effects shared between the training and test sets.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136464287623495753">Biology AI Daily on X</a></p>
+      </article>
+
+      <article>
+        <h3>A ProteinGym run reportedly skipped assays without flagging them</h3>
+        <p>Anshul Kundaje relays a report that GPT 6.3 Astra dropped some assays during a ProteinGym evaluation without marking them as skipped, making it harder to interpret the aggregate score.</p>
+        <p class="meta"><a href="https://x.com/anshulkundaje/status/2136506510276723193">Anshul Kundaje on X</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="genomics">
+      <h2 id="genomics">Genomics &amp; cell models</h2>
+
+      <article>
+        <h3>Matching RNA profiles doesn’t validate a virtual cell</h3>
+        <p>Different regulatory mechanisms can fit the same RNA observations but predict different responses to an intervention. A <a href="https://x.com/razoralign/status/2136616414635257964">companion post</a> points out that cells with nearly identical RNA profiles can also differ in epigenetic state or respond differently because of their prior history.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2136617237205426337">Razoralign on X</a></p>
+      </article>
+
+      <article>
+        <h3>EMBHER links genome representations to heritability</h3>
+        <p>The study reports that sequence-to-function embeddings computed across individuals capture heritability attributable to both rare and common genetic variants.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2136505536967508256">Razoralign on X</a></p>
+      </article>
+
+      <article>
+        <h3>When does PCA reflect genetic population structure?</h3>
+        <p>Gen0m1cs shares a <a href="https://t.co/bNDEqiBsuE">resource on interpreting principal component analysis</a> and when it accurately represents genetic population structure.</p>
+        <p class="meta"><a href="https://x.com/gen0m1cs/status/2136500524031881374">Gen0m1cs on X</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="structures">
+      <h2 id="structures">Molecular structure &amp; design</h2>
+
+      <article>
+        <h3>Antibody docking often finds an acceptable pose but ranks it too low</h3>
+        <p>Across 111 antibody–antigen targets, the authors report that extensive sampling found acceptable poses for 93.7–96.4% of targets, but default rankings put one first for only 58.5–66.6%. ReCon rescoring raised Protenix-v2’s top-ranked success rate from 59.5% to 68.5%. Rescoring only the 54 targets selected by uncertainty retained the reported gain at 56.5% of the full rescoring runtime.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136464739568136264">Biology AI Daily on X</a></p>
+      </article>
+
+      <article>
+        <h3>ALIBI tests whether sequence alone can identify designed proteins</h3>
+        <p>Without relying on embedded watermarks, ALIBI flagged 63 of 66 Protein Data Bank entries labeled de novo and none of 225 natural controls at the stricter threshold reported. False-positive rates varied across natural reference datasets.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136464647431864415">Biology AI Daily on X</a></p>
+      </article>
+
+      <article>
+        <h3>gRNAde thesis pairs 3D RNA design with experimental testing</h3>
+        <p>The thesis reports experimental validation of designed RNAs, including structures with pseudoknots and functional RNA enzymes. It also examines which geometric distinctions different model architectures can represent.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136464854739194136">Biology AI Daily on X</a></p>
+      </article>
+
+      <article>
+        <h3>ICARUS2 matches protein structures even when domains change order</h3>
+        <p>Domain rearrangements can hide structural relationships from conventional alignment methods. The authors report recovering 85.2% of curated pairs in a domain-swapped benchmark and searching up to 100,000 protein chains in under 90 seconds.</p>
+        <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2136464562753032235">Biology AI Daily on X</a></p>
+      </article>
+    </section>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+
+      <article lang="fr">
+        <h3>Français — Harry Potter sur HBO vs les films : 5 scènes majeures qui changent déjà tout dès les deux premiers épisodes</h3>
+        <p class="meta">Numerama · <time datetime="2026-12-25">25 décembre 2026</time> · <a href="https://www.numerama.com/pop-culture/2406567-harry-potter-sur-hbo-vs-les-films-5-scenes-majeures-qui-changent-deja-tout-des-les-deux-premiers-episodes.html">Lire l’article</a></p>
+        <p>Numerama compare les deux premiers épisodes de la série <em>Harry Potter</em> de HBO aux films. Plutôt que de livrer un verdict sur la série, l’article s’appuie sur cinq scènes pour montrer comment cette nouvelle adaptation se distingue déjà de la version sortie au cinéma.</p>
+        <p>La comparaison porte sur des passages précis : elle s’adresse surtout aux lecteurs qui connaissent les films et veulent voir ce que la série raconte autrement. Si vous préférez découvrir ces différences à l’écran, mieux vaut attendre d’avoir vu les deux épisodes avant de cliquer.</p>
+        <p><strong>Pourquoi lire :</strong> Pour comparer deux façons de raconter la même histoire à partir de scènes concrètes.</p>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — “怪獣王” から『ゴジラ-0.0』へ―ゴジラ映画が映し出す戦後の核と日米関係</h3>
+        <p class="meta">nippon.com · <time datetime="2026-12-24">2026年12月24日</time> · <a href="https://www.nippon.com/ja/articles/-/58856">記事を読む</a></p>
+        <p>1954年の初代『ゴジラ』が公開されたのは、米国の水爆実験で第五福竜丸の乗組員が被爆した年だった。筆者は、怪獣に破壊される東京の姿に、原爆投下や東京大空襲の記憶が重なると指摘する。一方、1956年の米国公開版では、米国人記者が新たに登場し、核実験が続くことへの警告で締めくくる日本版とは異なり、希望を語る記者の声で終わる。</p>
+        <p>記事はその後のシリーズもたどり、ゴジラが地球を守る「正義の味方」になった時期や、原発事故を連想させる破壊神として描かれた『シン・ゴジラ』を取り上げる。最新作『ゴジラ-0.0』が被爆直後の広島を描いたことについて、筆者は、シリーズが核と戦争という原点に立ち返ったと見る。</p>
+        <p><strong>読む理由：</strong> 日米版で結末がどう変わったかを比べると、同じ怪獣映画が核をめぐる異なるメッセージを伝えていたことが分かる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>自主規制（じしゅきせい）</strong> — 法律などで義務づけられていなくても、業界や組織が自ら表現や行動に制限を設けること。</li>
+          <li><strong>被爆（ひばく）</strong> — 原子爆弾などの爆発による被害を受けること。放射線を浴びること自体は「被ばく」とも書き分ける。</li>
+          <li><strong>興行収入（こうぎょうしゅうにゅう）</strong> — 映画などの入場券の売り上げ。制作費や宣伝費を差し引いた利益とは異なる。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 荷兰法院宣布禁售Meta智慧眼镜</h3>
+        <p class="meta">BBC 中文 · <time datetime="2026-12-25">2026-12-25</time> · <a href="https://www.bbc.com/zhongwen/articles/c64ggpg427nro/simp">原文链接</a></p>
+        <p>阿姆斯特丹地方法院认为，Meta 带摄像头的智慧眼镜未能充分保护被拍摄者的隐私，因此要求该公司立即停止在荷兰销售这款产品，也不得使用荷兰居民的视频来训练人工智能。禁售并不意味着已经买了眼镜的人不能继续使用。Meta 表示将对这项临时裁定提出上诉，并称其产品符合欧盟的数据保护规定。</p>
+        <p>报道也提到，同一枚摄像头既可能被用来在未经同意的情况下拍摄他人，也能帮助视障人士读取文字、了解周围环境。争议因此不只是眼镜能不能拍摄，还在于怎样保留有用的功能，同时保护镜头前的人。</p>
+        <p><strong>为什么读：</strong> 这篇短报道用一副眼镜说明了可穿戴设备的便利与旁人隐私之间的冲突。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>智慧眼镜 (zhìhuì yǎnjìng)</strong> — 集成电子功能的眼镜，有些型号能拍摄或借助人工智能识别周围事物。</li>
+          <li><strong>临时裁定 (línshí cáidìng)</strong> — 法院在案件尚未最终解决时作出的决定，可以要求当事人立即采取或停止某项行动。</li>
+          <li><strong>一般数据保护条例 (yìbān shùjù bǎohù tiáolì)</strong> — 简称 GDPR，规定个人数据如何收集、使用和保护的欧盟法规。</li>
+        </ul>
+      </article>
+
+      <p class="note" lang="de"><strong>Deutsch:</strong> Heute wurde kein Artikel ausgewählt.</p>
+    </section>
+  </main>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-26-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

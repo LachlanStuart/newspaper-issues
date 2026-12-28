@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f8f6f0; color: #24231f; }
+    body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1.05rem/1.65 Georgia, serif; }
+    header { border-bottom: 3px double #756c5b; padding-bottom: 1rem; text-align: center; }
+    h1 { font-size: clamp(3rem, 11vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.45rem; border-bottom: 1px solid #c9c1b2; padding-bottom: .35rem; margin: 2.2rem 0 1rem; }
+    h3 { font-size: 1.18rem; line-height: 1.4; margin: 0 0 .4rem; }
+    p { margin: .4rem 0 .65rem; }
+    article + article { border-top: 1px solid #ddd6c9; margin-top: 1.25rem; padding-top: 1.25rem; }
+    a { color: #1b5367; text-underline-offset: .15em; }
+    .meta { color: #5e574c; font: .9rem/1.5 system-ui, sans-serif; }
+    #language-practice { border-top: 3px double #756c5b; margin-top: 2.8rem; }
+    #language-practice h2 { margin-top: 1rem; }
+    ul { margin-top: .35rem; padding-inline-start: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p class="meta"><time datetime="2026-12-28">Monday, December 28, 2026</time></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI research</h2>
+
+      <article>
+        <h3>Hand-coded classifier reportedly beats AlexNet on ImageNet</h3>
+        <p>@Trinkle23897 reports that a heuristic classifier outperformed AlexNet by 10 percentage points on ImageNet without using neural networks or gradient descent.</p>
+        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137312516304949574">Read the post on X</a></p>
+      </article>
+
+      <article>
+        <h3>154-byte classifier reports 95% accuracy on MNIST</h3>
+        <p>Miles Cranmer reports 95% accuracy on the handwritten-digit benchmark with a NumPy classifier whose code and weights together occupy 154 bytes.</p>
+        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137286980094570601">Read the post on X</a></p>
+      </article>
+
+      <article>
+        <h3>LastKV cache savings depend on which layers retain full histories</h3>
+        <p>You Jiacheng says a post-training version of LastKV was tested on Inkling 2 Mini, Qwen4 and Muse Glimmer 1.5 without a drop on the reported benchmark. He argues that the savings depend on how many attention layers retain all keys and values, including sparse attention layers, and that shared caches should count only once. How LastKV would combine with an existing 2× compression scheme remains open.</p>
+        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137138167694447046">Read the post on X</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="tools">
+      <h2 id="tools">Software and tools</h2>
+
+      <article>
+        <h3>FTLC compiles a PhysX subset in 0.43 seconds</h3>
+        <p>You Jiacheng reports that FTLC compiled a subset of PhysX at <code>-O3</code> in 0.43 seconds, 25× faster than Clang with full link-time optimization, while producing bitwise-identical simulation trajectories. He says AVX performance still needs improvement.</p>
+        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137192298727571708">Read the post on X</a> · <a href="https://t.co/XQnTW52vuq">Linked resource</a></p>
+      </article>
+
+      <article>
+        <h3>Codex code mode can filter shell output, but often passes it through</h3>
+        <p>You Jiacheng describes a JavaScript tool runtime that does not persist between calls: the model saves function definitions to a key–value store and reloads them as needed. Code mode can filter shell output before it reaches the context window, but he says the model usually passes it through in full.</p>
+        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137251641745350890">Read the post on X</a> · <a href="https://t.co/wd1TzONPT5">Programmatic tool-calling resource</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="health">
+      <h2 id="health">Bioinformatics and health data</h2>
+
+      <article>
+        <h3>114-byte model reports 0.81 F1 for protein membrane-crossing prediction</h3>
+        <p>@yibo_02 reports an F1 score of 0.81 for a model that predicts where proteins cross cell membranes and fits in 114 bytes, including weights.</p>
+        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137428385202868668">Read the post on X</a></p>
+      </article>
+
+      <article>
+        <h3>DNALinux collects test files for 106 bioinformatics formats</h3>
+        <p>The <code>biosamples</code> collection gives developers real files for testing whether their parsers handle format variants. It includes different FASTQ quality encodings, BAM files with BAI or CSI indexes, and VCF files with different BGZF compression and indexing combinations.</p>
+        <p class="meta"><a href="https://x.com/razoralign/status/2137330261641834687">Read the post on X</a></p>
+      </article>
+
+      <article>
+        <h3>OpenMed tests secure aggregation on 8,000 public ICU stays</h3>
+        <p>OpenMed reports that its demo counted 1,153 deaths across four units in PhysioNet 2012 without exposing individual unit counts in the run. The total was correct in 2,000 additional rounds. The system still returned a sum when one unit dropped out and refused when two did.</p>
+        <p>OpenMed notes that repeated queries can compromise unit-level privacy. The experimental implementation is intended for federated model updates, where it also adds noise, and has not undergone outside review.</p>
+        <p class="meta"><a href="https://x.com/OpenMed_AI/status/2137179190579581260">Read the post on X</a> · <a href="https://t.co/gz2Yh4BIfs">Release notes</a></p>
+      </article>
+    </section>
+
+    <section id="language-practice" aria-labelledby="practice">
+      <h2 id="practice">Language practice</h2>
+
+      <article lang="de">
+        <h3>Deutsch — Mehr als Döner: 65 Jahre türkische Esskultur in Deutschland</h3>
+        <p class="meta">Deutsche Welle · <time datetime="2026-12-27">27. Dezember 2026</time> · <a href="https://www.dw.com/de/mehr-als-d%C3%B6ner-65-jahre-t%C3%BCrkische-esskultur-in-deutschland/a-80119342">Zum Artikel</a></p>
+        <p>65 Jahre nach dem deutsch-türkischen Anwerbeabkommen schaut die Deutsche Welle darauf, wie Einwanderung den Speisealltag in Deutschland verändert hat. Der Döner ist das bekannteste Beispiel, wird aber hierzulande oft anders serviert als in der Türkei: mit mehr Salat und einer Auswahl an Soßen. Auch abseits der Imbisse ist der Einfluss sichtbar, etwa wenn Ayran im Kühlregal steht und Börek in der Backstation liegt.</p>
+        <p>Die Kochkursleiterin Orkide Tancgil erzählt, wie viel Vielfalt hinter vertrauten Gerichten steckt. Börek etwa hat je nach Region ganz unterschiedliche Formen und Füllungen. Und manchmal führt der Weg zur türkischen Küche über die Kita: Eltern kommen laut Tancgil in ihre Kurse, weil ihre Kinder dort Pilaw kennengelernt haben und ihn auch zu Hause essen möchten.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel zeigt an vertrauten Gerichten, wie Einwanderung den deutschen Alltag verändert hat und was dabei noch zu entdecken ist.</p>
+      </article>
+
+      <article lang="fr">
+        <h3>Français — Un colorant tiré d’insectes identifié dans un manuscrit islandais</h3>
+        <p class="meta">ActuaLitté · <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://actualitte.com/article/136103/bibliophilie/un-colorant-tire-d-insectes-identifie-dans-un-manuscrit-islandais">Lire l’article</a></p>
+        <p>Dans un manuscrit islandais du XIVe siècle conservé à Reykjavík, des chercheurs ont identifié un colorant provenant d’un insecte originaire d’Inde, <em>Kerria lacca</em>. Une première analyse de la lumière réfléchie par la peinture avait mis l’équipe sur cette piste. Pour la confirmer, les chercheurs ont recherché les composés caractéristiques du colorant dans un échantillon de seulement 0,2 microgramme.</p>
+        <p>Le volume rassemble des traductions de textes de l’Ancien Testament et des commentaires théologiques. Certaines de ses grandes initiales abritent des scènes bibliques, que l’on peut observer dans la version numérisée signalée par l’article. Le résultat montre qu’un atelier islandais pouvait se procurer une matière venue de très loin, mais il ne permet de connaître ni son itinéraire ni les intermédiaires qui l’ont acheminée.</p>
+        <p><strong>Pourquoi lire :</strong> Un exemple concret de ce que la chimie peut révéler sur la circulation des matériaux au Moyen Âge, et de ce qu’elle laisse encore aux historiens.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>Enluminure</strong> — décor peint à la main dans un manuscrit, comme une lettrine ornée ou une scène figurée.</li>
+          <li><strong>Spectrophotométrie de réflectance</strong> — technique qui caractérise un matériau en mesurant la lumière qu’il réfléchit à différentes longueurs d’onde.</li>
+          <li><strong>Acides laccaïques</strong> — composés chimiques dont la présence permet de reconnaître le colorant issu de l’insecte <em>Kerria lacca</em>.</li>
+        </ul>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — 注目の“誰もいなくなった東京”探索ゲーム『Tokyo Stories』ついに2027年発売へ。無期限延期から「再始動」経て、いよいよ出る</h3>
+        <p class="meta">AUTOMATON · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://automaton-media.com/articles/newsjp/20261228-487427/">記事を読む</a></p>
+        <p>ドリコムが開発する探索ゲーム『Tokyo Stories』は、PC向けに2027年中の発売を目指している。当初は2023年に発売する予定だったが、時期を決めずに延期された。その後、ハピネットが販売を担い、CharacterBankが開発に協力する体制となり、12月25日の開発日誌で新たな発売目標が明かされた。</p>
+        <p>主人公のスズは、姿を消した親友のユノを探して、迷路のように変わり果てた東京を歩く。街で得た断片的な手がかりをつなぎ、親友の失踪と街の謎に迫っていく。ネオンや街灯が照らす夜の東京は、3Dで作られていながら、昔のゲームを思わせるピクセルアート風に描かれている。</p>
+        <p><strong>読む理由：</strong> 掲載画像で無人の東京をどう表現しているかを確かめながら、発売延期から開発が再始動するまでの経緯も追える。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>パブリッシャー（ぱぶりっしゃー）</strong> — ゲームの販売や宣伝などを担う会社。</li>
+          <li><strong>ピクセルアート（ぴくせるあーと）</strong> — 画素の一つひとつが見えるように描く表現で、ドット絵とも呼ばれる。</li>
+          <li><strong>試遊展示（しゆうてんじ）</strong> — イベントなどで、来場者がゲームを実際に遊べるようにする展示。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 《涩谷争锋物语》累计众筹超1.4亿日元，刷新日本原创游戏众筹纪录</h3>
+        <p class="meta">机核 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.gcores.com/articles/224031">原文</a></p>
+        <p>真人冒险游戏《涩谷争锋物语》的第四轮众筹已筹得逾1000万日元，四轮合计超过1.4亿日元。总导演石井二郎表示，这刷新了日本单款原创游戏的众筹纪录。游戏计划于2027年2月开拍，本轮资金将用于拍摄、配乐制作和录音。出资者可选择的回报包括签名剧本，甚至有机会参与游戏配乐的合唱。</p>
+        <p>曾执导《428：被封锁的涩谷》的石井二郎这次把舞台再次放在涩谷。玩家需要在五位主角之间切换视角：一个角色做出的决定，可能会改变另一位主角的命运。</p>
+        <p><strong>为什么读：</strong> 这篇短讯既讲清了真人游戏如何在开拍前筹资，也用一个具体例子说明了多视角叙事怎样变成玩法。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>众筹 (zhòngchóu)</strong> — 向许多支持者募集资金，以推进某个项目。</li>
+          <li><strong>群像 (qúnxiàng)</strong> — 不只围绕单一主角，而是同时刻画多名重要角色的叙事方式。</li>
+          <li><strong>切换视角 (qiēhuàn shìjiǎo)</strong> — 改从另一个角色的角度看待事件；在这款游戏里，切换后还可以替该角色做决定。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2026-12-28-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

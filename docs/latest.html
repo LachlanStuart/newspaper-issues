@@ -5,19 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f8f6f0; color: #24231f; }
-    body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1.05rem/1.65 Georgia, serif; }
-    header { border-bottom: 3px double #756c5b; padding-bottom: 1rem; text-align: center; }
-    h1 { font-size: clamp(3rem, 11vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
-    h2 { font-size: 1.45rem; border-bottom: 1px solid #c9c1b2; padding-bottom: .35rem; margin: 2.2rem 0 1rem; }
-    h3 { font-size: 1.18rem; line-height: 1.4; margin: 0 0 .4rem; }
-    p { margin: .4rem 0 .65rem; }
-    article + article { border-top: 1px solid #ddd6c9; margin-top: 1.25rem; padding-top: 1.25rem; }
-    a { color: #1b5367; text-underline-offset: .15em; }
-    .meta { color: #5e574c; font: .9rem/1.5 system-ui, sans-serif; }
-    #language-practice { border-top: 3px double #756c5b; margin-top: 2.8rem; }
-    #language-practice h2 { margin-top: 1rem; }
-    ul { margin-top: .35rem; padding-inline-start: 1.5rem; }
+    :root { color-scheme: light; background: #f9f7f1; color: #242621; }
+    body { max-width: 72rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    header { border-block: 4px double #383d35; text-align: center; padding: .8rem 0 1rem; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
+    h2 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 .4rem; }
+    h3 { font-size: 1.19rem; line-height: 1.35; margin: 0 0 .35rem; }
+    p { margin: .35rem 0 .75rem; }
+    a { color: #20554e; text-underline-offset: .15em; }
+    .date, .meta, footer { font-family: system-ui, sans-serif; font-size: .88rem; color: #51594f; }
+    .date { margin: .4rem 0 0; }
+    .desk { margin-top: 2rem; }
+    .desk > h2 { padding-bottom: .45rem; border-bottom: 1px solid #aeb3a6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 1.65rem; }
+    article { padding: .85rem 0; border-bottom: 1px solid #dcded3; }
+    article p:last-child { margin-bottom: 0; }
+    .practice { margin-top: 2.5rem; border-top: 4px double #383d35; padding-top: 1rem; }
+    .practice article { max-width: 51rem; }
+    .practice ul { margin: .3rem 0 .5rem; padding-inline-start: 1.5rem; }
+    .practice li + li { margin-top: .25rem; }
+    footer { margin-top: 1.25rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -40,128 +47,148 @@
 <body>
   <header>
     <h1>News</h1>
-    <p class="meta"><time datetime="2026-12-28">Monday, December 28, 2026</time></p>
+    <p class="date"><time datetime="2026-12-29">December 29, 2026</time></p>
   </header>
 
   <main>
-    <section aria-labelledby="ai">
-      <h2 id="ai">AI research</h2>
-
-      <article>
-        <h3>Hand-coded classifier reportedly beats AlexNet on ImageNet</h3>
-        <p>@Trinkle23897 reports that a heuristic classifier outperformed AlexNet by 10 percentage points on ImageNet without using neural networks or gradient descent.</p>
-        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137312516304949574">Read the post on X</a></p>
-      </article>
-
-      <article>
-        <h3>154-byte classifier reports 95% accuracy on MNIST</h3>
-        <p>Miles Cranmer reports 95% accuracy on the handwritten-digit benchmark with a NumPy classifier whose code and weights together occupy 154 bytes.</p>
-        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137286980094570601">Read the post on X</a></p>
-      </article>
-
-      <article>
-        <h3>LastKV cache savings depend on which layers retain full histories</h3>
-        <p>You Jiacheng says a post-training version of LastKV was tested on Inkling 2 Mini, Qwen4 and Muse Glimmer 1.5 without a drop on the reported benchmark. He argues that the savings depend on how many attention layers retain all keys and values, including sparse attention layers, and that shared caches should count only once. How LastKV would combine with an existing 2× compression scheme remains open.</p>
-        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137138167694447046">Read the post on X</a></p>
-      </article>
+    <section class="desk" aria-labelledby="ai">
+      <h2 id="ai">AI models &amp; evaluation</h2>
+      <div class="grid">
+        <article>
+          <h3>DoSA++ speeds up sparse-attention indexing at one million tokens</h3>
+          <p>The AI Timeline reports that DoSA++ made indexing 14.17–17.50× faster without retraining. The method screens each key with one dot product and shares candidate keys across four neighboring queries.</p>
+          <p class="meta"><a href="https://x.com/TheAITimeline/status/2137453373741990231">The AI Timeline</a> · <a href="https://t.co/uWQaSDp1ze">Linked resource</a></p>
+        </article>
+        <article>
+          <h3>Grouped-query attention remains common in open-weight models</h3>
+          <p>Sebastian Raschka’s survey finds that grouped-query attention still dominates among smaller models and remains common at the frontier. Multi-head latent attention is gaining ground among the largest models, while recurrent hybrids are more common among smaller ones. In a separate tally, Raschka counts 102 open-weight language model releases in 2026.</p>
+          <p class="meta"><a href="https://x.com/rasbt/status/2137562319932498005">Architecture survey</a> · <a href="https://x.com/rasbt/status/2137203059608416596">Release tally</a></p>
+        </article>
+        <article>
+          <h3>OpenMed’s extractor picks up drug names but misses classes</h3>
+          <p>Across 200 published case reports, OpenMed says its extractors recovered 86% of expert-marked disease mentions and 70% of drug mentions. The drug model consistently found prednisone and cisplatin but missed every occurrence of “antibiotics,” “diuretics,” and “chemotherapy.”</p>
+          <p class="meta"><a href="https://x.com/OpenMed_AI/status/2137654830545965227">OpenMed</a> · <a href="https://t.co/2s9XBonV19">Drug model</a></p>
+        </article>
+        <article>
+          <h3>How checkpoint selection gave some ImageNet results an edge</h3>
+          <p>Lucas Beyer recalls that his team picked checkpoints on a split held out from the training data and reserved <code>imagenet_val</code> for testing. He says some competing papers picked the checkpoint that scored best on <code>imagenet_val</code> itself, giving them an advantage in the rankings.</p>
+          <p class="meta"><a href="https://x.com/giffmana/status/2137478893355368956">Lucas Beyer</a></p>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="tools">
-      <h2 id="tools">Software and tools</h2>
-
-      <article>
-        <h3>FTLC compiles a PhysX subset in 0.43 seconds</h3>
-        <p>You Jiacheng reports that FTLC compiled a subset of PhysX at <code>-O3</code> in 0.43 seconds, 25× faster than Clang with full link-time optimization, while producing bitwise-identical simulation trajectories. He says AVX performance still needs improvement.</p>
-        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137192298727571708">Read the post on X</a> · <a href="https://t.co/XQnTW52vuq">Linked resource</a></p>
-      </article>
-
-      <article>
-        <h3>Codex code mode can filter shell output, but often passes it through</h3>
-        <p>You Jiacheng describes a JavaScript tool runtime that does not persist between calls: the model saves function definitions to a key–value store and reloads them as needed. Code mode can filter shell output before it reaches the context window, but he says the model usually passes it through in full.</p>
-        <p class="meta"><a href="https://x.com/YouJiacheng/status/2137251641745350890">Read the post on X</a> · <a href="https://t.co/wd1TzONPT5">Programmatic tool-calling resource</a></p>
-      </article>
+    <section class="desk" aria-labelledby="robotics">
+      <h2 id="robotics">Robotics &amp; simulation</h2>
+      <div class="grid">
+        <article>
+          <h3>OmniReset run reaches 94% in 79 seconds</h3>
+          <p>You Jiacheng reports reaching 94% in 79 seconds, down from 137 seconds in an earlier run. The faster run omitted scripted-demonstrator start states and SGS; You says SGS helped in some trials and hurt in others.</p>
+          <p class="meta"><a href="https://x.com/YouJiacheng/status/2137530740233687057">You Jiacheng</a></p>
+        </article>
+        <article>
+          <h3>Repeated simulator setup makes evaluation six times slower than training</h3>
+          <p>In another run reported by You Jiacheng, training took 50 seconds and evaluation took 300. The evaluation harness started a fresh process for every trial, reinitializing both the environment and Warp each time.</p>
+          <p class="meta"><a href="https://x.com/YouJiacheng/status/2137638968325996568">You Jiacheng</a></p>
+        </article>
+        <article>
+          <h3>A 282-byte controller walks a 3D biped from flat ground to ice</h3>
+          <p>In a demo shared by Songlin Yang, a closed-loop controller walked a simulated biped across three terrain segments in one continuous run. The reported friction coefficients ranged from 1.00 on flat ground to 0.16 on ice.</p>
+          <p class="meta"><a href="https://x.com/SonglinYang4/status/2137665506861867161">Demo shared by Songlin Yang</a></p>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="health">
-      <h2 id="health">Bioinformatics and health data</h2>
-
-      <article>
-        <h3>114-byte model reports 0.81 F1 for protein membrane-crossing prediction</h3>
-        <p>@yibo_02 reports an F1 score of 0.81 for a model that predicts where proteins cross cell membranes and fits in 114 bytes, including weights.</p>
-        <p class="meta"><a href="https://x.com/SonglinYang4/status/2137428385202868668">Read the post on X</a></p>
-      </article>
-
-      <article>
-        <h3>DNALinux collects test files for 106 bioinformatics formats</h3>
-        <p>The <code>biosamples</code> collection gives developers real files for testing whether their parsers handle format variants. It includes different FASTQ quality encodings, BAM files with BAI or CSI indexes, and VCF files with different BGZF compression and indexing combinations.</p>
-        <p class="meta"><a href="https://x.com/razoralign/status/2137330261641834687">Read the post on X</a></p>
-      </article>
-
-      <article>
-        <h3>OpenMed tests secure aggregation on 8,000 public ICU stays</h3>
-        <p>OpenMed reports that its demo counted 1,153 deaths across four units in PhysioNet 2012 without exposing individual unit counts in the run. The total was correct in 2,000 additional rounds. The system still returned a sum when one unit dropped out and refused when two did.</p>
-        <p>OpenMed notes that repeated queries can compromise unit-level privacy. The experimental implementation is intended for federated model updates, where it also adds noise, and has not undergone outside review.</p>
-        <p class="meta"><a href="https://x.com/OpenMed_AI/status/2137179190579581260">Read the post on X</a> · <a href="https://t.co/gz2Yh4BIfs">Release notes</a></p>
-      </article>
+    <section class="desk" aria-labelledby="biology">
+      <h2 id="biology">Biology &amp; scientific computing</h2>
+      <div class="grid">
+        <article>
+          <h3>Simple baselines challenge claims that models learn biological interactions</h3>
+          <p>The <cite>Additive Illusion</cite> study reports that removing predicted interactions cut errors by about 25–45% on rank-normalized scales for held-out oncology drug pairs. In Perturb-seq, adding up single-gene effects could beat learned interactions. Scaling ESM-2 improved predictions of additive effects but not of epistasis in the reported tests.</p>
+          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137527629934637322">Biology AI Daily</a></p>
+        </article>
+        <article>
+          <h3>Model weights offer clues to which species groups appeared in training</h3>
+          <p>Agents grouped models by training clade using unlabeled references but struggled to name the groups. With one labeled reference per clade, reported accuracy rose to 92–100%. Simple statistical scripts matched the agents, which sometimes forced a match when they encountered an unseen clade.</p>
+          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137527561605521710">Biology AI Daily</a></p>
+        </article>
+        <article>
+          <h3>SpliceVI models expression and splicing in the same cells</h3>
+          <p>SpliceVI jointly models gene expression and alternative splicing at single-cell resolution. It aims to recover splicing signals that are hard to estimate from sparse measurements and that gene-level counts can miss.</p>
+          <p class="meta"><a href="https://x.com/razoralign/status/2137577788496585115">Research post</a></p>
+        </article>
+        <article>
+          <h3>Study links abnormal BORIS activation to gene regulation in ovarian cancer</h3>
+          <p>The study reports that abnormal activation of BORIS weakens CTCF-mediated chromatin regulation, changing which genes are expressed in ovarian cancer.</p>
+          <p class="meta"><a href="https://x.com/razoralign/status/2137577764211597323">Research post</a></p>
+        </article>
+        <article>
+          <h3>HyDeNovo raises protein-interface scores, with mixed small-molecule results</h3>
+          <p>HyDeNovo designs protein sequences and all-atom structures together. Its computational interface pass rates were 32.0% and 29.2% on two evaluations, versus 19.3% and 16.9% for RFD4-Proteina High. Small-molecule scores improved under the looser criterion but not the stricter one. The scores do not establish experimental binding.</p>
+          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137528331520123011">Biology AI Daily</a></p>
+        </article>
+        <article>
+          <h3>Preprint introduces a full-length transcript assembler</h3>
+          <p>The method assembles full-length transcripts from long-read sequencing data, a step in identifying and comparing RNA isoforms.</p>
+          <p class="meta"><a href="https://x.com/anshulkundaje/status/2137727006796403086">Preprint announcement</a></p>
+        </article>
+        <article>
+          <h3>openmm-opt reports a 2.5–3.5× molecular dynamics speedup</h3>
+          <p>The openmm-opt announcement reports running OpenMM molecular dynamics simulations 2.5–3.5× faster.</p>
+          <p class="meta"><a href="https://x.com/sokrypton/status/2137587541184311317">openmm-opt announcement</a></p>
+        </article>
+      </div>
     </section>
 
-    <section id="language-practice" aria-labelledby="practice">
+    <section class="practice" aria-labelledby="practice">
       <h2 id="practice">Language practice</h2>
-
-      <article lang="de">
-        <h3>Deutsch — Mehr als Döner: 65 Jahre türkische Esskultur in Deutschland</h3>
-        <p class="meta">Deutsche Welle · <time datetime="2026-12-27">27. Dezember 2026</time> · <a href="https://www.dw.com/de/mehr-als-d%C3%B6ner-65-jahre-t%C3%BCrkische-esskultur-in-deutschland/a-80119342">Zum Artikel</a></p>
-        <p>65 Jahre nach dem deutsch-türkischen Anwerbeabkommen schaut die Deutsche Welle darauf, wie Einwanderung den Speisealltag in Deutschland verändert hat. Der Döner ist das bekannteste Beispiel, wird aber hierzulande oft anders serviert als in der Türkei: mit mehr Salat und einer Auswahl an Soßen. Auch abseits der Imbisse ist der Einfluss sichtbar, etwa wenn Ayran im Kühlregal steht und Börek in der Backstation liegt.</p>
-        <p>Die Kochkursleiterin Orkide Tancgil erzählt, wie viel Vielfalt hinter vertrauten Gerichten steckt. Börek etwa hat je nach Region ganz unterschiedliche Formen und Füllungen. Und manchmal führt der Weg zur türkischen Küche über die Kita: Eltern kommen laut Tancgil in ihre Kurse, weil ihre Kinder dort Pilaw kennengelernt haben und ihn auch zu Hause essen möchten.</p>
-        <p><strong>Warum lesen:</strong> Der Artikel zeigt an vertrauten Gerichten, wie Einwanderung den deutschen Alltag verändert hat und was dabei noch zu entdecken ist.</p>
-      </article>
-
       <article lang="fr">
-        <h3>Français — Un colorant tiré d’insectes identifié dans un manuscrit islandais</h3>
-        <p class="meta">ActuaLitté · <time datetime="2026-12-26">26 décembre 2026</time> · <a href="https://actualitte.com/article/136103/bibliophilie/un-colorant-tire-d-insectes-identifie-dans-un-manuscrit-islandais">Lire l’article</a></p>
-        <p>Dans un manuscrit islandais du XIVe siècle conservé à Reykjavík, des chercheurs ont identifié un colorant provenant d’un insecte originaire d’Inde, <em>Kerria lacca</em>. Une première analyse de la lumière réfléchie par la peinture avait mis l’équipe sur cette piste. Pour la confirmer, les chercheurs ont recherché les composés caractéristiques du colorant dans un échantillon de seulement 0,2 microgramme.</p>
-        <p>Le volume rassemble des traductions de textes de l’Ancien Testament et des commentaires théologiques. Certaines de ses grandes initiales abritent des scènes bibliques, que l’on peut observer dans la version numérisée signalée par l’article. Le résultat montre qu’un atelier islandais pouvait se procurer une matière venue de très loin, mais il ne permet de connaître ni son itinéraire ni les intermédiaires qui l’ont acheminée.</p>
-        <p><strong>Pourquoi lire :</strong> Un exemple concret de ce que la chimie peut révéler sur la circulation des matériaux au Moyen Âge, et de ce qu’elle laisse encore aux historiens.</p>
+        <h3>Français — Racisme en France: de Marseille à Trappes, la marche contre les discriminations prend fin</h3>
+        <p class="meta">RFI · <time datetime="2026-12-27">27 décembre 2026</time> · <a href="https://www.rfi.fr/fr/france/20261227-racisme-en-france-de-marseille-%C3%A0-trappes-la-marche-contre-les-discriminations-prend-fin">Lire l’article</a></p>
+        <p>Partis de Marseille le 23 novembre, les marcheurs ont parcouru plus de 800 kilomètres en douze étapes avant d’arriver à Trappes, dans les Yvelines, le 27 décembre. La marche rendait hommage à Pengo Bossio Wangi, tué le 23 octobre dans un attentat raciste, ainsi qu’aux autres victimes de l’attaque. Abdelilah Eddarraz, à l’origine de l’initiative, raconte à la fois la fatigue du trajet et la solidarité rencontrée en chemin.</p>
+        <p>RFI donne aussi la parole à Bania Medjar, qui avait déjà participé à la marche pour l’égalité de 1983. Elle estime que les divisions de la société française rendent aujourd’hui le travail de sensibilisation plus difficile. Son témoignage relie l’hommage de Trappes à une histoire plus longue de mobilisations contre le racisme.</p>
+        <p><strong>Pourquoi lire :</strong> Le témoignage d’une participante aux deux marches permet de comprendre comment la mobilisation actuelle s’inscrit dans l’héritage de 1983.</p>
         <p><strong>Vocabulaire utile</strong></p>
         <ul>
-          <li><strong>Enluminure</strong> — décor peint à la main dans un manuscrit, comme une lettrine ornée ou une scène figurée.</li>
-          <li><strong>Spectrophotométrie de réflectance</strong> — technique qui caractérise un matériau en mesurant la lumière qu’il réfléchit à différentes longueurs d’onde.</li>
-          <li><strong>Acides laccaïques</strong> — composés chimiques dont la présence permet de reconnaître le colorant issu de l’insecte <em>Kerria lacca</em>.</li>
+          <li><strong>le vivre-ensemble</strong> — la coexistence et les relations entre des personnes d’origines ou de convictions différentes au sein d’une même société.</li>
+          <li><strong>une société fracturée</strong> — une société traversée par des divisions profondes qui rendent le dialogue difficile.</li>
+          <li><strong>faire de la pédagogie</strong> — expliquer patiemment un sujet pour le rendre compréhensible et, ici, faire évoluer les attitudes.</li>
         </ul>
       </article>
-
       <article lang="ja">
-        <h3>日本語 — 注目の“誰もいなくなった東京”探索ゲーム『Tokyo Stories』ついに2027年発売へ。無期限延期から「再始動」経て、いよいよ出る</h3>
-        <p class="meta">AUTOMATON · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://automaton-media.com/articles/newsjp/20261228-487427/">記事を読む</a></p>
-        <p>ドリコムが開発する探索ゲーム『Tokyo Stories』は、PC向けに2027年中の発売を目指している。当初は2023年に発売する予定だったが、時期を決めずに延期された。その後、ハピネットが販売を担い、CharacterBankが開発に協力する体制となり、12月25日の開発日誌で新たな発売目標が明かされた。</p>
-        <p>主人公のスズは、姿を消した親友のユノを探して、迷路のように変わり果てた東京を歩く。街で得た断片的な手がかりをつなぎ、親友の失踪と街の謎に迫っていく。ネオンや街灯が照らす夜の東京は、3Dで作られていながら、昔のゲームを思わせるピクセルアート風に描かれている。</p>
-        <p><strong>読む理由：</strong> 掲載画像で無人の東京をどう表現しているかを確かめながら、発売延期から開発が再始動するまでの経緯も追える。</p>
+        <h3>日本語 — 海南の家庭用品76社、AIで新分野へ 国のクラスター計画承認 ペット・介護用品に挑む</h3>
+        <p class="meta">ITmedia NEWS（産経新聞配信） · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.itmedia.co.jp/news/article/2612/28/2000004457">記事を読む</a></p>
+        <p>和歌山県海南市は、たわしやブラシ、スポンジなどの産地だ。国が承認した県の計画では、海南市周辺の家庭用品メーカーなど76社を対象に、AIで生産工程の効率化を進める。各社が培ってきたプラスチックの成形技術は、ペット用品や介護用品への参入にも生かす方針だ。</p>
+        <p>もう一つの柱は、デジタル技術を使ってものづくりの技能を次の世代に伝えることだ。県は2036年までに、官民から約20億円の投資を呼び込み、技能を担う人材を約500人育てることを目指す。</p>
+        <p><strong>読む理由：</strong> たわしやブラシの産地が、今ある技術を生かしながら新しい市場を開こうとする具体例が読める。</p>
         <p><strong>語彙メモ</strong></p>
         <ul>
-          <li><strong>パブリッシャー（ぱぶりっしゃー）</strong> — ゲームの販売や宣伝などを担う会社。</li>
-          <li><strong>ピクセルアート（ぴくせるあーと）</strong> — 画素の一つひとつが見えるように描く表現で、ドット絵とも呼ばれる。</li>
-          <li><strong>試遊展示（しゆうてんじ）</strong> — イベントなどで、来場者がゲームを実際に遊べるようにする展示。</li>
+          <li><strong>産業集積（さんぎょうしゅうせき）</strong> — 関連する企業や工場などが、特定の地域に集まっていること。</li>
+          <li><strong>成形（せいけい）</strong> — プラスチックなどの材料を、型などを使って目的の形に加工すること。</li>
+          <li><strong>技能伝承（ぎのうでんしょう）</strong> — 作業の手順や、経験で身につけたこつを次の世代に伝えること。</li>
         </ul>
       </article>
-
       <article lang="zh-Hans">
-        <h3>中文 — 《涩谷争锋物语》累计众筹超1.4亿日元，刷新日本原创游戏众筹纪录</h3>
-        <p class="meta">机核 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.gcores.com/articles/224031">原文</a></p>
-        <p>真人冒险游戏《涩谷争锋物语》的第四轮众筹已筹得逾1000万日元，四轮合计超过1.4亿日元。总导演石井二郎表示，这刷新了日本单款原创游戏的众筹纪录。游戏计划于2027年2月开拍，本轮资金将用于拍摄、配乐制作和录音。出资者可选择的回报包括签名剧本，甚至有机会参与游戏配乐的合唱。</p>
-        <p>曾执导《428：被封锁的涩谷》的石井二郎这次把舞台再次放在涩谷。玩家需要在五位主角之间切换视角：一个角色做出的决定，可能会改变另一位主角的命运。</p>
-        <p><strong>为什么读：</strong> 这篇短讯既讲清了真人游戏如何在开拍前筹资，也用一个具体例子说明了多视角叙事怎样变成玩法。</p>
+        <h3>中文 — 国际变局牵动内政 新加坡谋外交自主迎区域重任</h3>
+        <p class="meta">联合早报 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261228-10176031">原文</a></p>
+        <p>美国收紧先进晶片出口管制、拟提高对新加坡商品的关税，印尼林火带来的烟霾也再次困扰居民。《联合早报》用这些事例回顾新加坡一年来面对的外交难题：政府一边向国人解释为何不能为降低关税而放弃自主制定贸易政策的权利，一边通过协商争取更有利的条件；应对烟霾时，则既加强对肇事企业的追责，也寻求印尼合作。</p>
+        <p>受访学者指出，在中美科技竞争下，单说“不选边站”并不足以说明新加坡想通过外交达成什么。报道以柔新经济特区和新加坡与加拿大建立的经济伙伴关系框架为例，说明拓展合作如何分散风险。新加坡将在2027年担任亚细安轮值主席国，届时除了推进经贸合作，还得面对如何协调各国在南中国海争端和缅甸危机上的分歧。</p>
+        <p><strong>为什么读：</strong> 文章把关税、烟霾和区域合作放在一起，让读者看见小国争取外交自主时要做哪些具体取舍。</p>
         <p><strong>词汇笔记</strong></p>
         <ul>
-          <li><strong>众筹 (zhòngchóu)</strong> — 向许多支持者募集资金，以推进某个项目。</li>
-          <li><strong>群像 (qúnxiàng)</strong> — 不只围绕单一主角，而是同时刻画多名重要角色的叙事方式。</li>
-          <li><strong>切换视角 (qiēhuàn shìjiǎo)</strong> — 改从另一个角色的角度看待事件；在这款游戏里，切换后还可以替该角色做决定。</li>
+          <li><strong>出口管制 (chūkǒu guǎnzhì)</strong> — 政府通过许可证或禁令等手段，限制特定货物或技术向境外转移。</li>
+          <li><strong>跨境烟霾 (kuàjìng yānmái)</strong> — 林火等产生的烟雾和颗粒物随风越过国界，影响邻国的空气质量。</li>
+          <li><strong>轮值主席国 (lúnzhí zhǔxíguó)</strong> — 按轮换安排，在一定任期内主持国际组织会议、协调议程的成员国。</li>
         </ul>
       </article>
     </section>
   </main>
+
+  <footer>
+    <p lang="de">Deutsch — heute kein Lesetext.</p>
+  </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-28-1";
+  const key = 'newspaper:read:' + "2026-12-29-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

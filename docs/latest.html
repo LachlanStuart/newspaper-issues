@@ -5,26 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f9f7f1; color: #242621; }
-    body { max-width: 72rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
-    header { border-block: 4px double #383d35; text-align: center; padding: .8rem 0 1rem; }
-    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
-    h2 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 .4rem; }
-    h3 { font-size: 1.19rem; line-height: 1.35; margin: 0 0 .35rem; }
-    p { margin: .35rem 0 .75rem; }
-    a { color: #20554e; text-underline-offset: .15em; }
-    .date, .meta, footer { font-family: system-ui, sans-serif; font-size: .88rem; color: #51594f; }
-    .date { margin: .4rem 0 0; }
-    .desk { margin-top: 2rem; }
-    .desk > h2 { padding-bottom: .45rem; border-bottom: 1px solid #aeb3a6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 1.65rem; }
-    article { padding: .85rem 0; border-bottom: 1px solid #dcded3; }
-    article p:last-child { margin-bottom: 0; }
-    .practice { margin-top: 2.5rem; border-top: 4px double #383d35; padding-top: 1rem; }
-    .practice article { max-width: 51rem; }
-    .practice ul { margin: .3rem 0 .5rem; padding-inline-start: 1.5rem; }
-    .practice li + li { margin-top: .25rem; }
-    footer { margin-top: 1.25rem; }
+    :root { color-scheme: light; background: #f7f5ef; color: #242520; }
+    body { max-width: 74rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1rem/1.6 system-ui, sans-serif; }
+    header { text-align: center; padding: .6rem 0 1.4rem; border-bottom: 4px double #55574e; }
+    h1, h2, h3 { font-family: Georgia, "Noto Serif", serif; line-height: 1.2; }
+    h1 { font-size: clamp(3rem, 9vw, 5rem); margin: 0 0 .4rem; }
+    h2 { font-size: 1.65rem; margin: 1.5rem 0 .8rem; }
+    h3 { font-size: 1.2rem; margin: 0 0 .45rem; }
+    p { margin: .45rem 0; }
+    a { color: #185965; text-underline-offset: .15em; }
+    .date, .byline, .links { font-size: .9rem; color: #53564d; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .75rem 2rem; }
+    article { border-top: 1px solid #cbc9be; padding: .9rem 0 .65rem; }
+    .language { border-top: 4px double #55574e; margin-top: 1.5rem; }
+    ul { margin: .35rem 0 .5rem; padding-inline-start: 1.4rem; }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -47,148 +41,144 @@
 <body>
   <header>
     <h1>News</h1>
-    <p class="date"><time datetime="2026-12-29">December 29, 2026</time></p>
+    <time class="date" datetime="2026-12-30">December 30, 2026</time>
   </header>
-
   <main>
-    <section class="desk" aria-labelledby="ai">
-      <h2 id="ai">AI models &amp; evaluation</h2>
+    <section aria-labelledby="medical-ai">
+      <h2 id="medical-ai">Medical AI</h2>
       <div class="grid">
         <article>
-          <h3>DoSA++ speeds up sparse-attention indexing at one million tokens</h3>
-          <p>The AI Timeline reports that DoSA++ made indexing 14.17–17.50× faster without retraining. The method screens each key with one dot product and shares candidate keys across four neighboring queries.</p>
-          <p class="meta"><a href="https://x.com/TheAITimeline/status/2137453373741990231">The AI Timeline</a> · <a href="https://t.co/uWQaSDp1ze">Linked resource</a></p>
+          <h3>Medical search fine-tuning hurts symptom-based retrieval</h3>
+          <p>OpenMed reports that its fine-tuned model ranked the correct page first for 2.6% of 953 symptom descriptions, down from 12% for the base model. The training questions named diseases explicitly. All 50 descriptions of malaria returned “Surviving Cancer” first, while naming malaria directly returned the right result.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2137903967057441117">OpenMed’s results</a> · <a href="https://t.co/6JdzNoG9jm">Model page</a></p>
         </article>
         <article>
-          <h3>Grouped-query attention remains common in open-weight models</h3>
-          <p>Sebastian Raschka’s survey finds that grouped-query attention still dominates among smaller models and remains common at the frontier. Multi-head latent attention is gaining ground among the largest models, while recurrent hybrids are more common among smaller ones. In a separate tally, Raschka counts 102 open-weight language model releases in 2026.</p>
-          <p class="meta"><a href="https://x.com/rasbt/status/2137562319932498005">Architecture survey</a> · <a href="https://x.com/rasbt/status/2137203059608416596">Release tally</a></p>
+          <h3>Telegram’s speech model struggles with medication names</h3>
+          <p>In 57 mock doctor visits, OpenMed found that Telegram’s 32 MB speech model never transcribed “paracetamol” correctly in 37 occurrences. Light prompting with an NHS medicines list raised correct drug-name transcriptions from 20 to 28 out of 234, but stronger prompting produced 31 mentions of “hydrocortisone” when nobody had said it.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2138017218831200484">OpenMed’s test</a> · <a href="https://x.com/OpenMed_AI/status/2138017219657531839">Follow-up</a></p>
         </article>
         <article>
-          <h3>OpenMed’s extractor picks up drug names but misses classes</h3>
-          <p>Across 200 published case reports, OpenMed says its extractors recovered 86% of expert-marked disease mentions and 70% of drug mentions. The drug model consistently found prednisone and cisplatin but missed every occurrence of “antibiotics,” “diuretics,” and “chemotherapy.”</p>
-          <p class="meta"><a href="https://x.com/OpenMed_AI/status/2137654830545965227">OpenMed</a> · <a href="https://t.co/2s9XBonV19">Drug model</a></p>
-        </article>
-        <article>
-          <h3>How checkpoint selection gave some ImageNet results an edge</h3>
-          <p>Lucas Beyer recalls that his team picked checkpoints on a split held out from the training data and reserved <code>imagenet_val</code> for testing. He says some competing papers picked the checkpoint that scored best on <code>imagenet_val</code> itself, giving them an advantage in the rankings.</p>
-          <p class="meta"><a href="https://x.com/giffmana/status/2137478893355368956">Lucas Beyer</a></p>
+          <h3>GLM-5.4 finds 96% of marked drug mentions in 200 case reports</h3>
+          <p>In OpenMed’s single run per model, GLM-5.4 recovered 96% of expert-marked mentions versus 70% for OpenMed’s 434-million-parameter extractor. GLM-5.4 was prompted to include drug classes; the smaller model had been trained on drug names. In a separate redaction test on 32 synthetic hospital letters across four languages, GLM-5.4 missed two first names and part of one age.</p>
+          <p class="links"><a href="https://x.com/OpenMed_AI/status/2137964366293340558">OpenMed’s comparison</a></p>
         </article>
       </div>
     </section>
-
-    <section class="desk" aria-labelledby="robotics">
-      <h2 id="robotics">Robotics &amp; simulation</h2>
+    <section aria-labelledby="ai-robotics">
+      <h2 id="ai-robotics">AI Methods &amp; Robotics</h2>
       <div class="grid">
         <article>
-          <h3>OmniReset run reaches 94% in 79 seconds</h3>
-          <p>You Jiacheng reports reaching 94% in 79 seconds, down from 137 seconds in an earlier run. The faster run omitted scripted-demonstrator start states and SGS; You says SGS helped in some trials and hurt in others.</p>
-          <p class="meta"><a href="https://x.com/YouJiacheng/status/2137530740233687057">You Jiacheng</a></p>
+          <h3>A moving reference for off-policy LLM training</h3>
+          <p>Nesterov Policy Optimization aims to stabilize off-policy reinforcement learning by keeping policy updates close to a reference model that combines slow parameter averaging with Nesterov lookahead.</p>
+          <p class="links"><a href="https://x.com/TheAITimeline/status/2137830983881695237">The AI Timeline</a> · <a href="https://t.co/KRsSdYzGyk">Linked resource</a></p>
         </article>
         <article>
-          <h3>Repeated simulator setup makes evaluation six times slower than training</h3>
-          <p>In another run reported by You Jiacheng, training took 50 seconds and evaluation took 300. The evaluation harness started a fresh process for every trial, reinitializing both the environment and Warp each time.</p>
-          <p class="meta"><a href="https://x.com/YouJiacheng/status/2137638968325996568">You Jiacheng</a></p>
+          <h3>Friction and success criteria can skew robotics simulations</h3>
+          <p>You Jiacheng argues that UWLab’s simulated nut-threading task may be harder than the physical task: the target stops about 3 mm short of the board but allows less than 1.43° of orientation error, and the simulated nut and bolt have higher friction. In a separate MuJoCo note, he reports that the choice of friction cone affects success rates and that a pyramidal cone can destabilize the solver at low friction by increasing contact stiffness in the normal direction.</p>
+          <p class="links"><a href="https://x.com/YouJiacheng/status/2138147030065447053">UWLab observations</a> · <a href="https://x.com/YouJiacheng/status/2137906508637913100">MuJoCo note</a></p>
         </article>
         <article>
-          <h3>A 282-byte controller walks a 3D biped from flat ground to ice</h3>
-          <p>In a demo shared by Songlin Yang, a closed-loop controller walked a simulated biped across three terrain segments in one continuous run. The reported friction coefficients ranged from 1.00 on flat ground to 0.16 on ice.</p>
-          <p class="meta"><a href="https://x.com/SonglinYang4/status/2137665506861867161">Demo shared by Songlin Yang</a></p>
+          <h3>timme adds experimental self-supervised training to timm</h3>
+          <p>Ross Wightman’s library adds self-supervised vision tasks and model API changes inspired by OpenCLIP. Its distributed training setup combines block-level <code>torch.compile</code>, activation checkpointing, and FSDP2 without a Lightning abstraction.</p>
+          <p class="links"><a href="https://x.com/wightmanr/status/2137949541941014557">Wightman’s post</a> · <a href="https://t.co/R1VZ8fgvCb">Project</a></p>
         </article>
       </div>
     </section>
-
-    <section class="desk" aria-labelledby="biology">
-      <h2 id="biology">Biology &amp; scientific computing</h2>
+    <section aria-labelledby="biology">
+      <h2 id="biology">Computational Biology</h2>
       <div class="grid">
         <article>
-          <h3>Simple baselines challenge claims that models learn biological interactions</h3>
-          <p>The <cite>Additive Illusion</cite> study reports that removing predicted interactions cut errors by about 25–45% on rank-normalized scales for held-out oncology drug pairs. In Perturb-seq, adding up single-gene effects could beat learned interactions. Scaling ESM-2 improved predictions of additive effects but not of epistasis in the reported tests.</p>
-          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137527629934637322">Biology AI Daily</a></p>
+          <h3>Ligand ranking falters when both proteins and compounds are unfamiliar</h3>
+          <p>The 3.11-million-record CLAP-BAQ27 benchmark tests models on held-out proteins, ligands, or both. Enrichment among the top 5% of predictions fell from about fourfold in-domain to roughly baseline when both were held out. Cofolding offered little advantage in that setting.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915183087632775">Biology AI Daily</a></p>
         </article>
         <article>
-          <h3>Model weights offer clues to which species groups appeared in training</h3>
-          <p>Agents grouped models by training clade using unlabeled references but struggled to name the groups. With one labeled reference per clade, reported accuracy rose to 92–100%. Simple statistical scripts matched the agents, which sometimes forced a match when they encountered an unseen clade.</p>
-          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137527561605521710">Biology AI Daily</a></p>
+          <h3>CryoEmu fits protein conformations directly to cryo-EM images</h3>
+          <p>CryoEmu fits all-atom ensembles to raw particle images without reconstructing a separate density map for each state first. It recovered conformations that its base models rarely sampled, including MsbA intermediates also supported by conventional reconstruction.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137912999990173860">Biology AI Daily</a></p>
         </article>
         <article>
-          <h3>SpliceVI models expression and splicing in the same cells</h3>
-          <p>SpliceVI jointly models gene expression and alternative splicing at single-cell resolution. It aims to recover splicing signals that are hard to estimate from sparse measurements and that gene-level counts can miss.</p>
-          <p class="meta"><a href="https://x.com/razoralign/status/2137577788496585115">Research post</a></p>
+          <h3>Chemical guidance helps PRIMOL, but only when it is plausible</h3>
+          <p>PRIMOL reports a mean AUROC gain of about 0.031 across four strict ADMET holdouts after incorporating fragment-level chemistry priors. In one transfer test from an EGFR assay to a carcinoma assay, AUROC rose from 0.647 to 0.704. Chemically implausible priors could hurt performance.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137913180877959233">Biology AI Daily</a></p>
         </article>
         <article>
-          <h3>Study links abnormal BORIS activation to gene regulation in ovarian cancer</h3>
-          <p>The study reports that abnormal activation of BORIS weakens CTCF-mediated chromatin regulation, changing which genes are expressed in ovarian cancer.</p>
-          <p class="meta"><a href="https://x.com/razoralign/status/2137577764211597323">Research post</a></p>
+          <h3>Bigger models aren’t consistently better at single-domain antibody tasks</h3>
+          <p>The VHHCompass study assembled 138 million camelid and fully human single-domain antibody sequences in VHHlex. Sampling for diversity yielded 1.38–1.57 times as many new CDR3 clusters as deeper sampling, while performance improved consistently with model size on only 6 of 20 tasks. The study also reported better retrospective ranking on 14 of 17 targets, but did not establish prospective performance.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915451539935437">Biology AI Daily</a></p>
         </article>
         <article>
-          <h3>HyDeNovo raises protein-interface scores, with mixed small-molecule results</h3>
-          <p>HyDeNovo designs protein sequences and all-atom structures together. Its computational interface pass rates were 32.0% and 29.2% on two evaluations, versus 19.3% and 16.9% for RFD4-Proteina High. Small-molecule scores improved under the looser criterion but not the stricter one. The scores do not establish experimental binding.</p>
-          <p class="meta"><a href="https://x.com/BiologyAIDaily/status/2137528331520123011">Biology AI Daily</a></p>
+          <h3>Antaeus improves agreement with experiments on unseen proteins</h3>
+          <p>Antaeus outperformed four force fields and two generative models against held-out experimental measurements. A revised CHARMM22* force field improved agreement with NMR and SAXS measurements in simulations of 120 unseen proteins, but folding-rate predictions still trailed some specialist methods.</p>
+          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915106336129048">Biology AI Daily</a></p>
         </article>
         <article>
-          <h3>Preprint introduces a full-length transcript assembler</h3>
-          <p>The method assembles full-length transcripts from long-read sequencing data, a step in identifying and comparing RNA isoforms.</p>
-          <p class="meta"><a href="https://x.com/anshulkundaje/status/2137727006796403086">Preprint announcement</a></p>
+          <h3>Ligand-barcoding preprint identifies LRP1 as a receptor for VGF</h3>
+          <p>In a preprint announcement shared by Anshul Kundaje, Josh Tycko reports that ligand barcoding identified LRP1 as a receptor for VGF.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2138112514349261073">Preprint announcement</a></p>
         </article>
         <article>
-          <h3>openmm-opt reports a 2.5–3.5× molecular dynamics speedup</h3>
-          <p>The openmm-opt announcement reports running OpenMM molecular dynamics simulations 2.5–3.5× faster.</p>
-          <p class="meta"><a href="https://x.com/sokrypton/status/2137587541184311317">openmm-opt announcement</a></p>
+          <h3>A case for testing virtual-cell ideas in simpler organisms first</h3>
+          <p>Anshul Kundaje argues that virtual-cell teams should test simpler versions of their prediction problems in model organisms before taking them on in human cells.</p>
+          <p class="links"><a href="https://x.com/anshulkundaje/status/2137968208523255992">Kundaje’s commentary</a></p>
         </article>
       </div>
     </section>
-
-    <section class="practice" aria-labelledby="practice">
-      <h2 id="practice">Language practice</h2>
-      <article lang="fr">
-        <h3>Français — Racisme en France: de Marseille à Trappes, la marche contre les discriminations prend fin</h3>
-        <p class="meta">RFI · <time datetime="2026-12-27">27 décembre 2026</time> · <a href="https://www.rfi.fr/fr/france/20261227-racisme-en-france-de-marseille-%C3%A0-trappes-la-marche-contre-les-discriminations-prend-fin">Lire l’article</a></p>
-        <p>Partis de Marseille le 23 novembre, les marcheurs ont parcouru plus de 800 kilomètres en douze étapes avant d’arriver à Trappes, dans les Yvelines, le 27 décembre. La marche rendait hommage à Pengo Bossio Wangi, tué le 23 octobre dans un attentat raciste, ainsi qu’aux autres victimes de l’attaque. Abdelilah Eddarraz, à l’origine de l’initiative, raconte à la fois la fatigue du trajet et la solidarité rencontrée en chemin.</p>
-        <p>RFI donne aussi la parole à Bania Medjar, qui avait déjà participé à la marche pour l’égalité de 1983. Elle estime que les divisions de la société française rendent aujourd’hui le travail de sensibilisation plus difficile. Son témoignage relie l’hommage de Trappes à une histoire plus longue de mobilisations contre le racisme.</p>
-        <p><strong>Pourquoi lire :</strong> Le témoignage d’une participante aux deux marches permet de comprendre comment la mobilisation actuelle s’inscrit dans l’héritage de 1983.</p>
-        <p><strong>Vocabulaire utile</strong></p>
-        <ul>
-          <li><strong>le vivre-ensemble</strong> — la coexistence et les relations entre des personnes d’origines ou de convictions différentes au sein d’une même société.</li>
-          <li><strong>une société fracturée</strong> — une société traversée par des divisions profondes qui rendent le dialogue difficile.</li>
-          <li><strong>faire de la pédagogie</strong> — expliquer patiemment un sujet pour le rendre compréhensible et, ici, faire évoluer les attitudes.</li>
-        </ul>
-      </article>
-      <article lang="ja">
-        <h3>日本語 — 海南の家庭用品76社、AIで新分野へ 国のクラスター計画承認 ペット・介護用品に挑む</h3>
-        <p class="meta">ITmedia NEWS（産経新聞配信） · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.itmedia.co.jp/news/article/2612/28/2000004457">記事を読む</a></p>
-        <p>和歌山県海南市は、たわしやブラシ、スポンジなどの産地だ。国が承認した県の計画では、海南市周辺の家庭用品メーカーなど76社を対象に、AIで生産工程の効率化を進める。各社が培ってきたプラスチックの成形技術は、ペット用品や介護用品への参入にも生かす方針だ。</p>
-        <p>もう一つの柱は、デジタル技術を使ってものづくりの技能を次の世代に伝えることだ。県は2036年までに、官民から約20億円の投資を呼び込み、技能を担う人材を約500人育てることを目指す。</p>
-        <p><strong>読む理由：</strong> たわしやブラシの産地が、今ある技術を生かしながら新しい市場を開こうとする具体例が読める。</p>
-        <p><strong>語彙メモ</strong></p>
-        <ul>
-          <li><strong>産業集積（さんぎょうしゅうせき）</strong> — 関連する企業や工場などが、特定の地域に集まっていること。</li>
-          <li><strong>成形（せいけい）</strong> — プラスチックなどの材料を、型などを使って目的の形に加工すること。</li>
-          <li><strong>技能伝承（ぎのうでんしょう）</strong> — 作業の手順や、経験で身につけたこつを次の世代に伝えること。</li>
-        </ul>
-      </article>
-      <article lang="zh-Hans">
-        <h3>中文 — 国际变局牵动内政 新加坡谋外交自主迎区域重任</h3>
-        <p class="meta">联合早报 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.zaobao.com.sg/news/singapore/story20261228-10176031">原文</a></p>
-        <p>美国收紧先进晶片出口管制、拟提高对新加坡商品的关税，印尼林火带来的烟霾也再次困扰居民。《联合早报》用这些事例回顾新加坡一年来面对的外交难题：政府一边向国人解释为何不能为降低关税而放弃自主制定贸易政策的权利，一边通过协商争取更有利的条件；应对烟霾时，则既加强对肇事企业的追责，也寻求印尼合作。</p>
-        <p>受访学者指出，在中美科技竞争下，单说“不选边站”并不足以说明新加坡想通过外交达成什么。报道以柔新经济特区和新加坡与加拿大建立的经济伙伴关系框架为例，说明拓展合作如何分散风险。新加坡将在2027年担任亚细安轮值主席国，届时除了推进经贸合作，还得面对如何协调各国在南中国海争端和缅甸危机上的分歧。</p>
-        <p><strong>为什么读：</strong> 文章把关税、烟霾和区域合作放在一起，让读者看见小国争取外交自主时要做哪些具体取舍。</p>
-        <p><strong>词汇笔记</strong></p>
-        <ul>
-          <li><strong>出口管制 (chūkǒu guǎnzhì)</strong> — 政府通过许可证或禁令等手段，限制特定货物或技术向境外转移。</li>
-          <li><strong>跨境烟霾 (kuàjìng yānmái)</strong> — 林火等产生的烟雾和颗粒物随风越过国界，影响邻国的空气质量。</li>
-          <li><strong>轮值主席国 (lúnzhí zhǔxíguó)</strong> — 按轮换安排，在一定任期内主持国际组织会议、协调议程的成员国。</li>
-        </ul>
-      </article>
+    <section class="language" aria-labelledby="language-practice">
+      <h2 id="language-practice">Language Practice</h2>
+      <div class="grid">
+        <article lang="de">
+          <h3>Deutsch — So spart ihr beim Tanken jetzt noch bares Geld</h3>
+          <p class="byline">Tagesschau (WDR) · <time datetime="2026-12-28">28.12.2026</time> · <a href="https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-tankrabatt-endet-so-sparen-sie-beim-tanken-jetzt-noch-bares-geld-100.html">Zum Artikel</a></p>
+          <p>Zum Jahreswechsel endet der Tankrabatt. Gleichzeitig fällt die Regel weg, nach der Tankstellen ihre Preise nur einmal am Tag um zwölf Uhr erhöhen dürfen. Der ADAC rechnet damit, dass Benzin und Diesel rund um Neujahr teurer werden könnten, und rät deshalb, noch im alten Jahr zu tanken.</p>
+          <p>Der neue Spritpreisdeckel greift erst am 6. Januar. Der WDR erklärt, warum die Preisobergrenze nicht schon an Neujahr gilt, wie das Bundeskartellamt sie berechnet und weshalb Autobahntankstellen mehr verlangen dürfen. Der ADAC erwartet, dass der Deckel vor allem Preisspitzen abfängt, statt das Tanken insgesamt günstiger zu machen.</p>
+          <p><strong>Warum lesen:</strong> Der Beitrag erklärt, warum ein Preisdeckel nicht dasselbe ist wie ein Rabatt und was der Unterschied an der Zapfsäule bedeutet.</p>
+        </article>
+        <article lang="fr">
+          <h3>Français — Dix bonnes nouvelles qui nous ont apporté de la joie en 2026</h3>
+          <p class="byline">France 24 · <time datetime="2026-12-27">27 décembre 2026</time> · <a href="https://www.france24.com/fr/france/20261227-dix-bonnes-nouvelles-nous-ont-apport%C3%A9-joie-en-2026-retro">Lire l’article</a></p>
+          <p>France 24 revient sur dix événements qui ont donné des raisons de se réjouir en 2026. Du côté des sciences, la rétrospective rappelle l’éclipse solaire d’août, totale dans une partie de l’Espagne et partielle en France, ainsi que les 235 jours passés par l’astronaute française Sophie Adenot à bord de la Station spatiale internationale. En médecine, des chercheurs français ont mis au point une peau artificielle vivante destinée aux grands brûlés, mais le premier essai clinique n’est attendu qu’à l’horizon 2030.</p>
+          <p>L’article revient aussi sur des changements déjà inscrits dans le droit. Le Luxembourg a suivi l’exemple français en inscrivant dans sa Constitution la liberté de recourir à l’IVG. Le traité sur la haute mer, lui, est entré en vigueur en janvier : il fournit un cadre pour évaluer les effets de certaines activités sur le milieu marin et créer des zones protégées au-delà des eaux sous juridiction nationale.</p>
+          <p><strong>Pourquoi lire :</strong> Cette rétrospective permet de distinguer les avancées déjà concrètes des pistes prometteuses qui restent à éprouver.</p>
+          <p><strong>Vocabulaire utile</strong></p>
+          <ul>
+            <li><strong>La haute mer</strong> — partie des océans qui ne relève de la juridiction d’aucun État.</li>
+            <li><strong>Une étude d’impact environnemental</strong> — évaluation des effets qu’un projet pourrait avoir sur les milieux naturels avant sa mise en œuvre.</li>
+            <li><strong>Une autogreffe</strong> — greffe réalisée avec un tissu prélevé sur la personne qui le reçoit.</li>
+          </ul>
+        </article>
+        <article lang="ja">
+          <h3>日本語 — 子どもの学習費 ほぼすべての学校段階で過去最高に 文科省調査</h3>
+          <p class="byline">NHKニュース · <time datetime="2026-12-30">2026年12月30日</time> · <a href="https://news.web.nhk/newsweb/na/nd-20261230de99439">記事を読む</a></p>
+          <p>文部科学省の調査によると、昨年度に保護者が子ども１人の学習にかけた費用は、公立・私立ともに、ほぼすべての学校段階で過去最高となりました。</p>
+          <p>調査の対象は学校に支払う費用だけではありません。塾など学校の外での学びにかかる費用も含めて、家庭が１年間にどれだけ負担したかを見ています。</p>
+          <p><strong>読む理由：</strong> 学校に納めるお金だけでは見えにくい、日本の家庭の教育費負担を知る手がかりになります。</p>
+          <p><strong>語彙メモ</strong></p>
+          <ul>
+            <li><strong>学習費（がくしゅうひ）</strong> — この調査では、学校でかかる費用や塾などの学校外活動にかかる費用を含む。</li>
+            <li><strong>学校段階（がっこうだんかい）</strong> — 小学校、中学校、高校など、教育を受ける段階の区分。</li>
+            <li><strong>学校外活動費（がっこうがいかつどうひ）</strong> — 学習塾や習い事など、学校の外での活動にかかる費用。</li>
+          </ul>
+        </article>
+        <article lang="zh-Hans">
+          <h3>中文 — 德国联邦机构：德国稀土供应仍高度依赖中国</h3>
+          <p class="byline">DW 中文 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E8%81%94%E9%82%A6%E6%9C%BA%E6%9E%84%E5%BE%B7%E5%9B%BD%E7%A8%80%E5%9C%9F%E4%BE%9B%E5%BA%94%E4%BB%8D%E9%AB%98%E5%BA%A6%E4%BE%9D%E8%B5%96%E4%B8%AD%E5%9B%BD/a-80308565">阅读原文</a></p>
+          <p>德国联邦地球科学与自然资源研究所的专家指出，2026年德国对中国稀土的依赖并未明显减轻。以电动汽车和风力涡轮机用到的永磁体为例，德国复兴信贷银行的研究显示，德国进口的永磁体近九成直接来自中国。德国企业的稀土库存又很少，一旦供货中断，手头的储备难以缓冲冲击。</p>
+          <p>报道也谈到德国企业为何难以找到替代供应商：不少企业愿意签意向书，却没有进一步签订长期采购合同或投资新项目。受访专家认为，澳大利亚和欧洲的新产能有望缓解供应压力，但如果德国企业不提前订货，新增产量可能先被美国和日本的客户买走。</p>
+          <p><strong>为什么读：</strong> 文章从电动汽车和风机用到的永磁体讲起，说明为什么有了新的供应商，也不等于能买到所需的原料和部件。</p>
+          <p><strong>词汇笔记</strong></p>
+          <ul>
+            <li><strong>稀土元素 (xītǔ yuánsù)</strong> — 包括镝、铽在内的一组金属元素，可用于制造高性能磁体。</li>
+            <li><strong>永磁体 (yǒngcí tǐ)</strong> — 不需要持续通电也能长期保持磁性的材料或部件。</li>
+            <li><strong>意向书 (yìxiàngshū)</strong> — 记录各方初步合作意愿的文件；文中指没有约束力、不能保证供货的文件。</li>
+          </ul>
+        </article>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <p lang="de">Deutsch — heute kein Lesetext.</p>
-  </footer>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-29-1";
+  const key = 'newspaper:read:' + "2026-12-30-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

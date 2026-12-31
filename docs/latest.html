@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>News</title>
   <style>
-    :root { color-scheme: light; background: #f7f5ef; color: #242520; }
-    body { max-width: 74rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; font: 1rem/1.6 system-ui, sans-serif; }
-    header { text-align: center; padding: .6rem 0 1.4rem; border-bottom: 4px double #55574e; }
-    h1, h2, h3 { font-family: Georgia, "Noto Serif", serif; line-height: 1.2; }
-    h1 { font-size: clamp(3rem, 9vw, 5rem); margin: 0 0 .4rem; }
-    h2 { font-size: 1.65rem; margin: 1.5rem 0 .8rem; }
-    h3 { font-size: 1.2rem; margin: 0 0 .45rem; }
-    p { margin: .45rem 0; }
-    a { color: #185965; text-underline-offset: .15em; }
-    .date, .byline, .links { font-size: .9rem; color: #53564d; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .75rem 2rem; }
-    article { border-top: 1px solid #cbc9be; padding: .9rem 0 .65rem; }
-    .language { border-top: 4px double #55574e; margin-top: 1.5rem; }
-    ul { margin: .35rem 0 .5rem; padding-inline-start: 1.4rem; }
+    :root { color-scheme: light; --paper: #faf8f2; --ink: #20231f; --muted: #565c56; --rule: #cdcfc6; --accent: #205849; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    .page { max-width: 76rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+    .masthead { text-align: center; padding: .8rem 0 1.25rem; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .masthead h1 { margin: 0; font-size: clamp(3.5rem, 9vw, 6rem); font-weight: 700; line-height: 1.05; }
+    .masthead p { margin: .55rem 0 0; }
+    h2 { margin: 1.75rem 0 1rem; border-bottom: 1px solid var(--ink); padding-bottom: .35rem; font-size: 1.75rem; }
+    h3 { margin: 0 0 .45rem; line-height: 1.3; font-size: 1.2rem; }
+    p { margin: .45rem 0 .8rem; }
+    a { color: var(--accent); text-underline-offset: .15em; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem 1.75rem; }
+    article { border-bottom: 1px solid var(--rule); padding: .45rem 0 .75rem; }
+    .links, .meta, footer { color: var(--muted); font: .9rem/1.55 system-ui, sans-serif; }
+    .practice { margin-top: 2.5rem; border-top: 3px double var(--ink); }
+    .practice article { max-width: 72ch; padding-top: 1rem; }
+    .practice ul { margin-top: 0; padding-inline-start: 1.5rem; }
+    footer { margin-top: 1.5rem; }
+    @media print { body { background: white; } article { break-inside: avoid; } }
   </style>
 <!-- newspaper-presentation --><style>
 @media screen and (prefers-color-scheme: dark) {
@@ -39,146 +44,152 @@
 }
 </style><!-- /newspaper-presentation --></head>
 <body>
-  <header>
-    <h1>News</h1>
-    <time class="date" datetime="2026-12-30">December 30, 2026</time>
-  </header>
-  <main>
-    <section aria-labelledby="medical-ai">
-      <h2 id="medical-ai">Medical AI</h2>
-      <div class="grid">
-        <article>
-          <h3>Medical search fine-tuning hurts symptom-based retrieval</h3>
-          <p>OpenMed reports that its fine-tuned model ranked the correct page first for 2.6% of 953 symptom descriptions, down from 12% for the base model. The training questions named diseases explicitly. All 50 descriptions of malaria returned “Surviving Cancer” first, while naming malaria directly returned the right result.</p>
-          <p class="links"><a href="https://x.com/OpenMed_AI/status/2137903967057441117">OpenMed’s results</a> · <a href="https://t.co/6JdzNoG9jm">Model page</a></p>
-        </article>
-        <article>
-          <h3>Telegram’s speech model struggles with medication names</h3>
-          <p>In 57 mock doctor visits, OpenMed found that Telegram’s 32 MB speech model never transcribed “paracetamol” correctly in 37 occurrences. Light prompting with an NHS medicines list raised correct drug-name transcriptions from 20 to 28 out of 234, but stronger prompting produced 31 mentions of “hydrocortisone” when nobody had said it.</p>
-          <p class="links"><a href="https://x.com/OpenMed_AI/status/2138017218831200484">OpenMed’s test</a> · <a href="https://x.com/OpenMed_AI/status/2138017219657531839">Follow-up</a></p>
-        </article>
-        <article>
-          <h3>GLM-5.4 finds 96% of marked drug mentions in 200 case reports</h3>
-          <p>In OpenMed’s single run per model, GLM-5.4 recovered 96% of expert-marked mentions versus 70% for OpenMed’s 434-million-parameter extractor. GLM-5.4 was prompted to include drug classes; the smaller model had been trained on drug names. In a separate redaction test on 32 synthetic hospital letters across four languages, GLM-5.4 missed two first names and part of one age.</p>
-          <p class="links"><a href="https://x.com/OpenMed_AI/status/2137964366293340558">OpenMed’s comparison</a></p>
-        </article>
-      </div>
-    </section>
-    <section aria-labelledby="ai-robotics">
-      <h2 id="ai-robotics">AI Methods &amp; Robotics</h2>
-      <div class="grid">
-        <article>
-          <h3>A moving reference for off-policy LLM training</h3>
-          <p>Nesterov Policy Optimization aims to stabilize off-policy reinforcement learning by keeping policy updates close to a reference model that combines slow parameter averaging with Nesterov lookahead.</p>
-          <p class="links"><a href="https://x.com/TheAITimeline/status/2137830983881695237">The AI Timeline</a> · <a href="https://t.co/KRsSdYzGyk">Linked resource</a></p>
-        </article>
-        <article>
-          <h3>Friction and success criteria can skew robotics simulations</h3>
-          <p>You Jiacheng argues that UWLab’s simulated nut-threading task may be harder than the physical task: the target stops about 3 mm short of the board but allows less than 1.43° of orientation error, and the simulated nut and bolt have higher friction. In a separate MuJoCo note, he reports that the choice of friction cone affects success rates and that a pyramidal cone can destabilize the solver at low friction by increasing contact stiffness in the normal direction.</p>
-          <p class="links"><a href="https://x.com/YouJiacheng/status/2138147030065447053">UWLab observations</a> · <a href="https://x.com/YouJiacheng/status/2137906508637913100">MuJoCo note</a></p>
-        </article>
-        <article>
-          <h3>timme adds experimental self-supervised training to timm</h3>
-          <p>Ross Wightman’s library adds self-supervised vision tasks and model API changes inspired by OpenCLIP. Its distributed training setup combines block-level <code>torch.compile</code>, activation checkpointing, and FSDP2 without a Lightning abstraction.</p>
-          <p class="links"><a href="https://x.com/wightmanr/status/2137949541941014557">Wightman’s post</a> · <a href="https://t.co/R1VZ8fgvCb">Project</a></p>
-        </article>
-      </div>
-    </section>
-    <section aria-labelledby="biology">
-      <h2 id="biology">Computational Biology</h2>
-      <div class="grid">
-        <article>
-          <h3>Ligand ranking falters when both proteins and compounds are unfamiliar</h3>
-          <p>The 3.11-million-record CLAP-BAQ27 benchmark tests models on held-out proteins, ligands, or both. Enrichment among the top 5% of predictions fell from about fourfold in-domain to roughly baseline when both were held out. Cofolding offered little advantage in that setting.</p>
-          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915183087632775">Biology AI Daily</a></p>
-        </article>
-        <article>
-          <h3>CryoEmu fits protein conformations directly to cryo-EM images</h3>
-          <p>CryoEmu fits all-atom ensembles to raw particle images without reconstructing a separate density map for each state first. It recovered conformations that its base models rarely sampled, including MsbA intermediates also supported by conventional reconstruction.</p>
-          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137912999990173860">Biology AI Daily</a></p>
-        </article>
-        <article>
-          <h3>Chemical guidance helps PRIMOL, but only when it is plausible</h3>
-          <p>PRIMOL reports a mean AUROC gain of about 0.031 across four strict ADMET holdouts after incorporating fragment-level chemistry priors. In one transfer test from an EGFR assay to a carcinoma assay, AUROC rose from 0.647 to 0.704. Chemically implausible priors could hurt performance.</p>
-          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137913180877959233">Biology AI Daily</a></p>
-        </article>
-        <article>
-          <h3>Bigger models aren’t consistently better at single-domain antibody tasks</h3>
-          <p>The VHHCompass study assembled 138 million camelid and fully human single-domain antibody sequences in VHHlex. Sampling for diversity yielded 1.38–1.57 times as many new CDR3 clusters as deeper sampling, while performance improved consistently with model size on only 6 of 20 tasks. The study also reported better retrospective ranking on 14 of 17 targets, but did not establish prospective performance.</p>
-          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915451539935437">Biology AI Daily</a></p>
-        </article>
-        <article>
-          <h3>Antaeus improves agreement with experiments on unseen proteins</h3>
-          <p>Antaeus outperformed four force fields and two generative models against held-out experimental measurements. A revised CHARMM22* force field improved agreement with NMR and SAXS measurements in simulations of 120 unseen proteins, but folding-rate predictions still trailed some specialist methods.</p>
-          <p class="links"><a href="https://x.com/BiologyAIDaily/status/2137915106336129048">Biology AI Daily</a></p>
-        </article>
-        <article>
-          <h3>Ligand-barcoding preprint identifies LRP1 as a receptor for VGF</h3>
-          <p>In a preprint announcement shared by Anshul Kundaje, Josh Tycko reports that ligand barcoding identified LRP1 as a receptor for VGF.</p>
-          <p class="links"><a href="https://x.com/anshulkundaje/status/2138112514349261073">Preprint announcement</a></p>
-        </article>
-        <article>
-          <h3>A case for testing virtual-cell ideas in simpler organisms first</h3>
-          <p>Anshul Kundaje argues that virtual-cell teams should test simpler versions of their prediction problems in model organisms before taking them on in human cells.</p>
-          <p class="links"><a href="https://x.com/anshulkundaje/status/2137968208523255992">Kundaje’s commentary</a></p>
-        </article>
-      </div>
-    </section>
-    <section class="language" aria-labelledby="language-practice">
-      <h2 id="language-practice">Language Practice</h2>
-      <div class="grid">
-        <article lang="de">
-          <h3>Deutsch — So spart ihr beim Tanken jetzt noch bares Geld</h3>
-          <p class="byline">Tagesschau (WDR) · <time datetime="2026-12-28">28.12.2026</time> · <a href="https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-tankrabatt-endet-so-sparen-sie-beim-tanken-jetzt-noch-bares-geld-100.html">Zum Artikel</a></p>
-          <p>Zum Jahreswechsel endet der Tankrabatt. Gleichzeitig fällt die Regel weg, nach der Tankstellen ihre Preise nur einmal am Tag um zwölf Uhr erhöhen dürfen. Der ADAC rechnet damit, dass Benzin und Diesel rund um Neujahr teurer werden könnten, und rät deshalb, noch im alten Jahr zu tanken.</p>
-          <p>Der neue Spritpreisdeckel greift erst am 6. Januar. Der WDR erklärt, warum die Preisobergrenze nicht schon an Neujahr gilt, wie das Bundeskartellamt sie berechnet und weshalb Autobahntankstellen mehr verlangen dürfen. Der ADAC erwartet, dass der Deckel vor allem Preisspitzen abfängt, statt das Tanken insgesamt günstiger zu machen.</p>
-          <p><strong>Warum lesen:</strong> Der Beitrag erklärt, warum ein Preisdeckel nicht dasselbe ist wie ein Rabatt und was der Unterschied an der Zapfsäule bedeutet.</p>
-        </article>
+  <div class="page">
+    <header class="masthead">
+      <h1>News</h1>
+      <p class="meta"><time datetime="2026-12-31">Thursday, December 31, 2026</time></p>
+    </header>
+    <main>
+      <section aria-labelledby="clinical-ai">
+        <h2 id="clinical-ai">Clinical AI</h2>
+        <div class="grid">
+          <article>
+            <h3>MOBIUS-1 Flash misses one of 252 case-report questions</h3>
+            <p>OpenMed reports one error across three clinical case reports. On one report, the model handled all 84 questions correctly in under six seconds, including recognizing all 20 questions the report could not answer.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2138379598870024434">OpenMed results</a> · <a href="https://x.com/OpenMed_AI/status/2138379599356506343">Follow-up and case citation</a></p>
+          </article>
+          <article>
+            <h3>Right clinical steps, wrong drug explanation</h3>
+            <p>In a synthetic methotrexate overdose case, OpenMed says its 27B model recommended the expected steps but incorrectly called leucovorin an antifolate. Scoring only the recommended actions would have missed the error.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2138326754699927563">OpenMed test</a> · <a href="https://x.com/OpenMed_AI/status/2138326755689796088">Follow-up</a></p>
+          </article>
+          <article>
+            <h3>Spine X-ray demo reports a ratio, not millimetres</h3>
+            <p>Experts marked vertebral corners on an NHANES II X-ray, and measurement code put the L3–L4 disc height at 19% of the height of the vertebra above it. OpenMed says its vision-language model selected the measurement tool and explained why the film’s lack of a scale ruled out a result in millimetres.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2138266358077116668">OpenMed demonstration</a> · <a href="https://x.com/OpenMed_AI/status/2138266358769181087">Workflow details</a></p>
+          </article>
+          <article>
+            <h3>Italian de-identification test leaves a record number and three dates</h3>
+            <p>In a single pass over a synthetic discharge letter, OpenMed’s multilingual model removed names and several other identifiers and preserved all drug names and doses. It left the hospital name, a record number and three dates.</p>
+            <p class="links"><a href="https://x.com/OpenMed_AI/status/2137836027897430032">OpenMed test</a> · <a href="https://x.com/OpenMed_AI/status/2137836028601966794">Test details and model link</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="genomics">
+        <h2 id="genomics">Genomics and cell biology</h2>
+        <div class="grid">
+          <article>
+            <h3>GTEx adds protein profiles for five human organs</h3>
+            <p>A study in <cite>Cell</cite> profiled proteins across five organs from GTEx donors. The dataset provides a way to test when RNA abundance is a reliable proxy for protein abundance. A separate discussion highlights how statistical adjustment changes the estimated agreement between the two.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2138487936341688492">Study discussion</a> · <a href="https://x.com/cutleraging/status/2138246875174306081">RNA–protein comparison</a></p>
+          </article>
+          <article>
+            <h3>GeneField maps where genes change expression together</h3>
+            <p>GeneField groups genes with aligned local expression gradients and maps connected tissue regions where those trends occur. The shared direction can vary across the tissue, capturing gradual patterns that discrete region labels can miss.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2138366764513976821">Method discussion</a></p>
+          </article>
+          <article>
+            <h3>PreciCE ranks candidate interventions for changing cell states</h3>
+            <p>PreciCE uses regulatory networks inferred from single-cell RNA data to rank combinations of transcription-factor changes predicted to move cells toward a target state. The rankings are hypotheses for experiments, not evidence that the interventions cause the predicted changes.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2138366456463237399">Method discussion</a></p>
+          </article>
+          <article>
+            <h3>scUSALT transfers cell labels from RNA to chromatin data</h3>
+            <p>scUSALT aligns RNA and chromatin-accessibility profiles while preserving local groupings in the chromatin data. It assigns cell types using both those groupings and proximity to labeled RNA reference cells.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2138366116632449378">Method discussion</a></p>
+          </article>
+          <article>
+            <h3>CMflash reports a 40–150× speedup for RNA motif searches</h3>
+            <p>The developer reports that CMflash ran 40–150 times faster than CMFinder in comparisons for RNA structural motif discovery. The runtime result does not establish that the two tools recover motifs equally well.</p>
+            <p class="links"><a href="https://x.com/razoralign/status/2138222317314642029">Benchmark discussion</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="molecular-design">
+        <h2 id="molecular-design">Molecular design and benchmarks</h2>
+        <div class="grid">
+          <article>
+            <h3>Binder atlas separates binding from CAR-T function</h3>
+            <p>The atlas harmonizes 22,690 records from nine releases across 52 targets and keeps binding measurements separate from CAR-T functional outcomes. Its main benchmark contains 7,143 experimentally tested minibinder records. Excluding groups with an exact 1:10 positive-to-negative ratio raises the positive share from 20.43% to 27.34%, showing how sampling affects the benchmark’s makeup.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2138276815449858429">Atlas and benchmark discussion</a></p>
+          </article>
+          <article>
+            <h3>SQUID tests electrostatic fields as a guide to new ligand scaffolds</h3>
+            <p>Across 81 held-out binding sites, 58% of atom-generated candidates and 31.4% of fragment-generated candidates passed PoseBusters checks. Chemical fingerprint similarity explained less than 10% of the variation in field similarity. The checks assess computational plausibility, not whether the candidates bind.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2138278072231313821">Study discussion</a></p>
+          </article>
+          <article>
+            <h3>FlashTAP improves screening yield, but its surrogate loses recall after repair</h3>
+            <p>In the reported PD-L1 antibody campaign, 34 of 34 FlashTAP candidates passed TAP checks, compared with 17 of 23 in the comparator group. The surrogate’s recall fell from about 90% on native sequences to about 21% after repair, underscoring the need for final checks.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2138277848687534351">Screening results</a></p>
+          </article>
+          <article>
+            <h3>Nearest-neighbor retrieval beats generators on a text-to-protein benchmark</h3>
+            <p>A retrieval baseline outscored Pinal and ProDVa on ProTrek, even in a comparison restricted to sequences below 50% identity. Related text encoders could favor retrieval under this metric, and a higher alignment score does not demonstrate biological function.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2138277383354618102">Benchmark discussion</a></p>
+          </article>
+          <article>
+            <h3>TalkFold uses text to steer predicted protein shapes</h3>
+            <p>TalkFold converts plain-language prompts into distance constraints for protein structure predictors. In a computational example, it shifted the predicted A2A receptor ensemble from inactive toward active conformations. It was less effective for some molecular motors.</p>
+            <p class="links"><a href="https://x.com/BiologyAIDaily/status/2138276721606668712">Study discussion</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="practice" aria-labelledby="language-practice">
+        <h2 id="language-practice">Language practice</h2>
         <article lang="fr">
-          <h3>Français — Dix bonnes nouvelles qui nous ont apporté de la joie en 2026</h3>
-          <p class="byline">France 24 · <time datetime="2026-12-27">27 décembre 2026</time> · <a href="https://www.france24.com/fr/france/20261227-dix-bonnes-nouvelles-nous-ont-apport%C3%A9-joie-en-2026-retro">Lire l’article</a></p>
-          <p>France 24 revient sur dix événements qui ont donné des raisons de se réjouir en 2026. Du côté des sciences, la rétrospective rappelle l’éclipse solaire d’août, totale dans une partie de l’Espagne et partielle en France, ainsi que les 235 jours passés par l’astronaute française Sophie Adenot à bord de la Station spatiale internationale. En médecine, des chercheurs français ont mis au point une peau artificielle vivante destinée aux grands brûlés, mais le premier essai clinique n’est attendu qu’à l’horizon 2030.</p>
-          <p>L’article revient aussi sur des changements déjà inscrits dans le droit. Le Luxembourg a suivi l’exemple français en inscrivant dans sa Constitution la liberté de recourir à l’IVG. Le traité sur la haute mer, lui, est entré en vigueur en janvier : il fournit un cadre pour évaluer les effets de certaines activités sur le milieu marin et créer des zones protégées au-delà des eaux sous juridiction nationale.</p>
-          <p><strong>Pourquoi lire :</strong> Cette rétrospective permet de distinguer les avancées déjà concrètes des pistes prometteuses qui restent à éprouver.</p>
+          <h3>Français — 605 satellites pour connecter la Lune : SpaceX dévoile Lunarlink, un Starlink lunaire qui écrase le projet européen et ses 5 satellites</h3>
+          <p class="meta">Numerama · date de publication non confirmée (annonce du 29 décembre 2026) · <a href="https://www.numerama.com/tech/2410199-605-satellites-pour-connecter-la-lune-spacex-devoile-lunarlink-un-starlink-lunaire-qui-ecrase-le-projet-europeen-et-ses-5-satellites.html">Lire l’article</a></p>
+          <p>Quand un vaisseau passe derrière la Lune, il ne peut plus communiquer directement avec la Terre. SpaceX propose de résoudre ce problème avec Lunarlink : sur les 605 satellites envisagés, 288 tourneraient autour de la Lune et 317 serviraient de relais entre la Terre et la Lune. Ces derniers transmettraient l’essentiel du trafic par laser vers le réseau Starlink. La demande déposée auprès du régulateur américain ne précise pas quand les premiers satellites seraient lancés.</p>
+          <p>L’Agence spatiale européenne vise un objectif plus ciblé avec Moonlight : cinq satellites pour fournir des services de navigation et de télécommunications aux missions qui opéreront près du pôle Sud lunaire. Au-delà du nombre de satellites, l’article pose une question pratique : une même mission pourra-t-elle utiliser les deux réseaux ? L’Europe s’est engagée à suivre les normes communes de LunaNet, élaborées avec les agences spatiales américaine et japonaise.</p>
+          <p><strong>Pourquoi lire :</strong> Pour comprendre pourquoi les futures missions lunaires ont besoin de relais et pourquoi des normes communes comptent autant que la taille des réseaux.</p>
           <p><strong>Vocabulaire utile</strong></p>
           <ul>
-            <li><strong>La haute mer</strong> — partie des océans qui ne relève de la juridiction d’aucun État.</li>
-            <li><strong>Une étude d’impact environnemental</strong> — évaluation des effets qu’un projet pourrait avoir sur les milieux naturels avant sa mise en œuvre.</li>
-            <li><strong>Une autogreffe</strong> — greffe réalisée avec un tissu prélevé sur la personne qui le reçoit.</li>
+            <li><strong>espace cislunaire</strong> — région de l’espace comprise entre la Terre et la Lune.</li>
+            <li><strong>satellite relais</strong> — satellite qui reçoit un signal et le retransmet vers sa destination.</li>
+            <li><strong>interopérabilité</strong> — capacité de systèmes différents à fonctionner ensemble grâce à des règles techniques communes.</li>
           </ul>
         </article>
+
         <article lang="ja">
-          <h3>日本語 — 子どもの学習費 ほぼすべての学校段階で過去最高に 文科省調査</h3>
-          <p class="byline">NHKニュース · <time datetime="2026-12-30">2026年12月30日</time> · <a href="https://news.web.nhk/newsweb/na/nd-20261230de99439">記事を読む</a></p>
-          <p>文部科学省の調査によると、昨年度に保護者が子ども１人の学習にかけた費用は、公立・私立ともに、ほぼすべての学校段階で過去最高となりました。</p>
-          <p>調査の対象は学校に支払う費用だけではありません。塾など学校の外での学びにかかる費用も含めて、家庭が１年間にどれだけ負担したかを見ています。</p>
-          <p><strong>読む理由：</strong> 学校に納めるお金だけでは見えにくい、日本の家庭の教育費負担を知る手がかりになります。</p>
+          <h3>日本語 — 沖縄の世界遺産「首里城」正殿へ：どこが変わった？“琉球レッド”の建築美【首里城公園ガイド】</h3>
+          <p class="meta">nippon.com · <time datetime="2026-12-29">2026年12月29日</time> · <a href="https://www.nippon.com/ja/articles/-/59532">記事を読む</a></p>
+          <p>2019年の火災で焼失した那覇市の首里城正殿が再建され、2026年11月に一般公開された。記事は、二千円札に描かれた守礼門から正殿までの見どころを写真で案内する。正殿の中では復元された玉座を見学できるほか、床のガラス越しに沖縄戦と火災をくぐり抜けた石積みも見られる。</p>
+          <p>今回の復元は、18世紀に再建された当時の姿を目指した。柱や外壁に使われた赤い顔料の調査は、地元の中学生が「川の水はなぜ赤いのか」と尋ねたことがきっかけだった。調べてみると、顔料のもとになる物質を鉄バクテリアが作り出していたことが分かった。記事では、明治期の写真を手がかりに見直された牡丹や獅子の彫刻にも注目する。</p>
+          <p><strong>読む理由：</strong> 地元の川の色をめぐる素朴な疑問が、首里城の往時の色を取り戻す手がかりになった経緯が面白い。</p>
           <p><strong>語彙メモ</strong></p>
           <ul>
-            <li><strong>学習費（がくしゅうひ）</strong> — この調査では、学校でかかる費用や塾などの学校外活動にかかる費用を含む。</li>
-            <li><strong>学校段階（がっこうだんかい）</strong> — 小学校、中学校、高校など、教育を受ける段階の区分。</li>
-            <li><strong>学校外活動費（がっこうがいかつどうひ）</strong> — 学習塾や習い事など、学校の外での活動にかかる費用。</li>
+            <li><strong>久志間切弁柄（くしまぎりべんがら）</strong> — 沖縄本島北部の旧地名を冠した赤い顔料で、正殿の柱や外壁の復元に使われた。</li>
+            <li><strong>基壇（きだん）</strong> — 建物を支えるために、石などで築いた台。</li>
+            <li><strong>向拝（こうはい）</strong> — 建物の正面に張り出した、屋根のある部分。</li>
           </ul>
         </article>
+
         <article lang="zh-Hans">
-          <h3>中文 — 德国联邦机构：德国稀土供应仍高度依赖中国</h3>
-          <p class="byline">DW 中文 · <time datetime="2026-12-28">2026-12-28</time> · <a href="https://www.dw.com/zh/%E5%BE%B7%E5%9B%BD%E8%81%94%E9%82%A6%E6%9C%BA%E6%9E%84%E5%BE%B7%E5%9B%BD%E7%A8%80%E5%9C%9F%E4%BE%9B%E5%BA%94%E4%BB%8D%E9%AB%98%E5%BA%A6%E4%BE%9D%E8%B5%96%E4%B8%AD%E5%9B%BD/a-80308565">阅读原文</a></p>
-          <p>德国联邦地球科学与自然资源研究所的专家指出，2026年德国对中国稀土的依赖并未明显减轻。以电动汽车和风力涡轮机用到的永磁体为例，德国复兴信贷银行的研究显示，德国进口的永磁体近九成直接来自中国。德国企业的稀土库存又很少，一旦供货中断，手头的储备难以缓冲冲击。</p>
-          <p>报道也谈到德国企业为何难以找到替代供应商：不少企业愿意签意向书，却没有进一步签订长期采购合同或投资新项目。受访专家认为，澳大利亚和欧洲的新产能有望缓解供应压力，但如果德国企业不提前订货，新增产量可能先被美国和日本的客户买走。</p>
-          <p><strong>为什么读：</strong> 文章从电动汽车和风机用到的永磁体讲起，说明为什么有了新的供应商，也不等于能买到所需的原料和部件。</p>
+          <h3>中文 — 《沙丘：第三部》如期登陆中国 首映礼曾因达赖喇嘛争议取消</h3>
+          <p class="meta">RFI 中文 · <time datetime="2026-12-30">2026-12-30</time> · <a href="https://www.rfi.fr/cn/%E4%B8%AD%E5%9B%BD/20261230-%E6%B2%99%E4%B8%98-%E7%AC%AC%E4%B8%89%E9%83%A8-%E5%A6%82%E6%9C%9F%E7%99%BB%E9%99%86%E4%B8%AD%E5%9B%BD-%E9%A6%96%E6%98%A0%E7%A4%BC%E5%9B%A0%E8%BE%BE%E8%B5%96%E5%96%87%E5%98%9B%E4%BA%89%E8%AE%AE%E5%8F%96%E6%B6%88">原文</a></p>
+          <p>《沙丘：第三部》原定于12月21日在中国举行的首映礼取消了，但公映档期没有变动。法广援引中国电影资料信息网的消息称，影片仍定于12月31日上映；法新社也在售票平台上查到了北京、上海等地的放映场次。</p>
+          <p>外界猜测，首映礼取消可能与服装设计师杰奎琳·韦斯特的一次采访有关。她在采访中谈到，男主角的一套戏服与达赖喇嘛有关。不过，中国有关部门和影院并未公开说明取消活动的具体原因。</p>
+          <p><strong>为什么读：</strong> 这篇报道用同一部电影的两条消息，清楚区分了首映礼取消和公映照常，也提醒读者分辨已证实的消息与外界推测。</p>
           <p><strong>词汇笔记</strong></p>
           <ul>
-            <li><strong>稀土元素 (xītǔ yuánsù)</strong> — 包括镝、铽在内的一组金属元素，可用于制造高性能磁体。</li>
-            <li><strong>永磁体 (yǒngcí tǐ)</strong> — 不需要持续通电也能长期保持磁性的材料或部件。</li>
-            <li><strong>意向书 (yìxiàngshū)</strong> — 记录各方初步合作意愿的文件；文中指没有约束力、不能保证供货的文件。</li>
+            <li><strong>首映礼 (shǒuyìnglǐ)</strong> — 为影片首次放映安排的宣传活动，不等于正式向公众上映。</li>
+            <li><strong>档期 (dàngqī)</strong> — 影片安排上映的日期或时段。</li>
+            <li><strong>院线 (yuànxiàn)</strong> — 统一组织影片发行和放映的影院网络；「登陆院线」通常指影片进入电影院上映。</li>
           </ul>
         </article>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+    <footer>
+      <p lang="de">Deutsch — heute keine Lektüre.</p>
+    </footer>
+  </div>
 <!-- newspaper-presentation --><script>
 (() => {
-  const key = 'newspaper:read:' + "2026-12-30-1";
+  const key = 'newspaper:read:' + "2026-12-31-1";
   function checkProgress() {
     const page = document.scrollingElement || document.documentElement;
     const scrollable = page.scrollHeight - page.clientHeight;

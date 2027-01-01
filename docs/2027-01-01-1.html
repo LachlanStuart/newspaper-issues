@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f7f5ef; color: #24231f; }
+    body { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 3rem; font: 1.075rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; padding: 1.75rem 0 1.25rem; border-bottom: 3px double #6f6b60; }
+    h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 1; margin: 0 0 .45rem; }
+    h2 { font-size: 1.6rem; line-height: 1.25; border-bottom: 1px solid #bdb8a9; padding-bottom: .35rem; margin: 1.5rem 0 .75rem; }
+    h3 { font-size: 1.18rem; line-height: 1.35; margin: 0 0 .35rem; }
+    p { margin: 0 0 .6rem; }
+    article { padding: .8rem 0; border-bottom: 1px solid #ded9cc; }
+    article:last-child { border-bottom: 0; }
+    a { color: #174e67; text-underline-offset: .15em; }
+    .date, .source, footer { font: .9rem/1.5 system-ui, sans-serif; color: #57534b; }
+    .source { margin-bottom: 0; }
+    .desk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 0 2.5rem; }
+    .practice { margin-top: 1.75rem; border-top: 3px double #6f6b60; }
+    .practice article { max-width: 52rem; }
+    ul { margin: .25rem 0 .5rem; padding-inline-start: 1.5rem; }
+    footer { border-top: 1px solid #bdb8a9; margin-top: 1.25rem; padding-top: .75rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <time class="date" datetime="2027-01-01">Friday, January 1, 2027</time>
+  </header>
+  <main>
+    <div class="desk">
+      <section aria-labelledby="ai">
+        <h2 id="ai">AI, Computing &amp; Robotics</h2>
+
+        <article>
+          <h3>Stronger medication hints made mock clinical transcripts less reliable</h3>
+          <p>OpenMed tested the same medication list at two hint strengths. At normal strength, the speech model inserted no unspoken drug names. At higher strength, it inserted 119 drug mentions and sometimes replaced names or dropped dates of birth.</p>
+          <p class="source"><a href="https://x.com/OpenMed_AI/status/2138741990783430984">OpenMed on X</a></p>
+        </article>
+
+        <article>
+          <h3>Rewriting symptom queries raised top-three retrieval from 6% to 46%</h3>
+          <p>OpenMed used a 2-billion-parameter model to propose three condition names for each symptom description, then searched on those names. Across 953 descriptions covering 21 conditions, the correct page appeared in the top three 46% of the time. Malaria went from 0 to 36 of 50 cases; all 50 chickenpox cases still failed.</p>
+          <p class="source"><a href="https://x.com/OpenMed_AI/status/2138560799765618914">OpenMed on X</a></p>
+        </article>
+
+        <article>
+          <h3>Two attention-head edits cut malformed answers from 830 to 7</h3>
+          <p>OpenMed says a larger model edited two attention heads in a smaller model without retraining it. The change improved multiple-choice formatting, not what the model knew, the team says.</p>
+          <p class="source"><a href="https://x.com/OpenMed_AI/status/2138628749499187207">OpenMed on X</a> · <a href="https://t.co/In7b4um6ep">Edited model file (2 GB, Apache 2.0)</a></p>
+        </article>
+
+        <article>
+          <h3>Throughput estimate puts a 2,304-GPU training run at 18 days</h3>
+          <p>You Jiacheng extrapolates from 57.3% model FLOP utilization and 1,430 BF16-equivalent TFLOP/s per GPU. He estimates about 2.8 × 10<sup>23</sup> FLOPs per day and interprets the BF16-equivalent throughput as reflecting lower-precision computation.</p>
+          <p class="source"><a href="https://x.com/YouJiacheng/status/2138718775331717178">You Jiacheng on X</a></p>
+        </article>
+
+        <article>
+          <h3>River AI announces River-1-Base</h3>
+          <p>The open-weight model has 2.66 trillion parameters in total, with 52.8 billion active.</p>
+          <p class="source"><a href="https://x.com/nathancgy4/status/2138734067621442012">Announcement on X</a></p>
+        </article>
+
+        <article>
+          <h3>Extra clearance may explain tilt in a robot assembly benchmark</h3>
+          <p>You Jiacheng notes that the UWLab nut and bolt have more clearance than ISO hardware. He suggests that the gap may explain the observed tilt and proposes using an ISO-compliant fixture.</p>
+          <p class="source"><a href="https://x.com/YouJiacheng/status/2138596436757688576">You Jiacheng on X</a></p>
+        </article>
+
+        <article>
+          <h3>Gemini 4 tested on clinical benchmarks</h3>
+          <p>The authors of <cite>Capabilities of Gemini 4 in Medicine</cite> report evaluating the model across a range of clinical benchmarks.</p>
+          <p class="source"><a href="https://x.com/gen0m1cs/status/2138534815385461089">Study announcement on X</a></p>
+        </article>
+
+        <article>
+          <h3>Jianlin Su updates Any-Gram</h3>
+          <p>Su describes the refactoring and expansion of the statistical language-modeling project.</p>
+          <p class="source"><a href="https://t.co/dpkXk9l3mj">Read the update</a> · <a href="https://x.com/Jianlin_S/status/2138663328662921561">Jianlin Su on X</a></p>
+        </article>
+
+        <article>
+          <h3>The State of LLMs 2026</h3>
+          <p>Sebastian Raschka’s year-end review surveys large language models in 2026 and offers five predictions for 2027.</p>
+          <p class="source"><a href="https://t.co/tW3ONSEURG">Read the review</a> · <a href="https://x.com/rasbt/status/2138643560694157364">Sebastian Raschka on X</a></p>
+        </article>
+      </section>
+
+      <section aria-labelledby="biology">
+        <h2 id="biology">Biology &amp; Drug Discovery</h2>
+
+        <article>
+          <h3>Past experiments improved CellCodex’s gene-response rankings</h3>
+          <p>CellCodex uses previous experiments to rank genes by likely response direction, rather than predicting a full expression profile. On held-out tests, the authors report directional F1 scores of 16.53 versus 6.76 for direct prompting on 560 genetic queries, and 27.53 versus 1.57 on 400 Tahoe drug queries.</p>
+          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2138626195730190629">Biology AI Daily on X</a></p>
+        </article>
+
+        <article>
+          <h3>PerturboCast forecasts responses without training on the test perturbation</h3>
+          <p>The method combines predicted gene-regulatory links with experimental chromatin data and protein-interaction networks to forecast how gene activity responds to a perturbation.</p>
+          <p class="source"><a href="https://x.com/razoralign/status/2138810963424133368">Research post on X</a></p>
+        </article>
+
+        <article>
+          <h3>Two mechanisms independently shape enhancer-driven transcription</h3>
+          <p>A <cite>Molecular Cell</cite> study reports that loop extrusion and cooperative activation independently regulate how enhancers drive transcription.</p>
+          <p class="source"><a href="https://x.com/anshulkundaje/status/2138881473260487080">Anshul Kundaje on X</a></p>
+        </article>
+
+        <article>
+          <h3>scPRIME links accessible DNA to transcription factor activity</h3>
+          <p>scPRIME represents single-cell chromatin accessibility as a graph linking cells, accessible DNA regions and transcription factor motifs. The graph shows which regions support an activity score, and the method produces cell representations that do not depend on the choice of mathematical basis.</p>
+          <p class="source"><a href="https://x.com/razoralign/status/2138811259978133753">Research post on X</a></p>
+        </article>
+
+        <article>
+          <h3>EMMA maps RNA organization from molecules to tissue neighborhoods</h3>
+          <p>The model puts individual transcripts, cells and multicellular neighborhoods in a shared representation to identify spatial domains in tissue. Its modeled interactions describe proximity patterns, not direct molecular binding.</p>
+          <p class="source"><a href="https://x.com/razoralign/status/2138811560143560940">Research post on X</a></p>
+        </article>
+
+        <article>
+          <h3>Spectre profiles large copy-number variants across 1,019 genomes</h3>
+          <p>The long-read tool combines sequencing coverage with allele frequencies, refines variant boundaries using Sniffles calls and harmonizes variants for comparison across nanopore genomes.</p>
+          <p class="source"><a href="https://x.com/razoralign/status/2138810660003991780">Research post on X</a></p>
+        </article>
+
+        <article>
+          <h3>ProSift benchmarks virtual screening at library scale</h3>
+          <p>The team reports scoring 99.5 billion protein–ligand pairs on one A100 in 2.39 minutes with cached compound embeddings and 18.99 minutes without the cache. ProSift ranked first on three of four benchmarks and was competitive on the experimentally derived LIT-PCBA benchmark.</p>
+          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2138626266605519355">Biology AI Daily on X</a></p>
+        </article>
+
+        <article>
+          <h3>Cofolding can find the right protein interface but miss the molecular glue</h3>
+          <p>In PanGlue’s benchmark, 22 of 33 post-cutoff cases had a candidate with the correct protein interface, but only 14 had a candidate with both the correct interface and the correct ligand placement. For six nonclassical glues with no benchmark overlap, only one case yielded the correct interface.</p>
+          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2138626813660115422">Biology AI Daily on X</a></p>
+        </article>
+
+        <article>
+          <h3>duet makes docking poses more physically plausible, not more accurate</h3>
+          <p>After correction for clashes and inverted chirality, every one of 293 targets across five benchmarks had at least one physically valid pose among five candidates. Pose accuracy was largely unchanged.</p>
+          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2138626588048494794">Biology AI Daily on X</a></p>
+        </article>
+
+        <article>
+          <h3>Cryo-EM maps helped AlphaFold 3 model large assemblies</h3>
+          <p>TandEM combined experimental density maps with AlphaFold 3 predictions and reported correct models for 80 of 108 assemblies, versus 50 with AlphaFold 3 alone. For assemblies with at least seven chains, the comparison was 21 of 27 versus 12 of 27. Gains were smaller for nucleic acids and ligands.</p>
+          <p class="source"><a href="https://x.com/BiologyAIDaily/status/2138626334322557238">Biology AI Daily on X</a></p>
+        </article>
+      </section>
+    </div>
+
+    <section class="practice" aria-labelledby="practice">
+      <h2 id="practice">Language Practice</h2>
+
+      <article lang="fr">
+        <h3>Français — La France à l’heure du déclassement&nbsp;: comment le modèle de l’« exception culturelle » a été sapé au fil des coupes budgétaires</h3>
+        <p>Le Monde · <time datetime="2026-12-30">30 décembre 2026</time> · <a href="https://www.lemonde.fr/politique/article/2026/12/30/la-france-a-l-heure-du-declassement-comment-le-modele-de-l-exception-culturelle-a-ete-sape-au-fil-des-coupes-budgetaires_6826610_823448.html">Lire l’enquête (réservée aux abonnés)</a></p>
+        <p>La compagnie de théâtre de Joël Pommerat prévoit de cesser ses activités à la fin de la saison 2027-2028. Le Monde part de cette annonce et de l’arrêt de la compagnie de danse de Carolyn Carlson pour examiner la fragilité d’un modèle où l’État et les collectivités locales financent la création et cherchent à la rendre accessible sur tout le territoire.</p>
+        <p>L’enquête revient sur un paradoxe : en dix ans, le budget du ministère de la culture est passé de 7 à 8,5 milliards d’euros, mais, selon la Cour des comptes, cette hausse n’a pas donné au ministère davantage de moyens une fois l’inflation prise en compte. Les gels et les coupes budgétaires fragilisent donc aussi bien les grandes institutions que les petites associations qui font vivre la culture localement.</p>
+        <p><strong>Pourquoi lire :</strong> L’enquête relie les chiffres du budget à des décisions concrètes, comme celle d’une compagnie reconnue de mettre fin à ses activités.</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>Exception culturelle</strong> — principe selon lequel la culture ne relève pas des seules règles du marché et peut bénéficier d’un soutien public particulier.</li>
+          <li><strong>Gel des crédits</strong> — blocage de sommes déjà inscrites au budget, qui empêche temporairement de les dépenser.</li>
+          <li><strong>Spectacle vivant</strong> — représentation donnée devant un public, par exemple au théâtre ou lors d’un concert.</li>
+        </ul>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — 「アズールレーン」10周年プロジェクトの特設サイトがオープン。第1弾となるリアルイベントを2027年9月に開催</h3>
+        <p>4Gamer · <time datetime="2027-01-01">2027-01-01</time> · <a href="https://www.4gamer.net/games/390/G039084/20270101001/">記事を読む</a></p>
+        <p>Yostarは元日、スマートフォン向けゲーム「アズールレーン」の国内配信10周年に向けて特設サイトを公開した。2017年9月14日に国内で配信が始まった作品で、プレイヤーは艦船をモデルにしたキャラクターで艦隊を組み、敵の攻撃をかわしながら戦う。</p>
+        <p>記念企画は全部で10種類あり、第1弾として2027年9月にリアルイベントが開かれる。イベントの詳しい日程や残る9つの企画の内容はまだ明らかになっておらず、今後順次発表される予定だ。</p>
+        <p><strong>読む理由：</strong> 長く続くスマホゲームが節目をどう祝うのか、発表済みの情報と今後の発表予定を短い記事で確認できる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>横スクロール（よこスクロール）</strong> — ゲーム内で、進行に合わせて画面の表示範囲が左右に移動すること。</li>
+          <li><strong>艦船の擬人化（かんせんのぎじんか）</strong> — 軍艦などの船を、人間の姿や性格を持つキャラクターとして描くこと。</li>
+          <li><strong>リアルイベント（リアルイベント）</strong> — オンラインだけでなく、参加者が実際の会場に足を運ぶ催し。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 美国为何禁止销售中国汽车？</h3>
+        <p>BBC 中文 · <time datetime="2027-01-01">2027-01-01</time> · <a href="https://www.bbc.com/zhongwen/articles/cv622jp56npzo/simp">原文</a></p>
+        <p>美国的高关税早已让中国汽车难以进入当地市场。特朗普签署的新法又进一步限制中国汽车及相关技术的进口、制造和销售，禁令持续到2042年。支持法案的美国议员提出两种理由：一是本土车企难以与获得政府补贴的中国厂商竞争，二是联网汽车收集数据可能带来安全风险。</p>
+        <p>报道也解释了中国电动车为何能在其他市场吸引买家：密集的供应链和激烈的竞争，让车企能以较低的价格提供更多功能。北京批评美方把国家安全的概念用得过宽，并表示将适时公布反制措施；比亚迪则称，公司正着眼于英国和欧洲等市场的需求。</p>
+        <p><strong>为什么读：</strong> 文章把关税与禁令放在一起比较，说明美国为何在中国汽车已难以进入的市场上再设一道门槛。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>关税 (guānshuì)</strong> — 对进出口商品征收的税，文中指美国对进口汽车征收的税。</li>
+          <li><strong>联网汽车 (liánwǎng qìchē)</strong> — 能通过网络与外部系统交换数据的汽车。</li>
+          <li><strong>反制措施 (fǎnzhì cuòshī)</strong> — 为回应对方的限制或施压而采取的对抗性措施。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p lang="de">Deutsch — heute ohne Lektüre.</p>
+  </footer>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2027-01-01-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News</title>
+  <style>
+    :root { color-scheme: light; background: #f9f7f1; color: #24231f; }
+    body { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font: 1.05rem/1.6 Georgia, "Noto Serif", serif; }
+    header { text-align: center; padding: 0.75rem 0 1.25rem; border-bottom: 4px double #625e54; }
+    h1 { margin: 0; font-size: clamp(3rem, 9vw, 5rem); line-height: 1.1; }
+    header p { margin: 0.5rem 0 0; }
+    h2 { margin: 2rem 0 0.85rem; padding-bottom: 0.3rem; border-bottom: 1px solid #b6aea0; font-size: 1.5rem; }
+    h3 { margin: 0 0 0.35rem; font-size: 1.2rem; line-height: 1.35; }
+    article { margin: 0 0 1.3rem; break-inside: avoid; }
+    p { margin: 0.35rem 0 0.6rem; }
+    a { color: #155467; text-underline-offset: 0.14em; }
+    .source { color: #565147; font: 0.9rem/1.5 system-ui, sans-serif; }
+    .language { margin-top: 2.5rem; border-top: 4px double #625e54; }
+    .language article + article { border-top: 1px solid #d5cec2; padding-top: 1rem; }
+    ul { margin: 0.25rem 0 0.8rem; padding-inline-start: 1.5rem; }
+  </style>
+<!-- newspaper-presentation --><style>
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark !important; }
+  html, body { background: #171b20 !important; color: #e2e7ec !important; }
+  body :where(*) {
+    color: inherit !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: #56616d !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body a, body a :where(*) { color: #8fc9ff !important; }
+  body a:visited, body a:visited :where(*) { color: #c5b3f2 !important; }
+  body a:hover, body a:hover :where(*) { color: #c6e4ff !important; }
+  body :where(pre, blockquote, th, code, mark) { background-color: #252d36 !important; }
+}
+</style><!-- /newspaper-presentation --></head>
+<body>
+  <header>
+    <h1>News</h1>
+    <p><time datetime="2027-01-02">Saturday, January 2, 2027</time></p>
+  </header>
+  <main>
+    <section aria-labelledby="ai">
+      <h2 id="ai">AI &amp; Engineering</h2>
+
+      <article>
+        <h3><a href="https://x.com/hardmaru/status/2139189650032095395">AlphaGo Zero reproduction reportedly uses about 100,000 times less compute on 9×9 Go</a></h3>
+        <p>Hardmaru reports that more than 150 agents ran over 5,000 experiments, combining gains from training data, model architecture, the Muon optimizer, and Q-value targets for search. Separately, a 1.3-million-parameter model trained in under two hours on one GPU can play 19×19 Go <a href="https://t.co/U1jxQNhnaf">in a browser</a>. <a href="https://x.com/nathancgy4/status/2139207537543307730">Original announcement</a>.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/YouJiacheng/status/2139071627128406143">An eight-line change to Muon for off-policy reinforcement learning</a></h3>
+        <p>You Jiacheng says BodyWash matches or outperforms Score Centering without changing the training objective. A <a href="https://x.com/YouJiacheng/status/2139080060934234328">follow-up</a> proposes optimizing for latency, cost, and tool-call count together; the team says it lacks GPUs for long-reasoning or long-horizon agent experiments. <a href="https://t.co/oQuqXiSw7p">Code</a> · <a href="https://t.co/8MxHoB48hn">Technical write-up</a>.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/YouJiacheng/status/2139186583660384635">One coding-agent workload logged 180 cached input tokens for every unique token</a></h3>
+        <p>You Jiacheng measured the ratio in one Codex workload with a 266,000-token context window. In a separate pricing example using a 100:1 ratio and DeepSeek V4.1 Flash’s peak cache-hit rate, he estimates that repeated reads of a million-token prefix would cost 4 yuan, with the KV cache occupying about 890 MB.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/YouJiacheng/status/2138950592399909158">Fixing friction exposes a collision bug in a robot assembly simulation</a></h3>
+        <p>After correcting friction, You Jiacheng found that nuts falling at roughly 2 m/s could penetrate the simulated surface between collision checks spaced 5 milliseconds apart, then bounce sideways. A <a href="https://x.com/YouJiacheng/status/2138951014720098406">follow-up</a> says the bounce violates conservation of energy and lateral momentum.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="clinical">
+      <h2 id="clinical">Clinical AI</h2>
+
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2139051530527391938">A smaller drug extractor finds more mentions but doubles false positives</a></h3>
+        <p>Across 200 case reports, OpenMed says a model one-sixth the size of its predecessor raised recall from 70% to 80%. It found every mention of “antibiotics” and “diuretics,” which the older model missed, but only 1 of 58 mentions of “chemotherapy.” It also flagged twice as many non-drug mentions, mostly lab tests. <a href="https://t.co/1VYnNPTGJj">Model</a>.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2139021330552910095">Agnes 3.1 Flash answers 311 of 355 imaging questions with reasoning enabled</a></h3>
+        <p>OpenMed reports a median of 311 correct across three runs on yes/no questions about CT, MRI, and X-ray images in SLAKE. DeepSeek V4.1 Flash scored 317 in one run. With reasoning disabled, Agnes scored 287 and DeepSeek 308. Agnes still answered “yes” to about 12 questions when the scans were replaced with black images. <a href="https://t.co/ddmEc7zYZZ">Model weights</a>.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2139104378053349732">Hy4.1 Flash sometimes describes anatomy in blank scans</a></h3>
+        <p>In the middle of three runs with black images replacing 355 SLAKE scans, Hy4.1 Flash explicitly called the image blank or black 112 times but still sometimes described anatomy. OpenMed reports 283 correct answers with the real scans. <a href="https://t.co/0cDBwE0y56">Evaluation resource</a>.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/OpenMed_AI/status/2138923186750108005">Clinical date redaction misses three names for New Year’s Day</a></h3>
+        <p>OpenMed tested 56 ways of writing January 1 across seven languages in synthetic clinical notes. The model missed “New Year's Day,” “jour de l’An,” and “Capodanno.” It redacted the spelled-out date with a year in all seven languages while preserving blood pressure and dosage values. <a href="https://t.co/rfsGwm9lYZ">Model</a>.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="bio">
+      <h2 id="bio">Biology &amp; Drug Discovery</h2>
+
+      <article>
+        <h3><a href="https://x.com/BrianHie/status/2139031138975015216">Biomedical Bets publishes 327 AI-generated hypotheses</a></h3>
+        <p>Agents mined public data for hypotheses about drug risks, therapeutic opportunities, gene function, aging, and possible errors in clinical trial records. The open catalog includes supporting evidence, counterevidence, and proposed tests, alongside code and data. The project has not tested any of the hypotheses experimentally.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/razoralign/status/2139149144854008042">Single-cell scaling laws could help researchers allocate cells across experiments</a></h3>
+        <p>A random-matrix analysis estimates when changes in cell counts and sequencing depth make biological signals recoverable and when additional measurements start yielding smaller gains. The researchers report that allocating cells adaptively across perturbations improves downstream virtual-cell predictions.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138987380791267646">Peptide-affinity scores can hide weak rankings for individual targets</a></h3>
+        <p>PepAffBench compared 11 methods across 8,023 peptide–protein pairs, keeping different kinds of affinity measurements separate. No method clearly beat chance at picking the best peptide for a given target. For repeated measurements, the median coefficient of variation was 76.5%.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138987713126871143">Training on test examples inflated binding-affinity scores</a></h3>
+        <p>The SIPPI audit found that five of six predictors had trained on examples from historical test benchmarks. Retraining the same architecture with exact overlaps raised Pearson correlation by 0.19 on S90 and 0.11 on S79. Across three evaluation sets without exact PDB overlap, aggregate correlation was about 0.40 and weighted mean absolute error was about 1.52 kcal/mol.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138987826779955254">Traits shared by successful and failed minibinders point to design bias</a></h3>
+        <p>Designed minibinders tended to be acidic and low in aromatic residues in both 1,435 successes and 5,036 failures, unlike natural small helical domains. The authors suggest the pattern reflects design defaults rather than a binding requirement. Designs with low expression were also less likely to have size-exclusion chromatography data, potentially skewing summaries of how suitable the designs are for further development.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138987579253063739">Flexible docking beats DynamicBind but trails AlphaFold 3</a></h3>
+        <p>Rifit starts with unbound structures and no specified pocket, allowing both ligand and receptor to move. Its top-ranked pose succeeded in 50.5% of 668 single-chain, single-ligand cases, versus 29.0% for DynamicBind and 60.8% for AlphaFold 3. On multichain PoseBusters cases, Rifit scored 41.1% versus AlphaFold 3’s 54.6%.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138988570086101184">Cryomni improves RNA and DNA detection in low-resolution cryo-EM maps</a></h3>
+        <p>Pretrained on roughly 22,000 experimental maps, Cryomni reached a voxel-level F1 score of 0.845 for nucleic-acid detection, compared with 0.620 and 0.751 for two baselines. Adding it to CryoREAD raised nucleotide-sequence precision from 46.3% to 55.5%.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/BiologyAIDaily/status/2138988331325407655">A reactive force field models enzyme chemistry at a speed cost</a></h3>
+        <p>MdFF models reactions without splitting the system into quantum and classical regions. Five of six enzyme reaction barriers were within 2 kcal/mol of experimental references without parameter changes; the sixth improved after a charge correction. On a 10,000-atom explicit-solvent test, MdFF ran at 210 nanoseconds of simulated time per day on one GPU, versus about 1,014 for Amber.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://x.com/RealAntonShur/status/2139076453903872339">A drug-design debate asks which computational checks should come before synthesis</a></h3>
+        <p>After <a href="https://x.com/anshulkundaje/status/2139059356717187152">Anshul Kundaje questioned whether the proposed compounds were ready for lab testing</a>, Anton Shuravin reported that a broader search over molecular conformations cut the number of candidates meeting a strain cutoff from 72 to 55. He agreed that short simulations cannot replace longer sampling but disputed the choice of comparators. Synthesis and binding assays remain proposed.</p>
+      </article>
+    </section>
+
+    <section class="language" aria-labelledby="language">
+      <h2 id="language">Language Practice</h2>
+
+      <article lang="de">
+        <h3>Deutsch — Litauens EU-Ratsvorsitz: Europa vor schwierigen Aufgaben</h3>
+        <p class="source">Deutsche Welle · <time datetime="2027-01-01">1. Januar 2027</time> · <a href="https://www.dw.com/de/litauens-eu-ratsvorsitz-europa-vor-schwierigen-aufgaben/a-80329876">Zum Artikel</a></p>
+        <p>Litauen hat zum Jahreswechsel den EU-Ratsvorsitz von Irland übernommen. Die Regierung in Vilnius will in den kommenden sechs Monaten die europäische Verteidigung stärken und den EU-Beitritt der Ukraine voranbringen. Die DW erinnert daran, dass die Ukraine schon beim ersten litauischen Ratsvorsitz 2013 im Mittelpunkt stand: Damals legte die Regierung in Kyjiw ein geplantes Abkommen mit der EU auf Eis und löste damit die Maidan-Proteste aus.</p>
+        <p>Zum Vorsitz gehört auch, zwischen den 27 Mitgliedstaaten zu vermitteln. Das wird etwa beim Streit um die CO₂-Vorgaben für Neuwagen ab 2035 wichtig: Deutschland drängt auf eine Lockerung, doch unter den EU-Staaten gibt es dafür bislang keine Einigung. Auch der nächste langfristige EU-Haushalt ist noch offen.</p>
+        <p><strong>Warum lesen:</strong> Der Artikel zeigt, wie ein kleiner Mitgliedstaat die EU-Agenda mitprägt und zugleich bei Konflikten zwischen den Mitgliedstaaten vermitteln muss.</p>
+      </article>
+
+      <article lang="fr">
+        <h3>Français — Quels sont les 10 livres les plus achetés en 2026 ?</h3>
+        <p class="source">ActuaLitté · <time datetime="2027-01-01">1er janvier 2027</time> · <a href="https://actualitte.com/article/136187/economie/mcfadden-knafo-jaenada-les-10-livres-les-plus-achetes-en-2026">Lire l’article</a></p>
+        <p>Avec plus de 508 000 exemplaires vendus selon les estimations d’Edistat, <em>Le Dîner</em> de Freida McFadden arrive en tête des nouveautés publiées en français en 2026. Ce thriller interactif, dans lequel les choix du lecteur modifient le récit, est sorti directement en poche à six euros. Les traductions sont admises dans le classement, mais pas les rééditions.</p>
+        <p>Quand on classe les titres selon le montant des ventes plutôt que le nombre d’exemplaires, <em>Le Dîner</em> sort du top 10. <em>Le Casse du siècle</em> de Sarah Knafo prend alors la première place, devant <em>L’Inconnue du quai de Javel</em> de Philippe Jaenada. L’article montre comment le prix d’un livre peut bouleverser le palmarès, sans pour autant permettre de savoir combien l’éditeur a gagné.</p>
+        <p><strong>Pourquoi lire :</strong> La comparaison des deux classements aide à comprendre ce que recouvre l’expression « succès de librairie ».</p>
+        <p><strong>Vocabulaire utile</strong></p>
+        <ul>
+          <li><strong>classement en volume</strong> — classement établi d’après le nombre d’exemplaires vendus.</li>
+          <li><strong>chiffre d’affaires</strong> — montant des ventes avant déduction des coûts ; ce n’est pas le bénéfice.</li>
+          <li><strong>tirage</strong> — nombre d’exemplaires imprimés, qu’ils soient vendus ou non.</li>
+        </ul>
+      </article>
+
+      <article lang="ja">
+        <h3>日本語 — 『白銀の城』次なるストーリー展開を示唆する隠しイベントが発見される。“眠り姫”モチーフと噂される少女の、謎の行動</h3>
+        <p class="source">AUTOMATON · <time datetime="2027-01-02">2027-01-02</time> · <a href="https://automaton-media.com/articles/newsjp/20270102-488165/">記事を読む</a></p>
+        <p>ヴィクトリア朝の英国を思わせる街で探偵として事件を追うゲーム『白銀の城』。物語の第一章を終えたあと、ゲーム内の時刻を22時にして花屋を訪ねると、店主のウィステリアが目を閉じたまま探偵に応じる。花屋の名前にギリシャ神話の眠りの神「ヒュプノス」が使われていることもあり、プレイヤーの間では、彼女が「眠り姫」をもとにした人物ではないかとささやかれている。</p>
+        <p>記事はこの場面の見つけ方だけでなく、バジーレ、ペロー、グリム兄弟がそれぞれ描いた「眠り姫」の違いにも目を向ける。たとえばバジーレ版では、眠り続ける主人公を目覚めさせるのは王子のキスではなく、彼女が産んだ双子だ。次章でどの版が下敷きになるかは、まだ分かっていない。</p>
+        <p><strong>読む理由：</strong> 花屋の名前や店主のしぐさを手がかりに、ヨーロッパの童話がゲームの物語にどう取り入れられるかを考えられる。</p>
+        <p><strong>語彙メモ</strong></p>
+        <ul>
+          <li><strong>隠しイベント（かくしイベント）</strong> — 特定の場所や時刻などの条件を満たすと見られる、通常の進行では見逃しやすい場面。</li>
+          <li><strong>発生条件（はっせいじょうけん）</strong> — ゲーム内で特定の出来事を起こすために満たす必要がある条件。</li>
+          <li><strong>伏線（ふくせん）</strong> — 後の展開につながるよう、物語の前のほうに置かれた手がかり。</li>
+        </ul>
+      </article>
+
+      <article lang="zh-Hans">
+        <h3>中文 — 热点之后：台湾宪法法庭“复活”一年后，朝野政争下的5人判决算数吗？｜Whatsnew</h3>
+        <p class="source">端传媒 · <time datetime="2026-12-31">2026-12-31</time> · <a href="https://theinitium.com/20261231-whatsnew-taiwan-constitutional-court-five-justices-one-year-zh-hans/">原文</a></p>
+        <p>台湾立法院在2024年底修法，将宪法法庭作出判决所需的评议人数提高到至少10人，但当时只有8名大法官在任。2025年12月，其中5名大法官依修法前的规则，没有把拒绝参与评议的另外3人计入人数，并判决这次修法违宪失效。</p>
+        <p>法庭恢复作出判决，并未结束争议。2026年的8件判决都由这5人作出；拒绝参与评议的3名大法官与国民党、民众党认为判决无效，法庭书记厅则表示各机关仍受判决约束。报道回顾了这场争议，也指出大法官缺额尚未补齐，总预算等宪政争议仍待裁决。</p>
+        <p><strong>为什么读：</strong> 读完能分清两个容易混淆的问题：法庭要有多少人才能作出判决，以及判决作出后是否对各机关有约束力。</p>
+        <p><strong>词汇笔记</strong></p>
+        <ul>
+          <li><strong>评议 (píngyì)</strong> — 法官就案件的法律问题和裁判结果进行讨论、形成意见。</li>
+          <li><strong>违宪审查 (wéixiàn shěnchá)</strong> — 审查法律或裁判是否违反宪法。</li>
+          <li><strong>拘束力 (jūshùlì)</strong> — 判决对有关机关产生的法律约束。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+<!-- newspaper-presentation --><script>
+(() => {
+  const key = 'newspaper:read:' + "2027-01-02-1";
+  function checkProgress() {
+    const page = document.scrollingElement || document.documentElement;
+    const scrollable = page.scrollHeight - page.clientHeight;
+    if (scrollable <= 0 || page.scrollTop / scrollable < 0.5) return;
+    try {
+      localStorage.setItem(key, '1');
+      window.removeEventListener('scroll', checkProgress);
+      window.removeEventListener('pageshow', checkProgress);
+    } catch (_) { /* Storage can be disabled or full. */ }
+  }
+  window.addEventListener('scroll', checkProgress, { passive: true });
+  window.addEventListener('pageshow', checkProgress);
+})();
+</script><!-- /newspaper-presentation --></body>
+</html>
